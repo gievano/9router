@@ -132,3 +132,8 @@ cli/app.broken/
 cli/*.log
 cli/.restore/
 cli/.build-home/
+
+# Local bridge sessions — linked-device credentials must never be committed
+
+preview.log
+preview-*.png

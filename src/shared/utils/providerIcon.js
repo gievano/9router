@@ -11,6 +11,10 @@ const ICON_ALIASES = {
   "gitlab-duo": "gitlab",
   "vercel-ai-gateway": "vercel",
   "ollama-search": "ollama",
+  // ChatGPT Web wears the OpenAI mark, shipped locally as chatgpt.png
+  "chatgpt-web": "chatgpt",
+  // QwenCloud is Alibaba's hosted Qwen endpoint; it wears the Qwen mark
+  qwencloud: "qwen",
   // MiniMax Code rides the existing MiniMax brand mark
   "minimax-code": "minimax",
   "minimax-code-global": "minimax",
@@ -50,7 +54,7 @@ export function resolveProviderIconId(providerId) {
 /** `/providers/{id}.png` or null when previously failed. */
 export function getProviderIconSrc(providerId) {
   const id = resolveProviderIconId(providerId);
-  return id ? `/providers/${id}.png` : null;
+  return id ? `/providers/v10/${id}.png` : null;
 }
 
 /** Call from img onError so later mounts skip the request. */

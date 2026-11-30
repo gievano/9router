@@ -378,7 +378,8 @@ export async function buildModelsList(kindFilter, options = {}) {
     }
   }
 
-  // Include no-auth free providers (e.g. opencode) so their models are exposed in /v1/models
+  // Include no-auth free providers (e.g. opencode) so their models are exposed
+  // in /v1/models even though they never own a connection row.
   for (const [id, provider] of Object.entries(FREE_PROVIDERS || {})) {
     if (provider?.noAuth && !activeConnectionByProvider.has(id)) {
       activeConnectionByProvider.set(id, {

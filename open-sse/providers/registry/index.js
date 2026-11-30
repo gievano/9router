@@ -14,138 +14,175 @@ import p11 from "./azure.js";
 import p12 from "./bai.js";
 import p13 from "./baidu.js";
 import p14 from "./bazaarlink.js";
-import p15 from "./black-forest-labs.js";
-import p16 from "./blackbox.js";
-import p17 from "./bluesminds.js";
-import p18 from "./brave-search.js";
-import p19 from "./byteplus.js";
-import p20 from "./cartesia.js";
-import p21 from "./cerebras.js";
-import p22 from "./chutes.js";
-import p23 from "./claude.js";
-import p24 from "./cline.js";
-import p25 from "./clinepass.js";
-import p26 from "./cloudflare-ai.js";
-import p27 from "./codebuddy-cn.js";
-import p28 from "./codebuddy-intl.js";
-import p29 from "./codex.js";
-import p30 from "./cohere.js";
-import p31 from "./comfyui.js";
-import p32 from "./commandcode.js";
-import p33 from "./coqui.js";
-import p34 from "./cursor.js";
-import p35 from "./dahl.js";
-import p36 from "./deepgram.js";
-import p37 from "./deepseek.js";
-import p38 from "./devin-cli.js";
-import p39 from "./edge-tts.js";
-import p40 from "./elevenlabs.js";
-import p41 from "./exa.js";
-import p42 from "./fal-ai.js";
-import p43 from "./featherless.js";
-import p44 from "./firecrawl.js";
-import p45 from "./fireworks.js";
-import p46 from "./fish-audio.js";
-import p47 from "./gemini-cli.js";
-import p48 from "./gemini-web.js";
-import p49 from "./gemini.js";
-import p50 from "./github.js";
-import p51 from "./gitlab.js";
-import p52 from "./glm-cn.js";
-import p53 from "./glm.js";
-import p54 from "./google-pse.js";
-import p55 from "./google-tts.js";
-import p56 from "./grok-cli.js";
-import p57 from "./groq.js";
-import p58 from "./huggingface.js";
-import p59 from "./hyperbolic.js";
-import p60 from "./iflow.js";
-import p61 from "./inworld.js";
-import p62 from "./jina-ai.js";
-import p63 from "./jina-reader.js";
-import p64 from "./kilo-gateway.js";
-import p65 from "./kilocode.js";
-import p66 from "./kimchi.js";
-import p67 from "./kimi.js";
-import p68 from "./kiro.js";
-import p69 from "./linkup.js";
-import p70 from "./llm7.js";
-import p71 from "./local-device.js";
-import p72 from "./mimocode.js";
-import p73 from "./minimax-cn.js";
-import p74 from "./minimax.js";
-import p75 from "./mistral.js";
-import p76 from "./morph.js";
-import p77 from "./muse.js";
-import p78 from "./nanobanana.js";
-import p79 from "./nebius.js";
-import p80 from "./nvidia.js";
-import p81 from "./ollama-local.js";
-import p82 from "./ollama-search.js";
-import p83 from "./ollama.js";
-import p84 from "./openai.js";
-import p85 from "./opencode-go.js";
-import p86 from "./opencode-zen.js";
-import p87 from "./opencode.js";
-import p88 from "./opencode-v2.js";
-import p89 from "./openrouter.js";
-import p90 from "./perplexity-agent.js";
-import p91 from "./perplexity.js";
-import p92 from "./playht.js";
-import p93 from "./poolside.js";
-import p94 from "./qoder-cn.js";
-import p95 from "./qoder.js";
-import p96 from "./recraft.js";
-import p97 from "./runwayml.js";
-import p98 from "./sambanova.js";
-import p99 from "./sdwebui.js";
-import p100 from "./searchapi.js";
-import p101 from "./searxng.js";
-import p102 from "./selfhosted-embedding.js";
-import p103 from "./selfhosted-stt.js";
-import p104 from "./selfhosted-tts.js";
-import p105 from "./serper.js";
-import p106 from "./siliconflow.js";
-import p107 from "./stability-ai.js";
-import p108 from "./tavily.js";
-import p109 from "./tencent.js";
-import p110 from "./tinyfish.js";
-import p111 from "./together.js";
-import p112 from "./tokenharbor.js";
-import p113 from "./tokenrouter.js";
-import p114 from "./topaz.js";
-import p115 from "./tortoise.js";
-import p116 from "./trae.js";
-import p117 from "./v1m.js";
-import p118 from "./venice.js";
-import p119 from "./vercel-ai-gateway.js";
-import p120 from "./vertex-partner.js";
-import p121 from "./vertex.js";
-import p122 from "./volcengine-ark.js";
-import p123 from "./voyage-ai.js";
-import p124 from "./windsurf.js";
-import p125 from "./xai.js";
-import p126 from "./xiaomi-mimo.js";
-import p127 from "./xiaomi-tokenplan.js";
-import p128 from "./xquik.js";
-import p129 from "./youcom.js";
-import p130 from "./zed.js";
-import p131 from "./minimax-code.js";
-import p132 from "./minimax-code-global.js";
-import p133 from "./bedrock.js";
-import p134 from "./bedrock-xai.js";
-import p135 from "./nous.js";
-import p136 from "./deepseek-web.js";
-import p137 from "./veoaifree-web.js";
-import p138 from "./runcrate.js";
-import p139 from "./nace.js";
-import p140 from "./llmtr.js";
-import p141 from "./zcode.js";
-import p142 from "./deepai.js";
-import p143 from "./claude-web.js";
-import p144 from "./grok-web.js";
-import p145 from "./kimi-web.js";
-import p146 from "./perplexity-web.js";
+import p15 from "./bedrock-xai.js";
+import p16 from "./bedrock.js";
+import p17 from "./black-forest-labs.js";
+import p18 from "./blackbox.js";
+import p19 from "./bluesminds.js";
+import p20 from "./brave-search.js";
+import p21 from "./byteplus.js";
+import p22 from "./cartesia.js";
+import p23 from "./cerebras.js";
+import p24 from "./chatgpt-web.js";
+import p25 from "./chutes.js";
+import p26 from "./claude.js";
+import p27 from "./cline.js";
+import p28 from "./clinepass.js";
+import p29 from "./cloudflare-ai.js";
+import p30 from "./codebuddy-cn.js";
+import p31 from "./codebuddy-intl.js";
+import p32 from "./codex.js";
+import p33 from "./cohere.js";
+import p34 from "./comfyui.js";
+import p35 from "./commandcode.js";
+import p36 from "./coqui.js";
+import p37 from "./cursor.js";
+import p38 from "./dahl.js";
+import p39 from "./deepai.js";
+import p40 from "./deepgram.js";
+import p41 from "./deeprelay.js";
+import p42 from "./deepseek-web.js";
+import p43 from "./deepseek.js";
+import p44 from "./devin-cli.js";
+import p45 from "./edge-tts.js";
+import p46 from "./elevenlabs.js";
+import p47 from "./exa.js";
+import p48 from "./fal-ai.js";
+import p49 from "./featherless.js";
+import p50 from "./firecrawl.js";
+import p51 from "./fireworks.js";
+import p52 from "./fish-audio.js";
+import p53 from "./gemini-cli.js";
+import p54 from "./gemini-web.js";
+import p55 from "./gemini.js";
+import p56 from "./github.js";
+import p57 from "./gitlab.js";
+import p58 from "./glm-cn.js";
+import p59 from "./glm.js";
+import p60 from "./google-pse.js";
+import p61 from "./google-tts.js";
+import p62 from "./grok-cli.js";
+import p63 from "./grok-web.js";
+import p64 from "./groq.js";
+import p65 from "./huggingface.js";
+import p66 from "./hyperbolic.js";
+import p67 from "./iflow.js";
+import p68 from "./inworld.js";
+import p69 from "./jina-ai.js";
+import p70 from "./jina-reader.js";
+import p71 from "./kilo-gateway.js";
+import p72 from "./kilocode.js";
+import p73 from "./kimchi.js";
+import p74 from "./kimi.js";
+import p75 from "./kiro.js";
+import p76 from "./linkup.js";
+import p77 from "./llm7.js";
+import p78 from "./llmtr.js";
+import p79 from "./local-device.js";
+import p80 from "./mimo-free.js";
+import p81 from "./mimocode.js";
+import p82 from "./minimax-cn.js";
+import p83 from "./minimax-code-global.js";
+import p84 from "./minimax-code.js";
+import p85 from "./minimax.js";
+import p86 from "./mistral.js";
+import p87 from "./mmf.js";
+import p88 from "./morph.js";
+import p89 from "./muse-web.js";
+import p90 from "./muse.js";
+import p91 from "./nace.js";
+import p92 from "./nanobanana.js";
+import p93 from "./nebius.js";
+import p94 from "./nous.js";
+import p95 from "./nvidia.js";
+import p96 from "./ollama-local.js";
+import p97 from "./ollama-search.js";
+import p98 from "./ollama.js";
+import p99 from "./openai.js";
+import p100 from "./opencode-go.js";
+import p101 from "./opencode-v2.js";
+import p102 from "./opencode-zen.js";
+import p103 from "./opencode.js";
+import p104 from "./opendesign-go.js";
+import p105 from "./openrouter.js";
+import p106 from "./perplexity-agent.js";
+import p107 from "./perplexity-web.js";
+import p108 from "./perplexity.js";
+import p109 from "./playht.js";
+import p110 from "./poolside.js";
+import p111 from "./qoder-cn.js";
+import p112 from "./qoder.js";
+import p113 from "./qwencloud.js";
+import p114 from "./recraft.js";
+import p115 from "./runcrate.js";
+import p116 from "./runwayml.js";
+import p117 from "./sambanova.js";
+import p118 from "./sdwebui.js";
+import p119 from "./searchapi.js";
+import p120 from "./searxng.js";
+import p121 from "./selfhosted-embedding.js";
+import p122 from "./selfhosted-stt.js";
+import p123 from "./selfhosted-tts.js";
+import p124 from "./sensenova-intl.js";
+import p125 from "./sensenova.js";
+import p126 from "./serper.js";
+import p127 from "./siliconflow.js";
+import p128 from "./stability-ai.js";
+import p129 from "./synthetic.js";
+import p130 from "./tavily.js";
+import p131 from "./tencent.js";
+import p132 from "./tinyfish.js";
+import p133 from "./together.js";
+import p134 from "./tokenharbor.js";
+import p135 from "./tokenrouter.js";
+import p136 from "./topaz.js";
+import p137 from "./tortoise.js";
+import p138 from "./trae.js";
+import p139 from "./uc-web.js";
+import p140 from "./v1m.js";
+import p141 from "./venice.js";
+import p142 from "./veoaifree-web.js";
+import p143 from "./vercel-ai-gateway.js";
+import p144 from "./vertex-partner.js";
+import p145 from "./vertex.js";
+import p146 from "./volcengine-ark.js";
+import p147 from "./voyage-ai.js";
+import p148 from "./windsurf.js";
+import p149 from "./xai.js";
+import p150 from "./xiaomi-mimo.js";
+import p151 from "./xiaomi-tokenplan.js";
+import p152 from "./xquik.js";
+import p153 from "./youcom.js";
+import p154 from "./zcode.js";
+import p155 from "./zed.js";
+import p156 from "./arena-ai.js";
+import p157 from "./aws-quick.js";
+import p158 from "./claude-web.js";
+import p159 from "./copilot-web.js";
+import p160 from "./dothoosh.js";
+import p161 from "./freepi.js";
+import p162 from "./jetbrains.js";
+import p163 from "./kimi-web.js";
+import p164 from "./notion-web.js";
+import p165 from "./ovh.js";
+import p166 from "./river.js";
+import p167 from "./yuanbao-web.js";
+import p168 from "./zai-web.js";
+import p169 from "./deepinfra.js";
+import p170 from "./zenmux.js";
+import p171 from "./wandb.js";
+import p172 from "./wafer.js";
+import p173 from "./novita.js";
+import p174 from "./nararoute.js";
+import p175 from "./scaleway.js";
+import p176 from "./lightning.js";
+import p177 from "./experiential.js";
+import p178 from "./cheaperinference.js";
+import p179 from "./orcarouter.js";
+import p180 from "./atlascloud.js";
+import p181 from "./xkiro.js";
+import p182 from "./opper.js";
+
 export default [
   p0,
   p1,
@@ -294,4 +331,40 @@ export default [
   p144,
   p145,
   p146,
+  p147,
+  p148,
+  p149,
+  p150,
+  p151,
+  p152,
+  p153,
+  p154,
+  p155,
+  p156,
+  p157,
+  p158,
+  p159,
+  p160,
+  p161,
+  p162,
+  p163,
+  p164,
+  p165,
+  p166,
+  p167,
+  p168,
+  p169,
+  p170,
+  p171,
+  p172,
+  p173,
+  p174,
+  p175,
+  p176,
+  p177,
+  p178,
+  p179,
+  p180,
+  p181,
+  p182,
 ];

@@ -193,7 +193,7 @@ describe("dashboard workspace positioning", () => {
   });
 
   it("keeps the original sidebar logo and visible navigation category headings", () => {
-    expect(sidebar).toContain('src="/providers/9router-logo.png"');
+    expect(sidebar).toContain('src="/providers/v11/9router-logo.png"');
     expect(sidebar).toContain("data-dock={side}");
     expect(sidebar).toMatch(/<h2[^>]*>\s*\{title\}/s);
     for (const title of ["Traffic", "Build", "Observe"]) {
@@ -246,7 +246,7 @@ describe("dashboard workspace positioning", () => {
 
   it("matches the notification bell hit area to the adjacent 40px header control", () => {
     expect(notificationBell).toMatch(/className="[^"]*\bsize-10\b[^"]*"/);
-    expect(notificationBell).toContain("notifications_active</span>");
+    expect(notificationBell).toContain("notifications_active");
     expect(headerMenu).toContain('className="flex items-center justify-center p-2 rounded-[10px]');
   });
 
@@ -297,7 +297,7 @@ describe("dashboard workspace positioning", () => {
     expect(neobrutalism).toContain("5px 5px 0 var(--neo-ink)");
     expect(neobrutalism).toContain(".neo-panel");
     expect(neobrutalism).toContain(".neo-field");
-    expect(sidebar).toContain('src="/providers/9router-logo.png"');
+    expect(sidebar).toContain('src="/providers/v11/9router-logo.png"');
     expect(sidebar).toContain('<NavSection title="Traffic"');
     expect(sidebar).toContain('<NavSection title="Build"');
     expect(sidebar).toContain('<NavSection title="Observe"');

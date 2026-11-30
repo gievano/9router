@@ -15,7 +15,7 @@ function AuthBrandPanel() {
     <aside className="relative hidden min-h-screen flex-col justify-between overflow-hidden border-r-2 border-[#191817] bg-[#191817] p-8 text-[#fffdf8] lg:flex xl:p-12">
       <div className="flex items-center gap-3">
         <span className="flex size-12 shrink-0 items-center justify-center border-2 border-[#fffdf8] bg-[#ff7657] p-1 shadow-[3px_3px_0_#fffdf8]">
-          <Image src="/providers/9router-logo.png" alt="9Router" width={36} height={36} className="size-full object-contain" priority unoptimized />
+          <Image src="/providers/v11/9router-logo.png" alt="9Router" width={36} height={36} className="size-full object-contain" priority unoptimized />
         </span>
         <span>
           <span className="block text-lg font-black tracking-tight">9Router</span>
@@ -56,7 +56,7 @@ function AuthMobileBrand() {
   return (
     <div className="mb-8 flex items-center gap-3 lg:hidden">
       <span className="flex size-11 shrink-0 items-center justify-center border-2 border-[#191817] bg-[#ff7657] p-1 shadow-[3px_3px_0_#191817]">
-        <Image src="/providers/9router-logo.png" alt="9Router" width={36} height={36} className="size-full object-contain" priority unoptimized />
+        <Image src="/providers/v11/9router-logo.png" alt="9Router" width={36} height={36} className="size-full object-contain" priority unoptimized />
       </span>
       <span>
         <span className="block text-lg font-black tracking-tight text-[#191817]">9Router</span>
@@ -73,6 +73,7 @@ export default function LoginPage() {
   const [retryAfter, setRetryAfter] = useState(0);
   const [loading, setLoading] = useState(false);
   const [hasPassword, setHasPassword] = useState(null);
+  const [defaultPassword, setDefaultPassword] = useState("");
   const [authMode, setAuthMode] = useState("password");
   const [ssoType, setSsoType] = useState("oidc");
   const [oidcConfigured, setOidcConfigured] = useState(false);
@@ -128,6 +129,9 @@ export default function LoginPage() {
             return;
           }
           setHasPassword(!!data.hasPassword);
+          if (typeof data.defaultPassword === "string" && data.defaultPassword) {
+            setDefaultPassword(data.defaultPassword);
+          }
           setAuthMode(data.authMode || "password");
           setSsoType(data.ssoType || "oidc");
           setOidcConfigured(data.oidcConfigured === true);
@@ -388,6 +392,22 @@ export default function LoginPage() {
                       <p role="status" className="border-2 border-[#191817] bg-[#fff1bf] px-3 py-2 text-xs font-semibold text-[#191817]">
                         Locked. Retry in <span className="font-mono">{retryAfter}s</span>.
                       </p>
+                    )}
+                    {defaultPassword && (
+                      <div className="border-2 border-[#191817] bg-[#fff1bf] px-3 py-2">
+                        <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[#514c43]">Default password</p>
+                        <div className="mt-1 flex flex-wrap items-center gap-2">
+                          <code className="border-2 border-[#191817] bg-[#fffdf8] px-2 py-0.5 font-mono text-sm font-bold text-[#191817]">{defaultPassword}</code>
+                          <button
+                            type="button"
+                            onClick={() => { setPassword(defaultPassword); setLoginMethod("password"); }}
+                            className="border-2 border-[#191817] bg-[#ff7657] px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#191817] shadow-[2px_2px_0_#191817] hover:bg-[#ff8867]"
+                          >
+                            Use it
+                          </button>
+                        </div>
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#514c43]">This instance still uses the factory password. Sign in, then change it in Settings.</p>
+                      </div>
                     )}
                     {resetHint && (
                       <p className="border-t-2 border-[#191817] pt-3 text-xs leading-relaxed text-[#514c43]">

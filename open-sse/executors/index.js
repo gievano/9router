@@ -33,10 +33,18 @@ import { DevinCliExecutor } from "./devin-cli.js";
 import { DeepSeekWebExecutor } from "./deepseek-web.js";
 import { ZCodeExecutor } from "./zcode.js";
 import { DeepAIExecutor } from "./deepai.js";
-import { PerplexityWebExecutor } from "./perplexity-web.js";
 import { GrokWebExecutor } from "./grok-web.js";
+import { PerplexityWebExecutor } from "./perplexity-web.js";
+import { MuseWebExecutor } from "./muse-web.js";
+import { VeoAiFreeWebExecutor } from "./veoaifree-web.js";
+import { UcWebExecutor } from "./uc-web.js";
+import { ChatGptWebExecutor } from "./chatgpt-web.js";
+import { ArenaAIExecutor } from "./arena-ai.js";
 import { KimiWebExecutor } from "./kimi-web.js";
 import { ClaudeWebExecutor } from "./claude-web.js";
+import { FreePiExecutor } from "./freepi.js";
+import { AwsQuickExecutor } from "./aws-quick.js";
+import { JetBrainsExecutor } from "./jetbrains.js";
 
 const executors = {
   antigravity: new AntigravityExecutor(),
@@ -95,10 +103,17 @@ const executors = {
   zc: new ZCodeExecutor(),
   deepai: new DeepAIExecutor(),
   dai: new DeepAIExecutor(),
-  "perplexity-web": new PerplexityWebExecutor(),
-  pw: new PerplexityWebExecutor(),
   "grok-web": new GrokWebExecutor(),
-  gw: new GrokWebExecutor(),
+  "perplexity-web": new PerplexityWebExecutor(),
+  "muse-web": new MuseWebExecutor(),
+  "veoaifree-web": new VeoAiFreeWebExecutor(),
+  "veo-free": new VeoAiFreeWebExecutor(), // Alias
+  "uc-web": new UcWebExecutor(),
+  "chatgpt-web": new ChatGptWebExecutor(),
+  "arena-ai": new ArenaAIExecutor(),
+  arena: new ArenaAIExecutor(),
+  lmsys: new ArenaAIExecutor(),
+  "arena-web": new ArenaAIExecutor(),
   "kimi-web": new KimiWebExecutor(),
   kweb: new KimiWebExecutor(),
   "kimi-cookie": new KimiWebExecutor(),
@@ -106,6 +121,9 @@ const executors = {
   clw: new ClaudeWebExecutor(),
   "claude-cookie": new ClaudeWebExecutor(),
   claudeai: new ClaudeWebExecutor(),
+  freepi: new FreePiExecutor(),
+  "aws-quick": new AwsQuickExecutor(),
+  jetbrains: new JetBrainsExecutor(),
 };
 
 const defaultCache = new Map();
@@ -155,7 +173,15 @@ export { DevinCliExecutor } from "./devin-cli.js";
 export { DeepSeekWebExecutor } from "./deepseek-web.js";
 export { ZCodeExecutor } from "./zcode.js";
 export { DeepAIExecutor } from "./deepai.js";
-export { PerplexityWebExecutor } from "./perplexity-web.js";
 export { GrokWebExecutor } from "./grok-web.js";
+export { PerplexityWebExecutor } from "./perplexity-web.js";
+export { MuseWebExecutor } from "./muse-web.js";
+export { VeoAiFreeWebExecutor } from "./veoaifree-web.js";
+export { UcWebExecutor } from "./uc-web.js";
+export { ChatGptWebExecutor } from "./chatgpt-web.js";
+export { ArenaAIExecutor } from "./arena-ai.js";
 export { KimiWebExecutor } from "./kimi-web.js";
 export { ClaudeWebExecutor } from "./claude-web.js";
+export { FreePiExecutor } from "./freepi.js";
+export { AwsQuickExecutor } from "./aws-quick.js";
+export { JetBrainsExecutor } from "./jetbrains.js";

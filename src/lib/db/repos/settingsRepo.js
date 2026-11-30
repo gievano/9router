@@ -79,6 +79,8 @@ const DEFAULT_SETTINGS = {
   cavemanLevel: "full",
   ponytailEnabled: false,
   ponytailLevel: "full",
+  customPromptEnabled: false,
+  customPrompt: "",
   pxpipeEnabled: false,
   pxpipeAutoInstall: true,
   pxpipeMinChars: 25000,
@@ -87,11 +89,6 @@ const DEFAULT_SETTINGS = {
   // OpenCode Free ships one card with two lanes; this flag picks the lane the
   // `opencode` executor uses (false = direct TLS request, true = local CLI).
   opencodeCliMode: false,
-  // Per-provider web-cookie tool calling enablement: { [providerId]: boolean }
-  webCookieToolCalling: {
-    "gemini-web": true,
-    "deepseek-web": true,
-  },
   // Per-provider user header overrides applied at dispatch: { [providerId]: { headers: {..} } }
   providerOverrides: {},
 };

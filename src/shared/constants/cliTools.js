@@ -3,7 +3,7 @@ export const MITM_TOOLS = {
   antigravity: {
     id: "antigravity",
     name: "Antigravity",
-    image: "/providers/antigravity.png",
+    image: "/providers/v10/antigravity.png",
     color: "#4285F4",
     description: "Google Antigravity IDE with MITM",
     configType: "mitm",
@@ -41,7 +41,7 @@ export const MITM_TOOLS = {
   kiro: {
     id: "kiro",
     name: "Kiro",
-    image: "/providers/kiro.png",
+    image: "/providers/v10/kiro.png",
     color: "#FF6B00",
     description: "Kiro IDE with MITM",
     configType: "mitm",
@@ -67,7 +67,7 @@ export const MITM_TOOLS = {
   // cursor: {
   //   id: "cursor",
   //   name: "Cursor",
-  //   image: "/providers/cursor.png",
+  //   image: "/providers/v10/cursor.png",
   //   color: "#000000",
   //   description: "Cursor IDE with MITM",
   //   configType: "mitm",
@@ -85,7 +85,7 @@ export const CLI_TOOLS = {
   claude: {
     id: "claude",
     name: "Claude Code",
-    image: "/providers/claude.png",
+    image: "/providers/v10/claude.png",
     color: "#D97757",
     description: "Anthropic Claude Code CLI",
     configType: "env",
@@ -109,7 +109,7 @@ export const CLI_TOOLS = {
   openclaw: {
     id: "openclaw",
     name: "Open Claw",
-    image: "/providers/openclaw.png",
+    image: "/providers/v10/openclaw.png",
     color: "#FF6B35",
     description: "Open Claw AI Assistant",
     configType: "custom",
@@ -117,7 +117,7 @@ export const CLI_TOOLS = {
   codex: {
     id: "codex",
     name: "OpenAI Codex CLI / App",
-    image: "/providers/codex.png",
+    image: "/providers/v10/codex.png",
     color: "#10A37F",
     description: "OpenAI Codex CLI",
     configType: "custom",
@@ -125,7 +125,7 @@ export const CLI_TOOLS = {
   copilot: {
     id: "copilot",
     name: "GitHub Copilot",
-    image: "/providers/copilot.png",
+    image: "/providers/v10/copilot.png",
     color: "#1F6FEB",
     description: "GitHub Copilot in VS Code via 9Router extension",
     configType: "guide",
@@ -153,7 +153,7 @@ export const CLI_TOOLS = {
   opencode: {
     id: "opencode",
     name: "OpenCode",
-    image: "/providers/opencode.png",
+    image: "/providers/v10/opencode.png",
     color: "#E87040",
     description: "OpenCode AI Terminal Assistant",
     configType: "custom",
@@ -161,7 +161,7 @@ export const CLI_TOOLS = {
   cowork: {
     id: "cowork",
     name: "Claude Cowork",
-    image: "/providers/claude.png",
+    image: "/providers/v10/claude.png",
     color: "#D97757",
     description: "Claude Desktop Cowork (third-party inference)",
     configType: "custom",
@@ -169,7 +169,7 @@ export const CLI_TOOLS = {
   hermes: {
     id: "hermes",
     name: "Hermes Agent",
-    image: "/providers/hermes.png",
+    image: "/providers/v10/hermes.png",
     color: "#8B5CF6",
     description: "Nous Research self-improving AI agent",
     configType: "custom",
@@ -201,7 +201,7 @@ export const CLI_TOOLS = {
   droid: {
     id: "droid",
     name: "Factory Droid",
-    image: "/providers/droid.png",
+    image: "/providers/v10/droid.png",
     color: "#00D4FF",
     description: "Factory Droid AI Assistant",
     configType: "custom",
@@ -209,7 +209,7 @@ export const CLI_TOOLS = {
   cursor: {
     id: "cursor",
     name: "Cursor",
-    image: "/providers/cursor.png",
+    image: "/providers/v10/cursor.png",
     color: "#000000",
     description: "Cursor AI Code Editor",
     configType: "guide",
@@ -230,7 +230,7 @@ export const CLI_TOOLS = {
   cline: {
     id: "cline",
     name: "Cline",
-    image: "/providers/cline.png",
+    image: "/providers/v10/cline.png",
     color: "#5B9BD5",
     description: "Cline AI Coding Assistant",
     configType: "custom",
@@ -238,7 +238,7 @@ export const CLI_TOOLS = {
   kilo: {
     id: "kilo",
     name: "Kilo Code",
-    image: "/providers/kilocode.png",
+    image: "/providers/v10/kilocode.png",
     color: "#FF6B6B",
     description: "Kilo Code AI Assistant",
     configType: "custom",
@@ -246,7 +246,7 @@ export const CLI_TOOLS = {
   roo: {
     id: "roo",
     name: "Roo",
-    image: "/providers/roo.png",
+    image: "/providers/v10/roo.png",
     color: "#FF6B6B",
     description: "Roo AI Assistant",
     configType: "guide",
@@ -261,7 +261,7 @@ export const CLI_TOOLS = {
   continue: {
     id: "continue",
     name: "Continue",
-    image: "/providers/continue.png",
+    image: "/providers/v10/continue.png",
     color: "#7C3AED",
     description: "Continue AI Assistant",
     configType: "guide",
@@ -285,7 +285,7 @@ export const CLI_TOOLS = {
   amp: {
     id: "amp",
     name: "Amp CLI",
-    image: "/providers/amp.png",
+    image: "/providers/v10/amp.png",
     color: "#F97316",
     description: "Sourcegraph Amp coding assistant CLI",
     docsUrl: "/docs?section=cli-tools&tool=amp",
@@ -316,15 +316,15 @@ amp --model "{{model}}"
   qwen: {
     id: "qwen",
     name: "Qwen Code",
-    image: "/providers/qwen.png",
+    image: "/providers/v10/qwen.png",
     color: "#10B981",
-    description: "Alibaba Qwen Code CLI — supports OpenAI, Anthropic & Gemini providers via 9Router",
+    description: "Alibaba Qwen Code CLI. Supports OpenAI, Anthropic & Gemini providers via 9Router",
     docsUrl: "https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/",
     configType: "guide",
     defaultCommand: "qwen",
     notes: [
       { type: "info", text: "Qwen Code supports multiple provider types (openai, anthropic, gemini) via modelProviders in settings.json. 9Router works as an OpenAI-compatible endpoint." },
-      { type: "info", text: "Any model available in 9Router can be used — not just Qwen models. Select from Qwen, Claude, Gemini, GPT, and more." },
+      { type: "info", text: "Any model available in 9Router can be used, not just Qwen models. Select from Qwen, Claude, Gemini, GPT, and more." },
       { type: "warning", text: "Config path: Linux/macOS ~/.qwen/settings.json • Windows %USERPROFILE%\\.qwen\\settings.json" },
       { type: "error", text: "Qwen OAuth free tier was discontinued on 2026-04-15. Use 9Router with alicode/openrouter/anthropic/gemini providers instead." },
     ],
@@ -365,15 +365,15 @@ amp --model "{{model}}"
   "kimi-code": {
     id: "kimi-code",
     name: "Kimi Code",
-    image: "/providers/kimi-coding.png",
+    image: "/providers/v10/kimi-coding.png",
     color: "#1E3A8A",
-    description: "Moonshot Kimi Code CLI — next-gen coding agent (Node.js TUI)",
+    description: "Moonshot Kimi Code CLI, a next-gen coding agent (Node.js TUI)",
     docsUrl: "https://www.kimi.com/code/en",
     configType: "guide",
     defaultCommand: "kimi",
     notes: [
       { type: "info", text: "Kimi Code reads its OpenAI-compatible providers from ~/.kimi-code/config.toml. 9Router is registered as an openai provider with your baseUrl, apiKey and model." },
-      { type: "warning", text: "Config path: ~/.kimi-code/config.toml (override with KIMI_CODE_HOME). Run `kimi` after writing the config — the CLI does not read shell env vars for keys." },
+      { type: "warning", text: "Config path: ~/.kimi-code/config.toml (override with KIMI_CODE_HOME). Run `kimi` after writing the config. The CLI does not read shell env vars for keys." },
     ],
     guideSteps: [
       { step: 1, title: "Install Kimi Code", desc: "curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash  (or npm install -g @moonshot-ai/kimi-code)" },
@@ -408,7 +408,7 @@ capabilities = [ "thinking", "tool_use" ]`,
   "deepseek-tui": {
     id: "deepseek-tui",
     name: "DeepSeek TUI",
-    image: "/providers/deepseek-tui.png",
+    image: "/providers/v10/deepseek-tui.png",
     color: "#4D6BFE",
     description: "DeepSeek Terminal Coding Agent (Rust TUI)",
     docsUrl: "https://github.com/DeepSeek-TUI/DeepSeek-TUI",
@@ -428,7 +428,7 @@ capabilities = [ "thinking", "tool_use" ]`,
   jcode: {
     id: "jcode",
     name: "jcode",
-    image: "/providers/jcode.png",
+    image: "/providers/v10/jcode.png",
     color: "#FF6B35",
     description: "High-performance Rust-based coding agent harness",
     configType: "custom",
@@ -457,7 +457,7 @@ capabilities = [ "thinking", "tool_use" ]`,
   "grok-build": {
     id: "grok-build",
     name: "Grok Build",
-    image: "/providers/grok-cli.png",
+    image: "/providers/v10/grok-cli.png",
     color: "#1DA1F2",
     description: "xAI Grok Build TUI coding agent",
     configType: "custom",
@@ -481,19 +481,19 @@ capabilities = [ "thinking", "tool_use" ]`,
   devin: {
     id: "devin",
     name: "Devin CLI",
-    image: "/providers/devin-cli.png",
+    image: "/providers/v10/devin-cli.png",
     color: "#6366F1",
-    description: "Cognition Devin CLI — local binary called by the Devin CLI provider via ACP/stdio",
+    description: "Cognition Devin CLI, a local binary called by the Devin CLI provider via ACP/stdio",
     configType: "guide",
     installUrl: "https://cli.devin.ai",
     notes: [
       { type: "info", text: "This is a local dependency, not a routed CLI. The Devin CLI provider spawns `devin acp --agent-type summarizer` and relays its output." },
-      { type: "warning", text: "Install the Devin CLI and run `devin auth login` — without it, the provider returns a spawn error on first request." },
+      { type: "warning", text: "Install the Devin CLI and run `devin auth login`. Without it, the provider returns a spawn error on first request." },
     ],
     guideSteps: [
       { step: 1, title: "Install Devin CLI", desc: "Install via the official installer at cli.devin.ai.", docsUrl: "https://cli.devin.ai" },
       { step: 2, title: "Authenticate", desc: "Log in once so the binary stores its own credentials." },
-      { step: 3, title: "Use the provider", desc: "Pick any Devin CLI model under the Providers tab — no API key field needed." },
+      { step: 3, title: "Use the provider", desc: "Pick any Devin CLI model under the Providers tab. No API key field needed." },
     ],
     codeBlock: {
       language: "bash",
@@ -507,13 +507,13 @@ devin --version`,
   opendesign: {
     id: "opendesign",
     name: "OpenDesign",
-    image: "/providers/opendesign.png",
+    image: "/providers/v10/opendesign.png",
     color: "#7C3AED",
-    description: "OpenDesign — claude.ai/design open-sourced! Agent-native design skills pack",
+    description: "OpenDesign, the open-sourced claude.ai/design. Agent-native design skills pack",
     docsUrl: "https://github.com/manalkaff/opendesign",
     configType: "guide",
     notes: [
-      { type: "info", text: "OpenDesign ships as a plugin/skills pack installed into Claude Code, Cursor, OpenAI Codex, Gemini CLI, or OpenCode. It inherits the host agent's model config, so once your host points at 9Router, /opendesign design sessions route through 9Router automatically — no extra env vars needed." },
+      { type: "info", text: "OpenDesign ships as a plugin/skills pack installed into Claude Code, Cursor, OpenAI Codex, Gemini CLI, or OpenCode. It inherits the host agent's model config, so once your host points at 9Router, /opendesign design sessions route through 9Router automatically. No extra env vars needed." },
       { type: "info", text: "Invoke with /opendesign <brief>. Covers decks, wireframes, interactive prototypes, design-system extraction, and brand systems, with a verifier subagent that checks output against the brief." },
     ],
     guideSteps: [
@@ -546,9 +546,9 @@ gemini extensions install https://github.com/manalkaff/opendesign
   pi: {
     id: "pi",
     name: "Pi (pi-coding-agent)",
-    image: "/providers/pi.svg",
+    image: "/providers/v10/pi.svg",
     color: "#6366F1",
-    description: "Pi coding agent — minimal, extensible agent harness (pi.dev)",
+    description: "Pi coding agent, a minimal extensible agent harness (pi.dev)",
     configType: "custom",
     docsUrl: "https://pi.dev",
     notes: [
@@ -561,7 +561,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
   omp: {
     id: "omp",
     name: "Oh My Pi",
-    image: "/providers/omp.png",
+    image: "/providers/v10/omp.png",
     color: "#EC4899",
     description: "Oh My Pi terminal AI agent with auto-discovery support",
     configType: "custom",
@@ -576,7 +576,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
   crush: {
     id: "crush",
     name: "Crush",
-    image: "/providers/crush.png",
+    image: "/providers/v10/crush.png",
     color: "#FB923C",
     description: "Charm Crush terminal AI coding agent",
     configType: "custom",
@@ -591,7 +591,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
   forge: {
     id: "forge",
     name: "ForgeCode",
-    image: "/providers/forge.png",
+    image: "/providers/v10/forge.png",
     color: "#EAB308",
     description: "Antinomy HQ ForgeCode agent harness",
     configType: "custom",
@@ -606,7 +606,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
   smelt: {
     id: "smelt",
     name: "Smelt",
-    image: "/providers/smelt.svg",
+    image: "/providers/v10/smelt.svg",
     color: "#EF4444",
     description: "Smelt terminal AI coding assistant",
     configType: "custom",
@@ -621,7 +621,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
   codewhale: {
     id: "codewhale",
     name: "CodeWhale",
-    image: "/providers/codewhale.svg",
+    image: "/providers/v10/codewhale.svg",
     color: "#4F46E5",
     description: "CodeWhale terminal coding agent (successor to DeepSeek TUI)",
     configType: "custom",

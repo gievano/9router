@@ -24,6 +24,7 @@ import {
   ANTHROPIC_COMPATIBLE_PREFIX,
 } from "@/shared/constants/providers";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { getErrorCode, getRelativeTime } from "@/shared/utils";
 import { useNotificationStore } from "@/store/notificationStore";
 import { useHeaderSearchStore } from "@/store/headerSearchStore";
@@ -102,6 +103,7 @@ function getConnectionErrorTag(connection) {
 const APIKEY_INITIAL_VISIBLE = 20;
 
 export default function ProvidersPage() {
+  const router = useRouter();
   const [connections, setConnections] = useState([]);
   const [providerNodes, setProviderNodes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -422,7 +424,6 @@ export default function ProvidersPage() {
         matchSearch(info.name) &&
         matchStatus(getProviderStats(key, ["cookie", "apikey"])),
     );
-
   // API Key: connected providers first, then alphabetical by name
   const apikeyEntries = Object.entries(APIKEY_PROVIDERS)
     .filter(
@@ -464,7 +465,7 @@ export default function ProvidersPage() {
     anthropicCompatibleProviders.length > 0;
 
   return (
-    <PageShell>
+    <PageShell className="provider-surface">
       <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(17rem,0.85fr)_minmax(0,3fr)] lg:items-start">
         <aside className="flex min-w-0 flex-col gap-5">
       <div className="border-2 border-black bg-surface p-4 shadow-[5px_5px_0_0_rgba(0,0,0,0.9)]">
@@ -922,7 +923,7 @@ export default function ProvidersPage() {
   );
 }
 
-function ProviderCard({ providerId, provider, stats, authType, onToggle, opencodeInstalled = true, cliMode = false, onOpenLaneModal = null }) {
+function ProviderCard({ providerId, provider, stats, authType, onToggle, opencodeInstalled = true, cliMode = false, onOpenLaneModal = null, connectLabel = "", onConnect = null }) {
   const { connected, error, errorCode, errorTime, allDisabled } = stats;
   const isNoAuth = !!provider.noAuth;
 
@@ -949,15 +950,16 @@ function ProviderCard({ providerId, provider, stats, authType, onToggle, opencod
         <div className="flex min-w-0 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {/* The paper stamp gives each complete logo a clear, consistent stage. */}
-            <div className="provider-logo-frame flex size-11 shrink-0 items-center justify-center p-1">
+            <div className="provider-logo-frame flex size-10 shrink-0 items-center justify-center p-1.5">
               <ProviderIcon
-                src={`/providers/${provider.id}.png`}
+                src={`/providers/v10/${provider.id}.png`}
                 alt={provider.name}
-                size={32}
+                size={22}
                 fallbackText={
                   provider.textIcon || provider.id.slice(0, 2).toUpperCase()
                 }
                 fallbackColor={provider.color}
+                framed={false}
               />
             </div>
             <div className="min-w-0">
@@ -994,6 +996,19 @@ function ProviderCard({ providerId, provider, stats, authType, onToggle, opencod
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
+            {onConnect && (
+              <Button
+                size="sm"
+                variant="primary"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  onConnect();
+                }}
+              >
+                {connectLabel || "Connect"}
+              </Button>
+            )}
             {providerId === "opencode" && onOpenLaneModal && (
               <button
                 type="button"
@@ -1002,7 +1017,7 @@ function ProviderCard({ providerId, provider, stats, authType, onToggle, opencod
                   e.stopPropagation();
                   onOpenLaneModal();
                 }}
-                title={cliMode ? "Lane: CLI — click to switch" : "Lane: Direct — click to switch"}
+                title={cliMode ? "Lane: CLI (click to switch)" : "Lane: Direct (click to switch)"}
                 aria-label="Switch OpenCode Free lane"
                 className={`flex size-7 shrink-0 items-center justify-center rounded-lg border transition-all ${
                   cliMode
@@ -1055,6 +1070,8 @@ ProviderCard.propTypes = {
   onToggle: PropTypes.func,
   cliMode: PropTypes.bool,
   onOpenLaneModal: PropTypes.func,
+  connectLabel: PropTypes.string,
+  onConnect: PropTypes.func,
 };
 
 function ApiKeyProviderCard({
@@ -1087,10 +1104,10 @@ function ApiKeyProviderCard({
     const customLogo = getCustomLogo(provider);
     if (customLogo) return customLogo;
     if (isCompatible && (provider.brand === "moonshot" || /moonshot|kimi/i.test(provider.name || "")))
-      return "/providers/moonshot-ai.png";
+      return "/providers/v10/moonshot-ai.png";
     if (isCompatible && provider.apiType)
-      return "/providers/openai.png";
-    if (isAnthropicCompatible) return "/providers/claude.png";
+      return "/providers/v10/openai.png";
+    if (isAnthropicCompatible) return "/providers/v10/claude.png";
     return getProviderIconSrc(provider.id);
   };
 
@@ -1103,15 +1120,16 @@ function ApiKeyProviderCard({
       >
         <div className="flex min-w-0 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="provider-logo-frame flex size-11 shrink-0 items-center justify-center p-1">
+            <div className="provider-logo-frame flex size-10 shrink-0 items-center justify-center p-1.5">
               <ProviderIcon
                 src={getIconPath()}
                 alt={provider.name}
-                size={32}
+                size={22}
                 fallbackText={
                   provider.textIcon || provider.id.slice(0, 2).toUpperCase()
                 }
                 fallbackColor={provider.color}
+                framed={false}
               />
             </div>
             <div className="min-w-0">

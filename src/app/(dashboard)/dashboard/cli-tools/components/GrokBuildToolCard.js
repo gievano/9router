@@ -255,9 +255,9 @@ export default function GrokBuildToolCard({
     <Card padding="xs" className="overflow-hidden">
       <div className="flex items-start justify-between gap-3 hover:cursor-pointer sm:items-center" onClick={onToggle}>
         <div className="flex min-w-0 items-center gap-3">
-          <div className="size-8 flex items-center justify-center shrink-0">
+          <div className="provider-logo-frame size-8 flex items-center justify-center shrink-0">
             <Image
-              src={tool.image || "/providers/grok-cli.png"}
+              src={tool.image || "/providers/v10/grok-cli.png"}
               alt={tool.name}
               width={32}
               height={32}

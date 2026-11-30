@@ -25,10 +25,9 @@ import path from "node:path";
 import process from "node:process";
 import {
   todayStamp,
+  dateVersion,
   bulletsFromCommits,
-  bumpVersion,
   parseSections,
-  latestVersion,
   renderSection,
   spliceChangelog,
 } from "./changelogCore.mjs";
@@ -45,34 +44,40 @@ function git(args, { allowFailure = false } = {}) {
   }
 }
 
-/** Commits from the start of today, oldest first. */
+/** Commits from the start of today, oldest first, with their bodies. */
 function commitsToday(dateStamp) {
-  const raw = git(["log", "--since", `${dateStamp} 00:00:00`, "--pretty=format:%s"], { allowFailure: true });
+  // \x1f separates subject from body, \x1e ends a record, so a body's own
+  // newlines survive intact.
+  const raw = git(["log", "--since", `${dateStamp} 00:00:00`, "--pretty=format:%s%x1f%b%x1e"], { allowFailure: true });
   if (!raw) return [];
   return raw
-    .split("\n")
-    .map((s) => s.trim())
+    .split("\x1e")
+    .map((record) => record.replace(/^\n+/, "").trim())
     .filter(Boolean)
-    .map((subject) => ({ subject }));
+    .map((record) => {
+      const [subject = "", body = ""] = record.split("\x1f");
+      return { subject: subject.trim(), body };
+    })
+    .filter((c) => Boolean(c.subject));
 }
 
-/** First line of a commit message file, or null. Merge commits are skipped. */
+/** Subject and body of a commit message file, or null. Merge commits are skipped. */
 function subjectFromFile(file) {
   if (!file) return null;
   try {
-    const first = readFileSync(file, "utf8").split("\n")[0].trim();
+    const lines = readFileSync(file, "utf8").split("\n");
+    const first = (lines[0] || "").trim();
     if (!first || first.startsWith("Merge ")) return null;
-    return { subject: first };
+    // The rest can still be the editable template, so comment lines are kept
+    // out here; the core drops trailers and blanks as well.
+    const body = lines
+      .slice(1)
+      .filter((line) => !line.trim().startsWith("#"))
+      .join("\n")
+      .trim();
+    return { subject: first, body };
   } catch {
     return null;
-  }
-}
-
-function readVersion() {
-  try {
-    return JSON.parse(readFileSync(PKG, "utf8")).version || "0.0.0";
-  } catch {
-    return "0.0.0";
   }
 }
 
@@ -117,28 +122,33 @@ function main() {
     return 0;
   }
 
-  // Today's section already exists: reuse its version and rebuild the body
-  // from the same commits. This is what keeps a second run idempotent instead
-  // of bumping 0.5.152 to 0.5.153 every time.
+  // Today's section already exists: reuse its version and rebuild the body from
+  // the same commits, so a second run over the same day is idempotent instead of
+  // inventing a new tag. Releases are dated (v27-11-2026), one tag per day.
   const version = todayTop
-    ? (todayTop.title.match(/^v[^\s(]*/) || [])[0]
-    : `v${bumpVersion(latestVersion(existing) || `v${readVersion()}`, {
-        feat: bullets.some((b) => b.section === "Features"),
-      }).replace(/^v/i, "")}`;
+    ? ((todayTop.title.match(/^v[^\s(]*/) || [])[0] || dateVersion(date))
+    : dateVersion(date);
 
   const section = renderSection({ version, date, bullets, commitCount });
   const next = spliceChangelog(existing, section, { version, date });
+
+  // npm's `version` field must stay semver, so a dated tag is written with dots
+  // ("27.11.2026") while the changelog and the UI keep the dashed form.
+  const plain = version.replace(/^v/i, "");
+  const bumped = /^\d{2}-\d{2}-\d{4}$/.test(plain) ? plain.replace(/-/g, ".") : plain;
 
   if (dryRun) {
     console.log(section);
     return 0;
   }
   if (next === existing) {
+    // Nothing new in the body, but package.json can still lag behind the tag
+    // (first run after the version scheme changes), so keep it in step.
+    if (!check) writeVersion(bumped);
     return 0;
   }
 
   writeFileSync(CHANGELOG, next);
-  const bumped = version.replace(/^v/i, "");
   const versionWritten = writeVersion(bumped);
   if (check) {
     console.error("[changelog] CHANGELOG.md is out of date; run: node scripts/generateChangelog.mjs");

@@ -65,6 +65,33 @@ export function todayStamp(date = new Date()) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/** Release tag for a day: ISO "2026-11-27" -> "v27-11-2026". */
+export function dateVersion(dateStamp) {
+  const [year, month, day] = String(dateStamp || "").split("-");
+  if (!year || !month || !day) return "";
+  return `v${day}-${month}-${year}`;
+}
+
+/** True when a version tag is already the day-shaped form, e.g. v27-11-2026. */
+export function isDateVersion(version) {
+  return /^v\d{2}-\d{2}-\d{4}$/.test(String(version || "").trim());
+}
+
+/**
+ * The release date a section heading carries, either as a parenthesised ISO
+ * stamp or inside a day-shaped tag. Null when the heading has no date.
+ */
+export function headingDate(title) {
+  const text = String(title || "");
+  const paren = text.match(HEADING_DATE);
+  if (paren) return paren[1];
+  const iso = text.match(/^(\d{4}-\d{2}-\d{2})\b/);
+  if (iso) return iso[1];
+  const dayFirst = text.match(/^v?(\d{2})-(\d{2})-(\d{4})\b/);
+  if (dayFirst) return `${dayFirst[3]}-${dayFirst[2]}-${dayFirst[1]}`;
+  return null;
+}
+
 /**
  * Split "fix(models): stop the picker" into its parts. A commit with no type is
  * not conventional and is treated as an Internal note rather than dropped.
@@ -117,6 +144,47 @@ function isIgnored(subject) {
   return IGNORED.test(String(subject || "").trim());
 }
 
+// Commit-body lines that are bookkeeping rather than user-facing detail.
+const BODY_TRAILER = /^(signed-off-by|co-authored-by|reviewed-by|refs?|see|cherry picked)\b[:\s]/i;
+const MAX_DETAILS = 8;
+
+/**
+ * Pull readable detail lines out of a commit body. A body is where the actual
+ * scope of a change lives, so it is kept as nested bullets instead of being
+ * thrown away; trailers and filler are dropped, and the list is capped so a
+ * chatty body cannot swamp the section.
+ */
+export function detailsFromBody(body) {
+  const out = [];
+  const seen = new Set();
+  const lines = [];
+  for (const rawLine of String(body || "").split("\n")) {
+    const line = rawLine
+      .replace(/^\s*[-*+]\s+/, "")
+      .replace(/^\s*\d+[.)]\s+/, "")
+      .trim();
+    if (!line) continue;
+    if (line.startsWith("#")) continue;
+    if (BODY_TRAILER.test(line)) continue;
+    // A continuation is any line whose predecessor did not end a sentence:
+    // commit bodies are hard-wrapped mid-phrase, so gluing them back is the only
+    // way the bullet reads as one statement instead of three half-sentences.
+    const prev = lines[lines.length - 1];
+    const continues = prev && !/[.!?)]$/.test(prev);
+    if (continues) lines[lines.length - 1] = `${prev} ${line}`;
+    else lines.push(line);
+  }
+  for (const line of lines) {
+    const detail = line.length > 220 ? `${line.slice(0, 217)}...` : line;
+    const key = detail.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(detail);
+    if (out.length >= MAX_DETAILS) break;
+  }
+  return out;
+}
+
 /**
  * Commits -> bullets. `extra` is the commit being created right now (a git hook
  * runs before the object exists), so it is folded in with today's date.
@@ -131,13 +199,19 @@ export function bulletsFromCommits(commits, extra) {
     const parsed = parseConventional(commit.subject);
     const section = sectionFor(parsed);
     const bullet = `- **${areaFor({ scope: parsed.scope, text: parsed.text })}**: ${parsed.text}`;
-    if (!bySection.has(section)) bySection.set(section, new Set());
-    bySection.get(section).add(bullet);
+    if (!bySection.has(section)) bySection.set(section, new Map());
+    const bucket = bySection.get(section);
+    const details = detailsFromBody(commit.body);
+    const merged = bucket.get(bullet) || [];
+    for (const detail of details) {
+      if (!merged.includes(detail)) merged.push(detail);
+    }
+    bucket.set(bullet, merged);
   }
 
   const out = [];
   for (const section of SECTION_ORDER) {
-    for (const bullet of bySection.get(section) || []) out.push({ section, bullet });
+    for (const [bullet, details] of bySection.get(section) || []) out.push({ section, bullet, details });
   }
   return out;
 }
@@ -161,7 +235,7 @@ export function parseSections(md) {
     const m = line.match(VERSION_HEADING);
     if (m) {
       if (cur) sections.push(cur);
-      cur = { title: m[1].trim(), date: (m[1].match(HEADING_DATE) || [])[1] || null, body: "", start: 0 };
+      cur = { title: m[1].trim(), date: headingDate(m[1]), body: "", start: 0 };
     } else if (cur) {
       cur.body += line + "\n";
     }
@@ -178,18 +252,21 @@ export function latestVersion(md) {
 
 /** Date of the newest section, ISO, or null. */
 export function latestDate(md) {
-  const first = String(md || "").match(/^#{1,2}\s+(v[0-9][^\n]*)$/im);
-  return first ? ((first[1].match(HEADING_DATE) || [])[1] || null) : null;
+  const first = String(md || "").match(/^#{1,2}\s+(v?\d[^\n]*)$/im);
+  return first ? headingDate(first[1]) : null;
 }
 
 export function renderSection({ version, date, bullets, commitCount }) {
   const bySection = new Map();
-  for (const { section, bullet } of bullets) {
+  for (const { section, bullet, details } of bullets) {
     if (!bySection.has(section)) bySection.set(section, []);
-    bySection.get(section).push(bullet);
+    const lines = [bullet];
+    for (const detail of details || []) lines.push(`  - ${detail}`);
+    bySection.get(section).push(lines.join("\n"));
   }
-  const commitLabel = commitCount ? ` · ${commitCount} commit${commitCount === 1 ? "" : "s"}` : "";
-  const parts = [`# ${version} (${date})${commitLabel}`];
+  // One heading per entry, date first and no release tag: "# 2026-11-27 · 9 changes".
+  const changeLabel = ` · ${bullets.length} change${bullets.length === 1 ? "" : "s"}`;
+  const parts = [`# ${date}${changeLabel}`];
   for (const section of SECTION_ORDER) {
     const lines = bySection.get(section);
     if (lines && lines.length) parts.push(`## ${section}\n${lines.join("\n")}`);
@@ -202,34 +279,18 @@ export function renderSection({ version, date, bullets, commitCount }) {
  * section is the same version+date (the regenerate-today case).
  */
 export function spliceChangelog(md, section, { version, date }) {
-  const text = String(md || "").trim();
-  // Match the FIRST LINE only: VERSION_HEADING is anchored with $ and the
-  // changelog is multiline, so running it against the whole document never
-  // matches a heading and every run would prepend a duplicate section.
-  const firstLine = text.split("\n")[0];
-  const match = firstLine.match(VERSION_HEADING);
-  const firstIsSame = Boolean(match)
-    && match[1].trim().startsWith(version)
-    && ((match[1].match(HEADING_DATE) || [])[1] || null) === date;
-
-  if (firstIsSame) {
-    // Skip the WHOLE old section (heading + body), not just the heading line,
-    // or the old body is kept and the new one is prepended on top of it.
-    const rest = text.slice(match[0].length + (text[match[0].length] === "\n" ? 1 : 0));
-    // Locate the next version heading by scanning lines: VERSION_HEADING is $
-    // -anchored without the m flag, so a whole-document match silently fails
-    // and everything below the first section would be dropped.
-    const restLines = rest.split("\n");
-    let after = "";
-    for (let i = 0; i < restLines.length; i += 1) {
-      if (restLines[i].match(VERSION_HEADING)) {
-        after = restLines.slice(i).join("\n");
-        break;
-      }
-    }
-    return `${section}\n\n${after}`.trim() + "\n";
-  }
-  return `${section}\n\n${text}`.trim() + "\n";
+  // Blocks are "H1 + body" separated by a `---` rule. Split on the rule so a
+  // section never swallows its neighbour, then replace or prepend block one.
+  const blocks = String(md || "")
+    .split(/\n+---\n+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+  const head = blocks.length ? blocks[0].split("\n")[0].replace(/^#\s*/, "") : "";
+  const same = head.startsWith(date)
+    || (head.startsWith(version) && headingDate(head) === date);
+  if (same) blocks[0] = String(section).trim();
+  else blocks.unshift(String(section).trim());
+  return `${blocks.join("\n\n---\n\n")}\n`;
 }
 
 export { SECTION_ORDER, AREA_KEYWORDS };

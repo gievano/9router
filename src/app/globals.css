@@ -7,6 +7,7 @@
    that ordering - only the layer - so right after tailwindcss is just tidy. */
 @import "../shared/styles/chrome.css";
 @import "../shared/styles/neobrutalism.css";
+@import "../shared/styles/provider-console.css";
 /* Icon font comes from the material-symbols package; declared here instead of importing
    the package stylesheet because its unlayered .material-symbols-outlined rule would
    outrank every Tailwind text-[..] utility and pin all icons to 24px.
@@ -811,4 +812,93 @@ button:disabled,
   border: none;
   border-top: 1px solid var(--color-border);
   margin: 1.5rem 0;
+}
+
+/* ---- Provider marks -------------------------------------------------------
+   One tile for every provider logo in every surface (provider directory,
+   detail console, media/embed cards, model picker, CLI tools, usage topology).
+   The artwork is pre-normalised to a 256x256 square with 12.5% baked padding,
+   so the tile only has to be square, clipped and lightly framed; padding from
+   the call sites (p-1.5 etc.) is zeroed here to stop double inset. */
+.provider-logo-frame {
+  --mark-ink: #191817;
+  box-sizing: border-box;
+  padding: 0;
+  border: 2px solid var(--mark-ink);
+  border-radius: 26%;
+  overflow: hidden;
+  background-color: #fff;
+  box-shadow:
+    0 2px 0 0 var(--mark-ink),
+    0 3px 8px -3px rgb(25 24 23 / 0.35);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+html.dark .provider-logo-frame,
+html[data-theme="dark"] .provider-logo-frame {
+  --mark-ink: #f6f6f7;
+  background-color: #fff;
+  box-shadow:
+    0 2px 0 0 var(--mark-ink),
+    0 3px 10px -3px rgb(0 0 0 / 0.55);
+}
+/* Interactive rows lift the tile instead of recolouring it. */
+a:hover > .provider-logo-frame,
+button:hover > .provider-logo-frame,
+[role="button"]:hover > .provider-logo-frame,
+.provider-row:hover .provider-logo-frame {
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 0 var(--mark-ink),
+    0 6px 14px -4px rgb(25 24 23 / 0.4);
+}
+.provider-logo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  display: block;
+}
+/* Some call sites wrap ProviderIcon in their own frame; the inner one must not
+   stack a second border/shadow. */
+.provider-logo-frame .provider-logo-frame {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
+}
+
+/* ---- Uniform controls -----------------------------------------------------
+   Every icon-only button is a 36x36 square in every menu. Call sites used to
+   size them by padding (p-1, p-1.5, p-2), which produced 22x32, 28x36 and
+   30x36 controls sitting in one row; the square target makes a row of actions
+   line up and keeps the touch area honest on mobile. Buttons that carry text
+   or a badge keep their own size. */
+/* Responsive pairs (`hidden md:flex` / `md:hidden`) must still be honoured, so
+   the box metrics live in one rule and the display lives in another that skips
+   any button carrying a hidden token. */
+button:has(> .material-symbols-outlined:only-child):not([class*="px-"]):not([class*="w-full"]) {
+  box-sizing: border-box;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  flex: 0 0 auto;
+}
+button:has(> .material-symbols-outlined:only-child):not([class*="px-"]):not([class*="w-full"]):not(.hidden):not([class*=":hidden"]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Provider marks, squared off ------------------------------------------
+   Provider artwork is always a 256x256 square, so it can be rendered as a 1:1
+   tile with rounded sides anywhere. Some surfaces (model picker, combo rows,
+   media cards) ask for the bare icon with framed={false}; without this rule
+   those marks showed their artwork's own square corners. */
+/* The frame already gets an explicit 1:1 width/height from ProviderIcon, so
+   the rule below only rounds the artwork. Forcing aspect-ratio here would
+   square off any call site that stretches the frame (w-full provider cards
+   became 366x366 towers). */
+img[src*="/providers/"] {
+  border-radius: 22%;
+  object-fit: contain;
 }

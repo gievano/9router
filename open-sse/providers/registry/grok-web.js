@@ -12,14 +12,19 @@ export default {
     color: "#1DA1F2",
     textIcon: "GW",
     website: "https://grok.com",
+
+    notice: {
+      signupUrl: "https://grok.com",
+      apiKeyUrl: "https://grok.com",
+      text: "Grok web chat and Imagine media (Grok 4, Grok 4 Mini, Grok 3, Grok 3 Thinking, Grok Imagine image and video). Open grok.com, log in, then copy the \"sso\" cookie (plus \"cf_clearance\" if you want image/video generation) from DevTools → Application → Cookies → grok.com and paste the whole Cookie header here. For best session longevity, exporting from Firefox is recommended.",
+    },
   },
   category: "webCookie",
   authType: "cookie",
-  // LLM chat enabled on this fork (upstream parks chat: image + video only).
-  // Grok's web chat is rate-gated; Imagine still works.
+  // Image + video only: Grok's web chat is rate-gated, but Imagine works.
   serviceKinds: ["llm", "image", "video"],
   videoConfig: { executorDriven: true },
-  authHint: "Paste your full grok.com Cookie header (sso + sso-rw + cf_clearance — needed for chat and image/video generation)",
+  authHint: "Paste your full grok.com Cookie header (sso + cf_clearance — needed for image/video generation)",
   transport: {
     baseUrl: "https://grok.com/rest/app-chat/conversations/new",
     format: "grok-web",
