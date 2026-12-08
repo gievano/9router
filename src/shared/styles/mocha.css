@@ -6,7 +6,7 @@
  * accent. Blur is applied to the actual card wrappers + sidebar so it stays fast.
  *
  * Scoped to html.materialyou (the class the app applies) and replaces the
- * Material You stylesheet. Defines the --md-*/--v2-*/base --color-* roles the
+ * Material You stylesheet. Defines the --md-* / --v2-* / base --color-* roles the
  * components read, plus shell scaffolding and a consistent spacing rhythm.
  */
 
