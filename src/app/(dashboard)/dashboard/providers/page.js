@@ -18,7 +18,6 @@ import { OAUTH_PROVIDERS, APIKEY_PROVIDERS } from "@/shared/constants/config";
 import {
   FREE_PROVIDERS,
   UNAUTH_PROVIDERS,
-  FREE_TIER_PROVIDERS,
   WEB_COOKIE_PROVIDERS,
   OPENAI_COMPATIBLE_PREFIX,
   ANTHROPIC_COMPATIBLE_PREFIX,
@@ -27,7 +26,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { getErrorCode, getRelativeTime } from "@/shared/utils";
 import { useNotificationStore } from "@/store/notificationStore";
-import { useHeaderSearchStore } from "@/store/headerSearchStore";
 import { useTaskStore } from "@/store/taskStore";
 import ModelAvailabilityBadge from "./components/ModelAvailabilityBadge";
 import AddCompatibleModal from "./components/AddCompatibleModal";
@@ -123,14 +121,8 @@ export default function ProvidersPage() {
   const [togglingCliMode, setTogglingCliMode] = useState(false);
   const [laneBannerOpen, setLaneBannerOpen] = useState(false);
   const notify = useNotificationStore();
-  const searchQuery = useHeaderSearchStore((s) => s.query);
-  const registerSearch = useHeaderSearchStore((s) => s.register);
-  const unregisterSearch = useHeaderSearchStore((s) => s.unregister);
+  const [searchQuery, setSearchQuery] = useState("");
 
-  useEffect(() => {
-    registerSearch("Search providers...");
-    return () => unregisterSearch();
-  }, [registerSearch, unregisterSearch]);
 
   const matchSearch = (name) => {
     if (!searchQuery.trim()) return true;
@@ -331,7 +323,7 @@ export default function ProvidersPage() {
       id: node.id,
       name: node.name || "OpenAI Compatible",
       brand: node.brand,
-      color: (node.brand === "moonshot" || /moonshot|kimi/i.test(node.name || "")) ? "#6366F1" : "#10A37F",
+      color: (node.brand === "moonshot" || /moonshot|kimi/i.test(node.name || "")) ? "#386a20" : "#10A37F",
       textIcon: "OC",
       apiType: node.apiType,
       logo: node.logo,
@@ -345,7 +337,7 @@ export default function ProvidersPage() {
     .map((node) => ({
       id: node.id,
       name: node.name || "Anthropic Compatible",
-      color: "#D97757",
+      color: "#9ba3b1",
       textIcon: "AC",
       logo: node.logo,
     }))
@@ -360,10 +352,10 @@ export default function ProvidersPage() {
     if (key === "kiro") return ["oauth", "apikey", "api_key"];
     const modes = info?.authModes;
     // Free-tier and API-key providers default to supporting apikey even when the
-    // registry entry omits authModes (e.g. cloudflare-ai, byteplus, ollama,
+    // registry entry omits authModes (e.g. cf, byteplus, ollama,
     // vertex) - otherwise their apikey connections are invisible on the grid card.
     if (!Array.isArray(modes)) {
-      return key in FREE_TIER_PROVIDERS || key in APIKEY_PROVIDERS
+      return key in APIKEY_PROVIDERS
         ? ["oauth", "apikey", "api_key"]
         : "oauth";
     }
@@ -375,6 +367,7 @@ export default function ProvidersPage() {
     Object.entries(OAUTH_PROVIDERS).filter(
       ([key, info]) =>
         !info.hidden &&
+        (info.serviceKinds ?? ["llm"]).includes("llm") &&
         matchSearch(info.name) &&
         matchStatus(getProviderStats(key, dualAuthTypes(info, key)), info.noAuth),
     ),
@@ -383,44 +376,15 @@ export default function ProvidersPage() {
   const unauthEntries = Object.entries(UNAUTH_PROVIDERS).filter(
     ([key, info]) =>
       !info.hidden &&
+      (info.serviceKinds ?? ["llm"]).includes("llm") &&
       matchSearch(info.name) &&
       matchStatus(getProviderStats(key, dualAuthTypes(info, key)), info.noAuth),
   );
-  const freeEntries = Object.entries(FREE_PROVIDERS)
-    .filter(
-      ([key, info]) =>
-        !info.hidden &&
-        !(key in UNAUTH_PROVIDERS) &&
-        matchSearch(info.name) &&
-        matchStatus(getProviderStats(key, dualAuthTypes(info, key)), info.noAuth),
-    )
-    .sort(([, a], [, b]) => (b.noAuth ? 1 : 0) - (a.noAuth ? 1 : 0));
-  // Free Tier cards may be oauth-only (e.g. kimchi) or dual-auth, so count via
-  // dualAuthTypes per provider instead of a fixed "apikey" - otherwise oauth
-  // connections are invisible here (mismatch with the detail page).
-  const freeTierEntries = Object.entries(FREE_TIER_PROVIDERS)
-    .filter(
-      ([key, info]) =>
-        !info.hidden &&
-        matchSearch(info.name) &&
-        (info.serviceKinds ?? ["llm"]).includes("llm") &&
-        matchStatus(getProviderStats(key, dualAuthTypes(info, key)), info.noAuth),
-    )
-    .sort(([ka, a], [kb, b]) => {
-      const pa = a.priority ?? 999;
-      const pb = b.priority ?? 999;
-      if (pa !== pb) return pa - pb;
-      const noAuthDiff = (b.noAuth ? 1 : 0) - (a.noAuth ? 1 : 0);
-      if (noAuthDiff !== 0) return noAuthDiff;
-      const ca = getProviderStats(ka, dualAuthTypes(a, ka)).connected > 0 ? 0 : 1;
-      const cb = getProviderStats(kb, dualAuthTypes(b, kb)).connected > 0 ? 0 : 1;
-      if (ca !== cb) return ca - cb;
-      return (a.name || "").localeCompare(b.name || "");
-    });
   const webCookieEntries = Object.entries(WEB_COOKIE_PROVIDERS)
     .filter(
       ([key, info]) =>
         !info.hidden &&
+        (info.serviceKinds ?? ["llm"]).includes("llm") &&
         matchSearch(info.name) &&
         matchStatus(getProviderStats(key, ["cookie", "apikey"])),
     );
@@ -457,8 +421,7 @@ export default function ProvidersPage() {
 
   const hasAnyResult =
     oauthEntries.length > 0 ||
-    freeEntries.length > 0 ||
-    freeTierEntries.length > 0 ||
+    unauthEntries.length > 0 ||
     webCookieEntries.length > 0 ||
     apikeyEntries.length > 0 ||
     compatibleProviders.length > 0 ||
@@ -468,12 +431,11 @@ export default function ProvidersPage() {
     <PageShell className="provider-surface">
       <div className="grid min-w-0 grid-cols-1 gap-5 lg:grid-cols-[minmax(17rem,0.85fr)_minmax(0,3fr)] lg:items-start">
         <aside className="flex min-w-0 flex-col gap-5">
-      <div className="border-2 border-black bg-surface p-4 shadow-[5px_5px_0_0_rgba(0,0,0,0.9)]">
+      <div className="neo-panel rounded-[var(--r-card)] bg-surface p-4 shadow-[var(--elev-1)]">
         <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-primary">UPSTREAMS / 02</p>
-        <h1 className="mt-1 text-2xl font-black tracking-tight text-text-main">Providers</h1>
-        <p className="mt-2 text-sm leading-relaxed text-text-muted">Manage provider connections, availability and custom endpoints.</p>
+        <p className="mt-1 text-sm leading-relaxed text-text-muted">Manage provider connections, availability and custom endpoints.</p>
       </div>
-      <div className="flex items-center justify-between gap-3 border-2 border-black bg-surface p-3 shadow-[4px_4px_0_0_rgba(0,0,0,0.9)]">
+      <div className="flex items-center justify-between gap-3 neo-panel rounded-[var(--r-card)] bg-surface p-4 shadow-[var(--elev-1)]">
         <span className="text-xs font-bold uppercase tracking-wide">Connection status</span>
         <select
           value={statusFilter}
@@ -501,7 +463,7 @@ export default function ProvidersPage() {
       )}
 
       {/* Custom Providers (OpenAI/Anthropic/MoonshotAI Compatible) - dynamic */}
-      <div className="flex flex-col gap-4 border-2 border-black bg-surface p-4 shadow-[5px_5px_0_0_rgba(0,0,0,0.9)]">
+      <div className="flex flex-col gap-4 neo-panel rounded-[var(--r-card)] bg-surface p-4 shadow-[var(--elev-1)]">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:items-stretch lg:flex-col">
           <h2 className="min-w-0 break-words text-lg sm:text-xl font-semibold leading-tight">
             Custom Providers (OpenAI/<wbr />Anthropic/<wbr />MoonshotAI)
@@ -538,9 +500,9 @@ export default function ProvidersPage() {
         </div>
         {compatibleProviders.length === 0 &&
         anthropicCompatibleProviders.length === 0 ? (
-          <div className="flex items-center justify-center gap-2 py-2 border border-dashed border-border rounded-xl text-text-muted text-sm">
-            <span className="material-symbols-outlined text-[18px]">extension_off</span>
-            <span>No custom providers - use buttons above to add OpenAI/Anthropic/MoonshotAI compatible endpoints</span>
+          <div className="flex flex-col items-center justify-center gap-2 px-4 py-4 border border-dashed border-border rounded-xl text-text-muted text-sm text-center">
+            <span className="material-symbols-outlined text-[22px]">extension_off</span>
+            <span className="max-w-md text-center">No custom providers - use buttons above to add OpenAI/Anthropic/MoonshotAI compatible endpoints</span>
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-3">
@@ -564,6 +526,31 @@ export default function ProvidersPage() {
 
         </aside>
         <main className="flex min-w-0 flex-col gap-6">
+      <div className="neo-panel ml-auto w-full rounded-[var(--r-card)] bg-surface p-3 shadow-[var(--elev-1)] sm:max-w-xs">
+        <div className="md-search-shell relative w-full">
+          <span className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">
+            manage_search
+          </span>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search providers..."
+            aria-label="Search providers"
+            className="md-search-bare w-full pl-10 pr-9 text-sm text-text-main"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted transition-colors hover:text-text-main"
+            >
+              <span className="material-symbols-outlined text-[16px]">close_small</span>
+            </button>
+          )}
+        </div>
+      </div>
       {/* OAuth Providers */}
       {oauthEntries.length > 0 && (
       <div className="flex flex-col gap-4">
@@ -576,7 +563,7 @@ export default function ProvidersPage() {
             <button
               onClick={() => handleBatchTest("oauth")}
               disabled={!!testingMode}
-              className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors sm:w-auto sm:py-1.5 ${
+              className={`flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors sm:w-auto ${
                 testingMode === "oauth"
                   ? "bg-primary/20 border-primary/40 text-primary animate-pulse"
                   : "bg-bg border-border text-text-muted hover:text-text-main hover:border-primary/40"
@@ -637,73 +624,6 @@ export default function ProvidersPage() {
       </div>
       )}
 
-      {/* Free Tier Providers */}
-      {(freeEntries.length > 0 || freeTierEntries.length > 0) && (
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 border-b-2 border-black pb-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-lg sm:text-xl font-semibold flex items-center gap-2 leading-tight">
-            Free Tier Providers
-          </h2>
-          <button
-            onClick={() => handleBatchTest("free")}
-            disabled={!!testingMode}
-            className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors sm:w-auto sm:py-1.5 ${
-              testingMode === "free"
-                ? "bg-primary/20 border-primary/40 text-primary animate-pulse"
-                : "bg-bg border-border text-text-muted hover:text-text-main hover:border-primary/40"
-            }`}
-            title="Test all Free connections"
-            aria-label="Test all Free provider connections"
-          >
-            <span
-              className={`material-symbols-outlined text-[14px]${testingMode === "free" ? " animate-spin" : ""}`}
-            >
-              play_circle
-            </span>
-            Test All
-          </button>
-        </div>
-        <div className="grid grid-cols-1 auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-          {freeEntries.map(([key, info]) => {
-            // Dual-auth (e.g. kiro): count/toggle oauth + apikey/api_key so the
-            // card total matches the provider detail page.
-            const freeAuthTypes = dualAuthTypes(info, key);
-            return (
-              <ProviderCard
-                key={key}
-                providerId={key}
-                provider={info}
-                stats={getProviderStats(key, freeAuthTypes)}
-                authType="free"
-                opencodeInstalled={opencodeInstalled}
-                cliMode={opencodeCliMode}
-                onOpenLaneModal={key === "opencode" ? () => {
-                  setSelectedLaneMode(opencodeCliMode);
-                  setLaneBannerOpen(true);
-                } : null}
-                onToggle={(active) =>
-                  handleToggleProvider(key, freeAuthTypes, active)
-                }
-              />
-            );
-          })}
-          {freeTierEntries.map(([key, info]) => {
-            const freeAuthTypes = dualAuthTypes(info, key);
-            return (
-              <ApiKeyProviderCard
-                key={key}
-                providerId={key}
-                provider={info}
-                stats={getProviderStats(key, freeAuthTypes)}
-                authType={Array.isArray(freeAuthTypes) ? (freeAuthTypes[0] ?? "apikey") : freeAuthTypes}
-                onToggle={(active) => handleToggleProvider(key, freeAuthTypes, active)}
-              />
-            );
-          })}
-        </div>
-      </div>
-      )}
-
       {/* Web Cookie Providers - use browser subscription cookie instead of API key */}
       {webCookieEntries.length > 0 && (
       <div className="flex flex-col gap-4">
@@ -737,7 +657,7 @@ export default function ProvidersPage() {
           <button
             onClick={() => handleBatchTest("apikey")}
             disabled={!!testingMode}
-            className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors sm:w-auto sm:py-1.5 ${
+            className={`flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors sm:w-auto ${
               testingMode === "apikey"
                 ? "bg-primary/20 border-primary/40 text-primary animate-pulse"
                 : "bg-bg border-border text-text-muted hover:text-text-main hover:border-primary/40"
@@ -768,7 +688,7 @@ export default function ProvidersPage() {
         {!isApikeySearching && !showAllApikey && hiddenApikeyCount > 0 && (
           <button
             onClick={() => setShowAllApikey(true)}
-            className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-primary/40 px-3 py-2.5 text-sm font-medium text-primary transition-colors hover:border-primary hover:bg-primary/5"
+            className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-primary/40 px-3 text-xs font-medium text-primary transition-colors hover:border-primary hover:bg-primary/5"
           >
             <span className="material-symbols-outlined text-[16px]">keyboard_arrow_down</span>
             Show all {apikeyEntries.length} providers
@@ -898,12 +818,12 @@ export default function ProvidersPage() {
           className="fixed inset-0 z-50 flex items-start justify-center px-3 pt-[6vh] sm:pt-[10vh]"
           onClick={() => setTestResults(null)}
         >
-          <div className="absolute inset-0 bg-scrim " />
+          <div className="absolute inset-0 bg-scrim" />
           <div
             className="relative bg-surface border border-border rounded-xl w-full max-w-[600px] max-h-[86vh] sm:max-h-[80vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-border bg-surface/95  rounded-t-xl">
+            <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-border bg-surface/95 rounded-t-xl">
               <h3 className="font-semibold">Test Results</h3>
               <button
                 onClick={() => setTestResults(null)}
@@ -931,7 +851,7 @@ function ProviderCard({ providerId, provider, stats, authType, onToggle, opencod
     free: "bg-green-500",
     oauth: "bg-blue-500",
     apikey: "bg-amber-500",
-    compatible: "bg-orange-500",
+    compatible: "bg-[#9ba3b1]",
   };
   const dotLabels = {
     free: "Free",
@@ -1091,7 +1011,7 @@ function ApiKeyProviderCard({
     free: "bg-green-500",
     oauth: "bg-blue-500",
     apikey: "bg-amber-500",
-    compatible: "bg-orange-500",
+    compatible: "bg-[#9ba3b1]",
   };
   const dotLabels = {
     free: "Free",

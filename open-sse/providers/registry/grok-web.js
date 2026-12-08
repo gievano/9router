@@ -1,11 +1,9 @@
 export default {
-  id: "grok-web",
-  priority: 150,
-  alias: "grok-web",
-  aliases: [
-    "gw",
-  ],
+  id: "gw",
+  alias: "gw",
+  aliases: ["gw", "grok-web"],
   uiAlias: "gw",
+  priority: 150,
   display: {
     name: "Grok Web (Subscription)",
     icon: "auto_awesome",
@@ -27,7 +25,7 @@ export default {
   authHint: "Paste your full grok.com Cookie header (sso + cf_clearance — needed for image/video generation)",
   transport: {
     baseUrl: "https://grok.com/rest/app-chat/conversations/new",
-    format: "grok-web",
+    format: "gw",
     authType: "cookie",
   },
   models: [
@@ -45,6 +43,14 @@ export default {
     { id: "grok-4.1-expert", name: "Grok 4.1 Expert" },
     { id: "grok-4.1-thinking", name: "Grok 4.1 Thinking" },
     { id: "grok-4.2", name: "Grok 4.2 (4.20 Beta)" },
+    { id: "grok-4.7", name: "Grok 4.7" },
+    { id: "grok-4.5", name: "Grok 4.5" },
+    { id: "grok-imagine-video-1.5-lite", name: "Grok Imagine Video 1.5 Lite" },
+    { id: "grok-4.3", name: "Grok 4.3" },
+    { id: "grok-4.6", name: "Grok 4.6" },
+    { id: "grok-imagine-video", name: "Grok Imagine Video" },
+    { id: "grok-imagine-image", name: "Grok Imagine Image" },
+    { id: "grok-imagine-video-1.5", name: "Grok Imagine Video 1.5" },
   ],
   passthroughModels: true,
 };

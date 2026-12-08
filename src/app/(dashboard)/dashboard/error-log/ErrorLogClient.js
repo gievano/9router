@@ -152,10 +152,6 @@ export default function ErrorLogClient() {
         {/* Header & Metrics */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 rounded-2xl border border-border-subtle px-4 py-4 sm:px-5">
           <div>
-            <h1 className="text-xl font-bold text-text-main flex items-center gap-2">
-              <span className="material-symbols-outlined text-[24px] text-rose-500">troubleshoot</span>
-              Error Monitor
-            </h1>
             <p className="text-xs text-text-muted mt-0.5">
               Diagnostic trace records, upstream gateway exceptions, and rate limit occurrences.
             </p>
@@ -204,7 +200,7 @@ export default function ErrorLogClient() {
         {/* Search & Status Filters */}
         <Card className="flex flex-col overflow-hidden rounded-2xl border-border bg-surface">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 px-4 py-3 border-b border-border/60 bg-surface-2/30">
-            <div className="flex items-center gap-2 flex-1 min-w-[220px] rounded-xl border border-border-subtle px-3 min-h-10">
+            <div className="md-search-shell flex items-center gap-2 w-full sm:w-[320px]">
               <span className="material-symbols-outlined text-[18px] text-text-muted">manage_search</span>
               <input
                 type="text"

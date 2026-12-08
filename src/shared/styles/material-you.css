@@ -1,0 +1,1048 @@
+/*
+ * 9Router, Material You (Material 3) visual system
+ * -------------------------------------------------
+ * Replaces the neobrutalist ink-and-paper language with M3: tonal color
+ * roles, 8/12/16/24/28 shape scale, elevation instead of outlines, sentence
+ * case labels and a calm surface hierarchy.
+ *
+ * All rules are scoped to `html.materialyou` so the legacy theme layer keeps
+ * compiling untouched. Tailwind v4 emits `var(--color-*)`, `var(--radius-*)`
+ * and shadow tokens, therefore most of the migration happens by re-mapping
+ * tokens here; the rest is component-level glue for class names that were
+ * authored for the old skin.
+ */
+
+html.materialyou {
+  color-scheme: light;
+
+  /* ---- M3 baseline color roles (light) ------------------------------- */
+  --md-primary: #386a20;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #dcefd0;
+  --md-on-primary-container: #16300a;
+  --md-secondary: #52634a;
+  --md-on-secondary: #ffffff;
+  --md-secondary-container: #d3e7c6;
+  --md-on-secondary-container: #1b2a13;
+  --md-tertiary: #3a6560;
+  --md-tertiary-container: #cfe9e2;
+  --md-on-tertiary: #ffffff;
+  --md-on-tertiary-container: #1b2a13;
+  --md-error: #b3261e;
+  --md-on-error: #ffffff;
+  --md-error-container: #f9dedc;
+  --md-on-error-container: #410e0b;
+  --md-success: #146c2e;
+  --md-success-container: #c4eed0;
+  --md-warning: #8b5000;
+  --md-warning-container: #ffdea6;
+  --md-info: #00639b;
+  --md-info-container: #cfe5ff;
+
+  --md-surface: #f8fcf4;
+  --md-surface-dim: #d3dfc7;
+  --md-surface-container-lowest: #ffffff;
+  --md-surface-container-low: #f5faf0;
+  --md-surface-container: #eef6e6;
+  --md-surface-container-high: #e7f0dc;
+  --md-surface-container-highest: #dfe8d3;
+  --md-on-surface: #1a2a12;
+  --md-on-surface-variant: #44483d;
+  --md-outline: #74796c;
+  --md-outline-variant: #c4c9b9;
+  --md-scrim: rgba(22, 28, 18, 0.42);
+
+  /* ---- M3 shape scale ------------------------------------------------ */
+  --md-shape-xs: 4px;
+  --md-shape-s: 8px;
+  --md-shape-m: 12px;
+  --md-shape-l: 16px;
+  --md-shape-xl: 24px;
+  --md-shape-xxl: 28px;
+
+  /* ---- M3 elevation -------------------------------------------------- */
+  --md-elev-1: 0 1px 2px rgba(22, 28, 18, 0.10), 0 1px 3px 1px rgba(22, 28, 18, 0.06);
+  --md-elev-2: 0 1px 2px rgba(22, 28, 18, 0.10), 0 2px 6px 2px rgba(22, 28, 18, 0.07);
+  --md-elev-3: 0 4px 8px 3px rgba(22, 28, 18, 0.07), 0 1px 3px rgba(22, 28, 18, 0.10);
+  --md-state-hover: 0.08;
+  --md-state-press: 0.12;
+
+  /* ---- Legacy token bridge ------------------------------------------- */
+  --color-brand-50: #eefae2;
+  --color-brand-100: #dcefd0;
+  --color-brand-200: #b9e39c;
+  --color-brand-300: #9ccf80;
+  --color-brand-400: #7ab75f;
+  --color-brand-500: #386a20;
+  --color-brand-600: #4e8433;
+  --color-brand-700: #2c5518;
+  --color-brand-800: #16300a;
+  --color-brand-900: #16300a;
+  --color-primary: var(--md-primary);
+  --color-primary-hover: #4e8433;
+
+  --color-bg: #f5faf0;
+  --color-bg-alt: #eef6e6;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef6e6;
+  --color-surface-3: #e7f0dc;
+  --color-sidebar: #eef6e6;
+  --color-border: #dfe8d3;
+  --color-border-subtle: #e7f0dc;
+  --color-border-hover: #c2cbb4;
+  --color-text: var(--md-on-surface);
+  --color-text-main: var(--md-on-surface);
+  --color-text-muted: #4e5646;
+  --color-text-subtle: #74796c;
+  --color-danger: #b3261e;
+  --color-success: #146c2e;
+  --color-warning: #8b5000;
+  --color-info: #00639b;
+
+  --color-bg-base: var(--color-bg);
+  --color-bg-subtle: var(--color-bg-alt);
+  --color-bg-secondary: var(--color-surface-2);
+  --color-bg-tertiary: var(--color-surface-3);
+  --color-surface-secondary: var(--color-surface-2);
+  --color-text-primary: var(--color-text-main);
+  --color-bg-hover: #e9f3df;
+  --color-bg-dark: #1a2a12;
+  --color-surface-dark: #1a2a12;
+  --color-sidebar-dark: #1a2a12;
+  --color-border-dark: #44483d;
+  --color-text-main-dark: #dfe8d3;
+  --color-text-muted-dark: #c2cbb4;
+  --color-scrim: var(--md-scrim);
+
+  --radius-brand: 12px;
+  --radius-brand-lg: 16px;
+  --r-chip: 8px;
+  --r-control: 12px;
+  --r-card: 20px;
+  --r-card-lg: 24px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --motion-fast: 120ms;
+  --motion-panel: 200ms;
+  --edge-highlight: transparent;
+  --state-hover: #f1f9e9;
+  --state-press: #e6f2db;
+
+  --shadow-soft: var(--md-elev-1);
+  --shadow-warm: var(--md-elev-1);
+  --shadow-elevated: var(--md-elev-2);
+  --shadow-elev: var(--md-elev-2);
+  --shadow-focus: 0 0 0 3px rgba(56, 106, 32, 0.24);
+  --elev-1: var(--md-elev-1);
+  --elev-2: var(--md-elev-2);
+  --elev-3: var(--md-elev-3);
+  --elev-2-hover: var(--md-elev-2);
+
+  /* Neo aliases: any leftover reference resolves to an M3 value instead of
+     silently falling back to `unset`. */
+  --neo-ink: #1a2a12;
+  --neo-paper: #f5faf0;
+  --neo-paper-deep: #eef6e6;
+  --neo-white: #ffffff;
+  --neo-coral: #386a20;
+  --neo-lime: #b9e39c;
+  --neo-lilac: #dcefd0;
+  --neo-cyan: #d3e3fd;
+  --neo-sun: #e9f4c9;
+  --neo-rose: #f2b8b5;
+  --neo-shadow: var(--md-elev-1);
+  --neo-card-stroke: 1px;
+  --neo-card-lift: 2px;
+
+  /* Tailwind radius scale → M3 shape scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
+  --radius-4xl: 32px;
+}
+
+html.materialyou.dark {
+  color-scheme: dark;
+  --md-primary: #b9e39c;
+  --md-on-primary: #16300a;
+  --md-primary-container: #2c5518;
+  --md-on-primary-container: #dcefd0;
+  --md-secondary: #c6d3bb;
+  --md-on-secondary: #332d41;
+  --md-secondary-container: #40513a;
+  --md-on-secondary-container: #d3e7c6;
+  --md-tertiary: #a9dc8b;
+  --md-tertiary-container: #224416;
+  --md-on-tertiary: #0e2206;
+  --md-on-tertiary-container: #def0d2;
+  --md-error: #f2b8b5;
+  --md-on-error: #601410;
+  --md-error-container: #8c1d18;
+  --md-on-error-container: #f9dedc;
+  --md-success: #6dd58c;
+  --md-success-container: #0f5223;
+  --md-on-success-container: #c4eed0;
+  --md-warning: #ffb95c;
+  --md-warning-container: #564500;
+  --md-on-warning-container: #ffdea6;
+  --md-info: #93ccff;
+  --md-info-container: #004a77;
+  --md-on-info-container: #cfe5ff;
+
+  --md-surface: #12170f;
+  --md-surface-container-lowest: #0e130b;
+  --md-surface-container-low: #171d14;
+  --md-surface-container: #1a2116;
+  --md-surface-container-high: #222b1c;
+  --md-surface-container-highest: #2b3524;
+  --md-on-surface: #dfe8d3;
+  --md-on-surface-variant: #c2cbb4;
+  --md-outline: #8e9485;
+  --md-outline-variant: #44483d;
+
+  --color-bg: #12170f;
+  --color-bg-alt: #171d14;
+  --color-surface: #171d14;
+  --color-surface-2: #1a2116;
+  --color-surface-3: #222b1c;
+  --color-sidebar: #171d14;
+  --color-border: #44483d;
+  --color-border-subtle: #36343b;
+  --color-border-hover: #8e9485;
+  --color-text: #dfe8d3;
+  --color-text-main: #dfe8d3;
+  --color-text-muted: #c2cbb4;
+  --color-text-subtle: #8e9485;
+  --color-bg-hover: #2b2930;
+  --neo-ink: #dfe8d3;
+  --neo-paper: #12170f;
+  --neo-paper-deep: #171d14;
+  --neo-white: #171d14;
+  --md-elev-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --md-elev-2: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --md-elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.30);
+}
+
+/* ==================================================================== */
+/* Base canvas                                                          */
+/* ==================================================================== */
+html.materialyou body {
+  color: var(--md-on-surface);
+  background-color: var(--color-bg);
+  background-image: none !important;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: 0.01em;
+}
+
+html.materialyou ::selection {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+html.materialyou h1,
+html.materialyou h2,
+html.materialyou h3,
+html.materialyou h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html.materialyou :focus-visible {
+  outline: 2px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+html.materialyou .landing-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 106, 32, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 106, 32, 0.07) 1px, transparent 1px) !important;
+  background-size: 64px 64px !important;
+  opacity: 1 !important;
+}
+html.materialyou .dot-grid-bg {
+  background-color: transparent !important;
+  background-image: radial-gradient(circle, rgba(56, 106, 32, 0.12) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+}
+html.materialyou .neo-shell,
+html.materialyou .neo-canvas {
+  background-color: transparent !important;
+}
+
+/* Neutralise frosted/heavy effects that belong to the old language. */
+html.materialyou [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+}
+
+/* ==================================================================== */
+/* Legacy utility neutralisation                                        */
+/* ==================================================================== */
+/* 2px/4px inks become M3 hairlines; border-style is untouched so
+   single-side dividers keep only the side they asked for. */
+html.materialyou [class*="border-2"],
+html.materialyou [class*="border-4"],
+html.materialyou [class*="border-[3"] {
+  border-width: 1px;
+}
+html.materialyou [class*="border-text-main"],
+html.materialyou [class*="border-black"],
+html.materialyou [class*="border-neutral-9"],
+html.materialyou [class*="border-[var(--neo-ink)]"] {
+  border-color: var(--md-outline-variant);
+}
+html.materialyou [class*="border-dashed"] {
+  border-style: solid;
+}
+html.materialyou [class*="rounded-none"] {
+  border-radius: var(--md-shape-m);
+}
+html.materialyou [class*="font-black"],
+html.materialyou [class*="font-extrabold"] {
+  font-weight: 600;
+}
+html.materialyou [class*="uppercase"] {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+html.materialyou [class*="tracking-[0.2"] {
+  letter-spacing: 0.01em;
+}
+html.materialyou [class*="shadow-["] {
+  box-shadow: var(--md-elev-1);
+}
+html.materialyou [class*="hover:-translate"],
+html.materialyou [class*="-translate-x-1"]:hover,
+html.materialyou [class*="-translate-y-1"]:hover {
+  transform: none;
+}
+html.materialyou [class*="bg-[var(--neo-sun)]"],
+html.materialyou [class*="bg-[var(--neo-lime)]"],
+html.materialyou [class*="bg-[var(--neo-lilac)]"],
+html.materialyou [class*="bg-[var(--neo-cyan)]"],
+html.materialyou [class*="bg-[var(--neo-rose)]"] {
+  background-color: var(--md-primary-container) !important;
+  color: var(--md-on-primary-container) !important;
+}
+/* BLACK KILL: solid black -> tonal container, never on-surface */
+html.materialyou [class*="bg-black"]:not([class*="bg-black/"]):not([class*="hover:bg-black"]) {
+  background-color: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
+}
+html.materialyou [class*="bg-black"]:not([class*="bg-black/"]):not([class*="hover:bg-black"]) * {
+  color: inherit !important;
+}
+/* black tints -> primary tint */
+html.materialyou [class*="bg-black/"]:not([class*="hover:bg-black"]) {
+  background-color: rgba(56, 106, 32, 0.07) !important;
+}
+/* modal scrims stay readable but purple-tinted, not black */
+html.materialyou [class*="bg-black/"]:is([class*="50"] , [class*="60"], [class*="70"], [class*="80"]):not([class*="hover:bg-black"]) {
+  background-color: rgba(33, 56, 22, 0.42) !important;
+}
+/* hover-only black tints */
+html.materialyou [class*="hover:bg-black"]:hover {
+  background-color: rgba(56, 106, 32, 0.10) !important;
+  color: var(--md-on-surface) !important;
+}
+
+/* ==================================================================== */
+/* Cards / panels                                                       */
+/* ==================================================================== */
+html.materialyou .neo-panel,
+html.materialyou [data-neo-card="true"] {
+  background-color: var(--md-surface-container-lowest);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--r-card);
+  box-shadow: none;
+  transition: box-shadow var(--motion-panel) ease, background-color var(--motion-panel) ease;
+}
+html.materialyou [data-neo-card="true"]:hover {
+  box-shadow: var(--md-elev-1);
+}
+html.materialyou [data-neo-card="true"][data-neo-flush="true"] {
+  border-radius: var(--r-card);
+}
+html.materialyou [data-neo-card="true"] > div:first-child {
+  border-bottom-color: var(--color-border-subtle) !important;
+}
+html.materialyou .neo-inset,
+html.materialyou .card-soft {
+  background-color: var(--md-surface-container-low);
+  border-radius: var(--md-shape-l);
+}
+
+/* ==================================================================== */
+/* Buttons                                                              */
+/* ==================================================================== */
+html.materialyou .neo-button {
+  border-radius: 999px !important;
+  border-width: 1px;
+  border-color: transparent;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: none;
+  transition: background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease,
+    border-color var(--motion-fast) ease, color var(--motion-fast) ease;
+}
+html.materialyou .neo-button:active {
+  box-shadow: none;
+  transform: none;
+}
+html.materialyou .neo-button:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Filled (primary) */
+html.materialyou .neo-button[class*="bg-brand-500"] {
+  background-color: var(--md-primary) !important;
+  color: var(--md-on-primary) !important;
+  border-color: transparent !important;
+}
+html.materialyou .neo-button[class*="bg-brand-500"]:hover {
+  background-color: #4e8433 !important;
+  box-shadow: var(--md-elev-1);
+}
+/* Tonal (secondary) */
+html.materialyou .neo-button[class*="bg-surface-2"] {
+  background-color: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
+  border-color: transparent !important;
+}
+html.materialyou .neo-button[class*="bg-surface-2"]:hover {
+  background-color: #dcd1f0 !important;
+}
+/* Outlined / ghost */
+html.materialyou .neo-button[class*="bg-transparent"] {
+  background-color: transparent !important;
+  color: var(--md-primary) !important;
+  border-color: var(--md-outline) !important;
+}
+html.materialyou .neo-button[class*="border-transparent"] {
+  border-color: transparent !important;
+}
+html.materialyou .neo-button[class*="bg-transparent"]:hover {
+  background-color: rgba(56, 106, 32, 0.08) !important;
+  border-color: var(--md-primary) !important;
+}
+/* Destructive / success */
+html.materialyou .neo-button[class*="bg-danger"] {
+  background-color: var(--md-error) !important;
+  color: var(--md-on-error) !important;
+  border-color: transparent !important;
+}
+html.materialyou .neo-button[class*="bg-success"] {
+  background-color: var(--md-success) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+html.materialyou .neo-button[class*="bg-white"] {
+  background-color: var(--md-surface-container-lowest) !important;
+  color: var(--md-primary) !important;
+  border-color: var(--md-outline) !important;
+}
+html.materialyou .neo-button:disabled {
+  background-color: rgba(22, 28, 18, 0.12) !important;
+  color: rgba(22, 28, 18, 0.38) !important;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
+/* Icon buttons and utility chips that rely on a hard square shape. */
+html.materialyou .neo-icon-button,
+html.materialyou button[class*="border-2"] {
+  border-radius: 999px;
+}
+
+/* ==================================================================== */
+/* Form controls                                                        */
+/* ==================================================================== */
+html.materialyou input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+html.materialyou select,
+html.materialyou textarea {
+  background-color: var(--md-surface-container-lowest);
+  border: 1px solid var(--md-outline);
+  border-radius: var(--md-shape-m);
+  color: var(--md-on-surface);
+  box-shadow: none;
+  transition: border-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+}
+html.materialyou input:hover:not([type="checkbox"]):not([type="radio"]),
+html.materialyou select:hover,
+html.materialyou textarea:hover {
+  border-color: var(--md-on-surface);
+}
+html.materialyou input:focus,
+html.materialyou select:focus,
+html.materialyou textarea:focus {
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 1px var(--md-primary);
+  outline: none;
+}
+html.materialyou input::placeholder,
+html.materialyou textarea::placeholder {
+  color: var(--md-on-surface-variant);
+  opacity: 0.8;
+}
+html.materialyou label {
+  color: var(--md-on-surface-variant);
+}
+/* Toggles and checkboxes get the M3 accent. */
+html.materialyou input[type="checkbox"],
+html.materialyou input[type="radio"] {
+  accent-color: var(--md-primary);
+}
+html.materialyou input[type="range"] {
+  accent-color: var(--md-primary);
+}
+
+/* ==================================================================== */
+/* Tables                                                               */
+/* ==================================================================== */
+html.materialyou table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+html.materialyou thead th {
+  background-color: transparent;
+  color: var(--md-on-surface-variant);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+html.materialyou tbody td {
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: var(--md-on-surface);
+  vertical-align: middle;
+}
+html.materialyou tbody tr:last-child td {
+  border-bottom: 0;
+}
+html.materialyou tbody tr:hover td {
+  background-color: var(--md-surface-container-low);
+}
+html.materialyou tbody tr[class*="bg-surface"] td {
+  background-color: var(--md-surface-container-low);
+}
+
+/* ==================================================================== */
+/* Navigation: sidebar, topbar, tabs                                    */
+/* ==================================================================== */
+html.materialyou aside,
+html.materialyou .neo-sidebar {
+  background-color: var(--md-surface-container) !important;
+  border-right: 1px solid var(--color-border-subtle);
+}
+html.materialyou .neo-sidebar a,
+html.materialyou aside a {
+  border-radius: 999px;
+}
+html.materialyou .neo-sidebar a[aria-current="page"],
+html.materialyou aside a[aria-current="page"] {
+  background-color: var(--md-secondary-container) !important;
+  color: var(--md-on-secondary-container) !important;
+  box-shadow: none !important;
+}
+html.materialyou .neo-topbar,
+html.materialyou header.neo-topbar {
+  background-color: rgba(247, 242, 250, 0.92) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border-subtle);
+  box-shadow: none;
+}
+html.materialyou [role="tablist"] {
+  background-color: var(--md-surface-container);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+  border: 0;
+}
+html.materialyou [role="tab"] {
+  border-radius: 999px;
+  border: 0;
+  box-shadow: none;
+}
+html.materialyou [role="tab"][aria-selected="true"] {
+  background-color: var(--md-surface-container-lowest);
+  color: var(--md-primary);
+  box-shadow: var(--md-elev-1);
+}
+
+/* ==================================================================== */
+/* Overlays: dialogs, menus, tooltips                                   */
+/* ==================================================================== */
+html.materialyou [role="dialog"],
+html.materialyou .neo-modal {
+  background-color: var(--md-surface-container-high);
+  border: 0;
+  border-radius: var(--md-shape-xxl);
+  box-shadow: var(--md-elev-3);
+  overflow: hidden;
+}
+html.materialyou [role="menu"],
+html.materialyou [role="listbox"],
+html.materialyou .neo-menu {
+  background-color: var(--md-surface-container);
+  border: 0;
+  border-radius: var(--md-shape-m);
+  box-shadow: var(--md-elev-2);
+  padding: 6px;
+}
+html.materialyou [role="menuitem"],
+html.materialyou [role="option"] {
+  border-radius: var(--md-shape-s);
+}
+html.materialyou [role="menuitem"]:hover,
+html.materialyou [role="option"]:hover,
+html.materialyou [role="option"][aria-selected="true"] {
+  background-color: rgba(56, 106, 32, 0.10);
+}
+html.materialyou [role="tooltip"] {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border: 0;
+  border-radius: var(--md-shape-xs);
+  box-shadow: var(--md-elev-2);
+  font-size: 12px;
+}
+html.materialyou .chart-tooltip,
+html.materialyou .recharts-tooltip-wrapper > div {
+  background-color: var(--md-surface-container-high) !important;
+  border: 0 !important;
+  border-radius: var(--md-shape-m) !important;
+  box-shadow: var(--md-elev-2) !important;
+}
+
+/* ==================================================================== */
+/* Chips, badges, pills                                                 */
+/* ==================================================================== */
+html.materialyou [class*="rounded-full"][class*="border"],
+html.materialyou .neo-chip {
+  border-radius: 999px;
+}
+html.materialyou [class*="bg-green-500/1"],
+html.materialyou [class*="bg-emerald-500/1"] {
+  background-color: var(--md-success-container) !important;
+  color: var(--md-success) !important;
+}
+html.materialyou [class*="bg-red-500/1"],
+html.materialyou [class*="bg-rose-500/1"] {
+  background-color: var(--md-error-container) !important;
+  color: var(--md-error) !important;
+}
+html.materialyou [class*="bg-amber-500/1"],
+html.materialyou [class*="bg-yellow-500/1"] {
+  background-color: var(--md-warning-container) !important;
+  color: var(--md-warning) !important;
+}
+html.materialyou [class*="bg-blue-500/1"],
+html.materialyou [class*="bg-sky-500/1"] {
+  background-color: var(--md-info-container) !important;
+  color: var(--md-info) !important;
+}
+
+/* ==================================================================== */
+/* Provider console                                                     */
+/* ==================================================================== */
+html.materialyou .provider-console .pc-rail {
+  background-color: var(--md-surface-container) !important;
+  border-right: 1px solid var(--color-border-subtle);
+}
+html.materialyou .provider-console .pc-rail-back,
+html.materialyou .provider-console .pc-tab,
+html.materialyou .provider-console .pc-chip,
+html.materialyou .provider-console .pc-finder-input,
+html.materialyou .provider-console .pc-finder-row,
+html.materialyou .provider-console .pc-card,
+html.materialyou .provider-console .pc-code {
+  border-radius: var(--md-shape-m);
+  border-width: 1px;
+  border-color: var(--color-border-subtle);
+  box-shadow: none;
+}
+html.materialyou .provider-console .pc-card {
+  background-color: var(--md-surface-container-lowest);
+  border-radius: var(--r-card);
+}
+html.materialyou .provider-console .pc-tab[aria-selected="true"],
+html.materialyou .provider-console .pc-tab.is-active {
+  background-color: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+  border-color: transparent;
+}
+html.materialyou .provider-console .pc-code {
+  background-color: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+}
+
+
+/* ==================================================================== */
+/* Side-specific legacy border widths                                   */
+/* ==================================================================== */
+html.materialyou [class*="border-y-2"],
+html.materialyou [class*="border-x-2"],
+html.materialyou [class*="border-t-2"],
+html.materialyou [class*="border-b-2"],
+html.materialyou [class*="border-l-2"],
+html.materialyou [class*="border-r-2"],
+html.materialyou [class*="border-y-4"],
+html.materialyou [class*="border-t-4"],
+html.materialyou [class*="border-b-4"] {
+  border-width: 1px;
+}
+html.materialyou [class*="border-y-2"],
+html.materialyou [class*="border-t-2"],
+html.materialyou [class*="border-b-2"] {
+  border-top-color: var(--md-outline-variant);
+  border-bottom-color: var(--md-outline-variant);
+}
+html.materialyou [class*="border-t-2"] { border-top-width: 1px; }
+html.materialyou [class*="border-b-2"] { border-bottom-width: 1px; }
+
+/* Provider brand tiles: flat tonal frame instead of inked sticker. */
+html.materialyou .provider-logo-frame {
+  --mark-ink: var(--md-outline-variant);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: none;
+}
+html.materialyou a:hover > .provider-logo-frame,
+html.materialyou button:hover > .provider-logo-frame,
+html.materialyou .provider-directory-card:hover .provider-logo-frame,
+html.materialyou .provider-row:hover .provider-logo-frame {
+  transform: none;
+  box-shadow: var(--md-elev-1);
+}
+
+/* Landing: square brutalist tiles become M3 surfaces. */
+html.materialyou [class*="shadow-["] {
+  border-radius: var(--md-shape-l) !important;
+}
+html.materialyou main section > div > [class*="border"],
+html.materialyou .landing-grid [class*="bg-surface"] {
+  border-radius: var(--md-shape-l);
+}
+
+/* ==================================================================== */
+/* Landing page                                                         */
+/* ==================================================================== */
+html.materialyou .landing-hero,
+html.materialyou [data-landing-hero] {
+  background-image:
+    radial-gradient(900px 420px at 12% -10%, rgba(208, 188, 255, 0.55), transparent 60%),
+    radial-gradient(760px 380px at 88% 0%, rgba(255, 216, 228, 0.5), transparent 62%);
+}
+html.materialyou .neo-landing h1,
+html.materialyou .landing-title {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+html.materialyou .landing-card,
+html.materialyou .neo-feature-card {
+  background-color: var(--md-surface-container-lowest);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--md-shape-xl);
+  box-shadow: none;
+}
+html.materialyou .landing-card:hover,
+html.materialyou .neo-feature-card:hover {
+  box-shadow: var(--md-elev-2);
+  transform: none;
+}
+
+/* ==================================================================== */
+/* Scrollbars, code, misc                                               */
+/* ==================================================================== */
+html.materialyou .custom-scrollbar::-webkit-scrollbar,
+html.materialyou ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html.materialyou .custom-scrollbar::-webkit-scrollbar-thumb,
+html.materialyou ::-webkit-scrollbar-thumb {
+  background-color: rgba(121, 116, 126, 0.35);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+html.materialyou .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+html.materialyou ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(121, 116, 126, 0.55);
+}
+html.materialyou code,
+html.materialyou pre,
+html.materialyou kbd {
+  background-color: var(--md-surface-container);
+  border: 0;
+  border-radius: var(--md-shape-s);
+  color: var(--md-on-surface);
+  font-size: 12.5px;
+}
+html.materialyou hr {
+  border-color: var(--color-border-subtle);
+}
+html.materialyou .react-flow__panel,
+html.materialyou .react-flow__controls,
+html.materialyou .react-flow__minimap {
+  border-radius: var(--md-shape-m) !important;
+  border: 0 !important;
+  box-shadow: var(--md-elev-2) !important;
+}
+html.materialyou .material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Micro radii snap to the M3 8px step. */
+html.materialyou [class*="rounded-[3px]"],
+html.materialyou [class*="rounded-[4px]"],
+html.materialyou [class*="rounded-[6px]"],
+html.materialyou [class*="rounded-[7px]"] {
+  border-radius: var(--md-shape-s) !important;
+}
+/* Buttons authored as rounded-[8px]/[10px] read as full pills in M3. */
+html.materialyou .neo-button[class*="rounded-"] {
+  border-radius: 999px !important;
+}
+
+/* Filled surfaces must use their M3 "on-" role for text and icons. */
+html.materialyou [class~="bg-[var(--md-primary)]"] {
+  color: var(--md-on-primary) !important;
+  border-color: transparent !important;
+}
+html.materialyou [class~="bg-[var(--neo-ink)]"] {
+  color: var(--md-on-primary) !important;
+}
+html.materialyou .bg-brand-500,
+html.materialyou .bg-brand-600 {
+  color: var(--md-on-primary);
+  border-color: transparent;
+}
+html.materialyou .bg-brand-500 .material-symbols-outlined,
+html.materialyou .bg-brand-600 .material-symbols-outlined {
+  color: inherit;
+}
+
+/* M3 typography: sentence case labels, no ultra-black weights. */
+html.materialyou [class*="uppercase"] {
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+}
+html.materialyou [class*="font-black"] {
+  font-weight: 700 !important;
+}
+html.materialyou [class*="tracking-[0.2em]"],
+html.materialyou [class*="tracking-[0.18em]"],
+html.materialyou [class*="tracking-[1.5px]"] {
+  letter-spacing: 0.01em !important;
+}
+
+/* Legacy inked logo tile -> flat tonal chip. */
+html.materialyou .provider-logo-frame,
+html.dark .provider-logo-frame,
+html[data-theme="dark"] .provider-logo-frame {
+  --mark-ink: var(--md-outline-variant);
+  border: 1px solid var(--md-outline-variant) !important;
+  border-radius: 28% !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.10) !important;
+  padding: 0 !important;
+}
+html.materialyou a:hover > .provider-logo-frame,
+html.materialyou .provider-row:hover .provider-logo-frame {
+  transform: none !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16) !important;
+}
+/* Neon topology animations -> calm M3 state. */
+html.materialyou .topology-router-core,
+html.materialyou .topology-router-icon,
+html.materialyou .topology-router-label,
+html.materialyou .topology-router-badge {
+  animation: none !important;
+  border-color: var(--md-primary) !important;
+  text-shadow: none !important;
+  box-shadow: 0 0 0 4px var(--md-primary-container) !important;
+}
+
+/* Tailwind bare `rounded` (4px) -> M3 extra-small shape 8px. */
+html.materialyou [class~="rounded"],
+html.materialyou [class~="rounded-sm"] {
+  border-radius: var(--md-shape-s) !important;
+}
+
+/* ============================================================
+   M3 compact density, content tightened into busier blocks
+   ============================================================ */
+html.materialyou [class~="py-24"] { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+html.materialyou [class~="py-20"] { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+html.materialyou [class~="py-16"] { padding-top: 2rem !important; padding-bottom: 2rem !important; }
+html.materialyou [class~="py-14"] { padding-top: 1.75rem !important; padding-bottom: 1.75rem !important; }
+html.materialyou [class~="py-12"] { padding-top: 1.75rem !important; padding-bottom: 1.75rem !important; }
+html.materialyou [class~="py-10"] { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+html.materialyou [class~="pb-14"] { padding-bottom: 1.75rem !important; }
+html.materialyou [class~="pb-12"] { padding-bottom: 1.5rem !important; }
+html.materialyou [class~="pb-20"] { padding-bottom: 2.5rem !important; }
+html.materialyou [class~="pt-32"] { padding-top: 5.5rem !important; }
+html.materialyou [class~="pt-36"] { padding-top: 6rem !important; }
+html.materialyou [class~="pt-16"] { padding-top: 2.5rem !important; }
+
+html.materialyou [class~="gap-16"] { gap: 1.5rem !important; }
+html.materialyou [class~="gap-12"] { gap: 1.5rem !important; }
+html.materialyou [class~="gap-10"] { gap: 1.25rem !important; }
+html.materialyou [class~="gap-8"] { gap: 1rem !important; }
+html.materialyou [class~="gap-7"] { gap: 0.875rem !important; }
+html.materialyou [class~="gap-6"] { gap: 0.875rem !important; }
+html.materialyou [class~="gap-5"] { gap: 0.75rem !important; }
+
+html.materialyou [class~="p-10"] { padding: 1.25rem !important; }
+html.materialyou [class~="p-8"] { padding: 1.25rem !important; }
+html.materialyou [class~="p-7"] { padding: 1.125rem !important; }
+html.materialyou [class~="p-6"] { padding: 1rem !important; }
+html.materialyou [class~="p-5"] { padding: 0.875rem !important; }
+html.materialyou [class~="px-8"] { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
+html.materialyou [class~="py-8"] { padding-top: 1.25rem !important; padding-bottom: 1.25rem !important; }
+
+html.materialyou [class~="mb-16"] { margin-bottom: 1.5rem !important; }
+html.materialyou [class~="mb-12"] { margin-bottom: 1.25rem !important; }
+html.materialyou [class~="mt-12"] { margin-top: 1.25rem !important; }
+html.materialyou [class~="mt-10"] { margin-top: 1rem !important; }
+html.materialyou [class~="mt-9"] { margin-top: 1rem !important; }
+html.materialyou [class~="mt-8"] { margin-top: 0.875rem !important; }
+html.materialyou [class~="space-y-12"] > * + * { margin-top: 1.5rem !important; }
+html.materialyou [class~="space-y-10"] > * + * { margin-top: 1.25rem !important; }
+html.materialyou [class~="space-y-8"] > * + * { margin-top: 1rem !important; }
+
+/* Wider content rails = more per row, less dead margin. */
+html.materialyou [class~="max-w-7xl"] { max-width: 86rem !important; }
+html.materialyou [class~="max-w-6xl"] { max-width: 76rem !important; }
+html.materialyou [class~="max-w-5xl"] { max-width: 64rem !important; }
+html.materialyou [class~="max-w-3xl"] { max-width: 46rem !important; }
+
+/* Hero: shorter, so the fold is busier. */
+html.materialyou [class~="min-h-[82vh]"] { min-height: 60vh !important; }
+html.materialyou [class~="min-h-[88vh]"] { min-height: 62vh !important; }
+html.materialyou [class~="md:min-h-[88vh]"],
+html.materialyou [class~="md:min-h-[82vh]"] { min-height: 64vh !important; }
+
+/* Dashboard shell density. */
+html.materialyou main > div[class*="overflow-y-auto"] { padding: 0.875rem 1rem !important; }
+@media (min-width: 1024px) {
+  html.materialyou main > div[class*="overflow-y-auto"] { padding: 1rem 1.25rem !important; }
+  html.materialyou .neo-sidebar { width: 15rem !important; }
+}
+html.materialyou .neo-sidebar nav { padding: 0.5rem 0.625rem !important; }
+html.materialyou .neo-sidebar nav[class*="space-y-3"] > * + * { margin-top: 0.375rem !important; }
+html.materialyou main > div > div[class*="max-w-["] { max-width: 100% !important; }
+
+/* Leftover brutalist stickers: no rotation, no inked offset shadow. */
+html.materialyou [class*="-rotate-1"],
+html.materialyou [class*="-rotate-2"],
+html.materialyou [class*="-rotate-3"],
+html.materialyou [class*="rotate-1"],
+html.materialyou [class*="rotate-2"] { transform: none !important; }
+html.materialyou [class*="shadow-[6px_6px_0"],
+html.materialyou [class*="shadow-[8px_8px_0"],
+html.materialyou [class*="shadow-[4px_4px_0"],
+html.materialyou [class*="shadow-[5px_5px_0"] {
+  box-shadow: var(--md-elev-1, 0 1px 2px rgb(0 0 0 / 0.10)) !important;
+  border-color: var(--md-outline-variant) !important;
+}
+
+/* ==========================================================================
+   M3 UNIFIED PAGE STRUCTURE ,  one skeleton for every dashboard menu
+   Goal: a page = app-bar title (Header.js) → lede → content blocks.
+   Every page therefore has: identical measure, identical title scale,
+   identical control height, identical section rhythm. No page may re-type
+   its own heading size or its own max-width again.
+   ========================================================================== */
+
+/* 1. ONE MEASURE: pages ask for reading/content/full, they all land on 80rem. */
+html.materialyou main [class~="max-w-5xl"],
+html.materialyou main [class~="max-w-6xl"],
+html.materialyou main [class~="max-w-[72rem]"] { max-width: 80rem !important; }
+
+/* 2. ONE TITLE SCALE. Page titles live in the app bar (22px/600). Any h1
+      still rendered inside the body is styled to that same scale, stripped of
+      sticker decoration (border / fill / offset shadow / pill radius) so a
+      page can never look like a different design system again. */
+html.materialyou main h1 {
+  display: block !important;
+  font-size: 1.375rem !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: var(--md-on-surface) !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 0.375rem 0 !important;
+  max-width: 46rem;
+}
+html.materialyou main h2 {
+  font-size: 1.0625rem !important;
+  line-height: 1.35 !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  text-transform: none !important;
+  margin: 0 0 0.5rem 0 !important;
+}
+html.materialyou main h3 {
+  font-size: 0.9375rem !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  margin: 0 0 0.375rem 0 !important;
+}
+
+/* 3. ONE CONTROL HEIGHT: every text input, select and action button in the
+      body is 36px tall with an 8px corner, whatever scale the page typed.
+      h-7 icon buttons stay 28px (dense table rows). */
+html.materialyou main button[class~="h-8"],
+html.materialyou main button[class~="h-9"],
+html.materialyou main button[class~="h-10"],
+html.materialyou main a[class~="h-8"],
+html.materialyou main a[class~="h-9"],
+html.materialyou main a[class~="h-10"],
+html.materialyou main input[class~="h-8"],
+html.materialyou main input[class~="h-9"],
+html.materialyou main input[class~="h-10"],
+html.materialyou main select[class~="h-8"],
+html.materialyou main select[class~="h-9"],
+html.materialyou main select[class~="h-10"] { height: 2.25rem !important; }
+html.materialyou main button[class~="rounded-lg"],
+html.materialyou main a[class~="rounded-lg"],
+html.materialyou main input[class~="rounded-lg"],
+html.materialyou main select[class~="rounded-lg"] { border-radius: 0.5rem !important; }
+
+/* 4. ONE SECTION RHYTHM: the body of every page is a stack of blocks 14px
+      apart, with the first block flush under the app bar and the last one
+      clear of the bottom edge. */
+html.materialyou main > div[class*="overflow-y-auto"] > div,
+html.materialyou main > div[class*="overflow"] > div {
+  margin-top: 0 !important;
+}
+html.materialyou main > div[class*="overflow-y-auto"] > div > :first-child { margin-top: 0 !important; }
+html.materialyou main > div[class*="overflow-y-auto"] > div > :last-child { margin-bottom: 0 !important; }
+
+/* 5. ONE ACTION ALIGNMENT: a flex row that already contains a description on
+      the left keeps its buttons pinned to the right edge at sm+, so the
+      primary action of two sibling pages never sits on opposite sides. */
+html.materialyou main [class*="sm:justify-between"] { row-gap: 0.5rem; }
+
+/* 6. ONE CARD HEADER: the first paragraph of a panel that starts a page is a
+      lede, not a headline, 13px, muted, tight leading. */
+html.materialyou main [class*="neo-panel"] > p:first-child,
+html.materialyou main .neo-panel > p:first-child { margin-bottom: 0.5rem !important; }

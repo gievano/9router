@@ -47,7 +47,7 @@ function normalizeBrave(data, _query, searchType) {
   const items = container?.results;
   if (!Array.isArray(items)) return { results: [], totalResults: null };
   const results = items.map((item, idx) =>
-    makeResult("brave-search", {
+    makeResult("brave", {
       title: item.title,
       url: item.url,
       snippet: item.description,
@@ -124,7 +124,7 @@ function normalizeGooglePse(data, _query, _searchType) {
   const now = new Date().toISOString();
   const items = Array.isArray(data.items) ? data.items : [];
   const results = items.map((item, idx) =>
-    makeResult("google-pse", {
+    makeResult("gpse", {
       title: item.title,
       url: item.link,
       snippet: item.snippet,
@@ -212,6 +212,30 @@ function normalizeSearxng(data, _query, _searchType) {
   return { results, totalResults: results.length };
 }
 
+function normalizeFreepiSearch(data, _query, _searchType) {
+  const now = new Date().toISOString();
+  const raw = Array.isArray(data?.result?.content)
+    ? data.result.content.find((c) => c?.type === "text")?.text || ""
+    : "";
+  // The MCP tool answers with a plain text list: "1. Title\nURL\nsnippet".
+  const body = raw.replace(/^\s*Note:[\s\S]*?\n\n/, "");
+  const blocks = body.split(/\n(?=\d+\.\s)/).map((b) => b.trim()).filter(Boolean);
+  const results = blocks.map((block, idx) => {
+    let lines = block.split("\n");
+    const head = lines.shift()?.replace(/^\d+\.\s*/, "").trim() || "";
+    let url = "";
+    if (lines[0] && /^https?:\/\//.test(lines[0].trim())) url = lines.shift().trim();
+    if (!url) {
+      const m = block.match(/https?:\/\/\S+/);
+      url = m ? m[0] : "";
+      if (m) lines = lines.map((l) => l.replace(m[0], "").trim()).filter(Boolean);
+    }
+    const snippet = lines.join(" ").replace(/\s+/g, " ").trim();
+    return makeResult("fpsearch", { title: head, url, snippet }, idx, now);
+  }).filter((r) => r.url || r.title);
+  return { results, totalResults: results.length };
+}
+
 function normalizeXquik(data, _query, _searchType) {
   const now = new Date().toISOString();
   const items = Array.isArray(data.tweets) ? data.tweets : [];
@@ -257,7 +281,7 @@ function normalizeOllamaSearch(data, _query, _searchType) {
   const now = new Date().toISOString();
   const items = Array.isArray(data?.results) ? data.results : (Array.isArray(data) ? data : []);
   const results = items.map((item, idx) =>
-    makeResult("ollama-search", {
+    makeResult("ollamasearch", {
       title: item.title,
       url: item.url,
       snippet: item.content || item.snippet || "",
@@ -297,18 +321,19 @@ function normalizeGlmSearch(data, _query, _searchType) {
 
 const NORMALIZERS = {
   "serper": normalizeSerper,
-  "brave-search": normalizeBrave,
+  "brave": normalizeBrave,
   "perplexity": normalizePerplexity,
   "exa": normalizeExa,
   "tavily": normalizeTavily,
-  "google-pse": normalizeGooglePse,
+  "gpse": normalizeGooglePse,
   "linkup": normalizeLinkup,
   "searchapi": normalizeSearchApi,
   "youcom": normalizeYouCom,
   "searxng": normalizeSearxng,
+  "fpsearch": normalizeFreepiSearch,
   "xquik": normalizeXquik,
   "tinyfish": normalizeTinyfish,
-  "ollama-search": normalizeOllamaSearch,
+  "ollamasearch": normalizeOllamaSearch,
   "glm": normalizeGlmSearch,
 };
 

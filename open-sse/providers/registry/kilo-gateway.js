@@ -1,12 +1,9 @@
 export default {
-  id: "kilo-gateway",
+  id: "kgw",
   alias: "kgw",
-  aliases: [
-    "kilo-gateway",
-    "kilogateway",
-  ],
+  aliases: ["kgw", "kilo-gateway", "kilogateway"],
   uiAlias: "kgw",
-  category: "freeTier",
+  category: "apikey",
   display: {
     name: "Kilo Gateway",
     icon: "login",

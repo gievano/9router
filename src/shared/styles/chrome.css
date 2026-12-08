@@ -271,3 +271,37 @@
 html.neobrutalism .chrome-focus:focus-visible {
   outline-offset: 3px;
 }
+
+/* ============================================================
+   Mark parity, one tile size for every provider / CLI / media logo
+   ============================================================
+   Marks were drawn at 28/32/36/40/44px depending on the menu, so the same
+   brand looked bigger on Providers than on CLI Tools. One 40px stage, same
+   in every theme; utility `size-*` classes (lower specificity) defer to it. */
+html .provider-logo-frame {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+}
+
+/* One inset, everywhere: any card that overrides padding by hand still lands
+   on 16px. `none` cards (full-bleed tables) opt out via data-neo-flush. */
+html [data-neo-card="true"]:not([data-neo-flush]) {
+  padding: 16px;
+}
+
+/* ── Control scale ───────────────────────────────────────────────────────────
+   Three heights only, on every menu:
+     header chrome 40px · actions 36px (neo-button) · chips/icon 32px
+   Padding-only buttons are pinned to the chip height so they can never drift
+   back to 24/28/30/42px. Switch tracks (rounded-full) are exempt. */
+html .neo-button { min-block-size: 2.25rem; min-inline-size: 2.25rem; }
+html button.h-8, html a[role="button"].h-8 { min-block-size: 2rem; }
+html [data-neo-card] button[class*="px-"]:not([class*="rounded-full"]):not(.neo-button),
+html [data-neo-card] a[role="button"][class*="px-"]:not([class*="rounded-full"]) {
+  min-block-size: 2rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}

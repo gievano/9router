@@ -108,6 +108,7 @@ cli-secret
 .kiro/
 9router-*
 !public/providers/9router-logo.png
+!public/providers/v11/9router-logo.png
 
 # Local sensitive / temp files
 .engine-token.txt
@@ -137,3 +138,8 @@ cli/.build-home/
 
 preview.log
 preview-*.png
+
+# dev-only preview credential
+.preview-password
+.gh-token
+.askpass.sh

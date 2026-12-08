@@ -54,7 +54,7 @@ export default function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Overlay */}
       <div
-        className="absolute inset-0  chrome-enter-overlay"
+        className="absolute inset-0 chrome-enter-overlay"
         style={{ backgroundColor: "var(--color-scrim)" }}
         onClick={closeOnOverlay ? onClose : undefined}
       />
@@ -82,12 +82,12 @@ export default function Modal({
               {/* Traffic lights - desktop only */}
               {showTrafficLights && (
                 <div className="hidden md:flex items-center gap-2 mr-4 ml-1 shrink-0">
-                  <Tooltip text="Close" position="top" color="#FF5F56">
+                  <Tooltip text="Close" position="top" color="#9ba3b1">
                     <button
                       onClick={onClose}
                       aria-label="Close"
                       title="Close"
-                      className="chrome-focus w-4 h-4 rounded-full bg-[#FF5F56] hover:brightness-90 transition-[filter] duration-[var(--motion-fast)] flex items-center justify-center group/dot"
+                      className="chrome-focus w-4 h-4 rounded-full bg-[#9ba3b1] hover:brightness-90 transition-[filter] duration-[var(--motion-fast)] flex items-center justify-center group/dot"
                     >
                       <span className="material-symbols-outlined text-[11px] font-bold text-white opacity-0 group-hover/dot:opacity-100 transition-opacity leading-none">cancel</span>
                     </button>

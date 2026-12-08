@@ -30,6 +30,7 @@ const navItems = [
 // Custom features added by this fork - open-ended, new tools land here too.
 const workshopItems = [
   { href: "/dashboard/model-editor", label: "Model Studio", icon: "edit_square" },
+  { href: "/dashboard/skills", label: "Skills", icon: "psychology_alt" },
   { href: "/dashboard/arena", label: "Model Lab", icon: "compare" },
   { href: "/dashboard/auto-harvester", label: "Provider Discovery", icon: "network_check" },
   { href: "/dashboard/cli-tools", label: "CLI Integrations", icon: "code_blocks" },
@@ -39,6 +40,7 @@ const workshopItems = [
 // Security Log and Inbox Error live in the bell, not the menu - they are
 // conditions to review, not places you visit to work.
 const debugItems = [
+  { href: "/dashboard/request-debug", label: "Request Debug", icon: "bug_report" },
   { href: "/dashboard/logs", label: "Activity Logs", icon: "receipt" },
   { href: "/dashboard/translator", label: "Translator", icon: "swap_horiz" },
 ];
@@ -102,7 +104,7 @@ function NavSection({ title, items, isActive, onClose, badge }) {
       <h2 className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-text-muted">
         {title}
         {badge && (
-          <span className="ml-2 rounded-[3px] bg-green-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-green-400">
+          <span className="ml-2 rounded-[12px] bg-green-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-green-400">
             {badge}
           </span>
         )}

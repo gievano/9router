@@ -1,54 +1,73 @@
 "use client";
 
-import { motion } from "motion/react";
-
 const FEATURES = [
-  { icon: "route", title: "Unified Endpoint", desc: "Access all providers via a single standard API URL.", tone: "bg-[#d9f2f4]", iconTone: "bg-[#83d8e8]" },
-  { icon: "speed", title: "Easy Setup", desc: "Get up and running in minutes with npx command.", tone: "bg-[#fff1bf]", iconTone: "bg-[#ffd45c]" },
-  { icon: "autorenew", title: "Model Fallback", desc: "Automatically switch providers on failure or high latency.", tone: "bg-[#ffe4df]", iconTone: "bg-[#ff7657]" },
-  { icon: "analytics", title: "Usage Tracking", desc: "Detailed analytics and cost monitoring across all models.", tone: "bg-[#e9e2ff]", iconTone: "bg-[#c6b5ff]" },
-  { icon: "vpn_key", title: "OAuth & API Keys", desc: "Securely manage credentials in one vault.", tone: "bg-[#e7f3c9]", iconTone: "bg-[#c8ee68]" },
-  { icon: "sync_alt", title: "Cloud Sync", desc: "Sync your configurations across devices instantly.", tone: "bg-[#d9f2f4]", iconTone: "bg-[#83d8e8]" },
-  { icon: "code_blocks", title: "CLI Support", desc: "Works with Claude Code, Codex, Cline, Cursor, and more.", tone: "bg-[#fff1bf]", iconTone: "bg-[#ffd45c]" },
-  { icon: "query_stats", title: "Dashboard", desc: "Visual dashboard for real-time traffic analysis.", tone: "bg-[#ffe4df]", iconTone: "bg-[#ff7657]" },
+  ["route", "Unified endpoint", "Every provider behind one standard API URL, no per-vendor SDK."],
+  ["autorenew", "Model fallback", "Requests hop to the next provider on failure, timeout or quota wall."],
+  ["vpn_key", "OAuth + keys", "Provider credentials live in a single local vault, never in your client."],
+  ["analytics", "Usage tracking", "Tokens, spend and latency per provider, per model, per day."],
+  ["code_blocks", "CLI native", "Claude Code, Codex, Cline, Cursor and RooCode work unchanged."],
+  ["sync_alt", "Config sync", "Pull the same routing table onto every machine you work from."],
+  ["speed", "Local first", "One Node process on your own box. No hop to a third party."],
+  ["query_stats", "Live dashboard", "Traffic, provider health and fallbacks in one flat view."],
 ];
 
+/**
+ * Features, sticky heading column + tonal row list.
+ */
 export default function Features() {
   return (
-    <section className="py-24 px-6" id="features">
-      <div className="max-w-7xl mx-auto">
-        <div data-reveal className="mb-12">
-          <span className="inline-block border-2 border-[#191817] bg-[#c8ee68] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em] shadow-[3px_3px_0_#191817]">Built to route</span>
-          <h2 className="mt-5 text-3xl md:text-4xl font-black mb-4">Powerful Features</h2>
-          <p className="text-[#514c43] max-w-xl text-lg font-medium">
-            Everything you need to manage your AI infrastructure in one place, built for scale.
+    <section id="features" className="px-5 py-12 md:py-16">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <span className="lp2-eyebrow">Built to route</span>
+          <h2 className="lp-t2 mt-5 text-[32px] font-bold leading-[1.06] tracking-[-0.035em] text-[var(--md-on-surface)] md:text-[42px]">
+            Everything the router does, without the ceremony.
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-[var(--md-on-surface-variant)]">
+            Not a gateway you host on someone else&apos;s cloud, a router that
+            runs next to your code and stays out of the way.
           </p>
+          <a
+            href="https://github.com/serenhope/9router"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lp2-btn lp2-btn--text mt-4"
+          >
+            Source on GitHub
+            <span className="material-symbols-outlined text-[18px]">
+              arrow_outward
+            </span>
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {FEATURES.map((feature, index) => (
-            <motion.article
-              key={feature.title}
-              initial={{ opacity: 0, y: 46, rotate: index % 2 ? 0.9 : -0.9 }}
-              whileInView={{ opacity: 1, y: 0, rotate: index % 2 ? 0.3 : -0.3 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ type: "spring", stiffness: 110, damping: 15, delay: (index % 4) * 0.05 }}
-              whileHover={{ y: -7, rotate: 0, transition: { type: "spring", stiffness: 320, damping: 22 } }}
-              whileTap={{ scale: 0.985 }}
-              className={`group min-h-52 border-2 border-[#191817] p-6 ${feature.tone} shadow-[4px_4px_0_#191817]`}
+        <ul className="flex flex-col gap-2.5">
+          {FEATURES.map(([icon, title, desc], i) => (
+            <li
+              key={title}
+              className={`${i % 2 === 0 ? "lp2-card" : "lp2-tint"} flex items-start gap-4 px-5 py-4 md:px-6 md:py-5`}
             >
-              <motion.div
-                className={`mb-5 flex size-11 items-center justify-center border-2 border-[#191817] ${feature.iconTone} text-[#191817] shadow-[2px_2px_0_#191817]`}
-                whileHover={{ rotate: -6, scale: 1.06 }}
-                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+              <span
+                className={`flex size-10 shrink-0 items-center justify-center rounded-2xl ${
+                  i % 2 === 0
+                    ? "bg-[var(--md-primary-container)] text-[var(--md-on-primary-container)]"
+                    : "bg-[var(--md-surface-container-lowest)] text-[var(--md-primary)]"
+                }`}
               >
-                <span className="material-symbols-outlined">{feature.icon}</span>
-              </motion.div>
-              <h3 className="text-lg font-black mb-2 text-[#191817]">{feature.title}</h3>
-              <p className="text-sm text-[#514c43] leading-relaxed">{feature.desc}</p>
-            </motion.article>
+                <span className="material-symbols-outlined text-[20px]">
+                  {icon}
+                </span>
+              </span>
+              <div className="min-w-0">
+                <h3 className="lp-t3 text-[15.5px] font-semibold tracking-[-0.01em] text-[var(--md-on-surface)]">
+                  {title}
+                </h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-[var(--md-on-surface-variant)]">
+                  {desc}
+                </p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

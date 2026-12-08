@@ -51,7 +51,7 @@ export default function EditConnectionModal({ isOpen, connection, proxyPools, on
           organization: connection.providerSpecificData.organization || "",
         });
       }
-      if (connection.provider === "cloudflare-ai" && connection.providerSpecificData) {
+      if (connection.provider === "cf" && connection.providerSpecificData) {
         setCloudflareData({ accountId: connection.providerSpecificData.accountId || "" });
       }
       if (AI_PROVIDERS?.[connection.provider]?.credentialForm === "aws") {
@@ -64,7 +64,7 @@ export default function EditConnectionModal({ isOpen, connection, proxyPools, on
         });
         setClearAwsSessionToken(false);
       }
-      // Load region for providers that support it (e.g. xiaomi-tokenplan)
+      // Load region for providers that support it (e.g. xmtp)
       const providerCfg = AI_PROVIDERS?.[connection.provider];
       if (providerCfg?.regions) {
         const savedRegion = connection.providerSpecificData?.region || providerCfg.defaultRegion || providerCfg.regions[0]?.id || "";
@@ -79,10 +79,10 @@ export default function EditConnectionModal({ isOpen, connection, proxyPools, on
   }, [connection, isOpen]);
 
   const isOAuth = connection?.authType === "oauth";
-  const isGeminiWeb = connection?.provider === "gemini-web";
-  const isDeepSeekWeb = connection?.provider === "deepseek-web";
+  const isGeminiWeb = connection?.provider === "gweb";
+  const isDeepSeekWeb = connection?.provider === "dsw";
   const isAzure = connection?.provider === "azure";
-  const isCloudflareAi = connection?.provider === "cloudflare-ai";
+  const isCloudflareAi = connection?.provider === "cf";
   const usesAwsCredentialForm = AI_PROVIDERS?.[connection?.provider]?.credentialForm === "aws";
   const isCompatible = connection
     ? (isOpenAICompatibleProvider(connection.provider) || isAnthropicCompatibleProvider(connection.provider))
@@ -422,22 +422,6 @@ export default function EditConnectionModal({ isOpen, connection, proxyPools, on
             onChange={(e) => setRegion(e.target.value)}
             options={providerRegions.map((r) => ({ value: r.id, label: r.label }))}
           />
-        )}
-
-        {!isCompatible && !isAzure && !isCloudflareAi && (
-          <div className="flex items-center gap-3">
-            <Button onClick={handleTest} variant="secondary" disabled={testing}>
-              {testing ? "Testing..." : "Test Connection"}
-            </Button>
-            {testResult && (
-              <div className="flex flex-col gap-1">
-                <Badge variant={testResult === "success" ? "success" : "error"}>
-                  {testResult === "success" ? "Valid" : "Failed"}
-                </Badge>
-                {testError && <p className="text-xs text-text-muted break-words">{testError}</p>}
-              </div>
-            )}
-          </div>
         )}
 
         <div className="flex gap-2">

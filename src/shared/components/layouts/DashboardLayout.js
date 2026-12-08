@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useNotificationStore } from "@/store/notificationStore";
 import Sidebar from "../Sidebar";
 import Header from "../Header";
+import PageBanner from "../PageBanner";
 import WelcomeModal from "../WelcomeModal";
 import UpdateBanner from "../UpdateBanner";
 
@@ -38,6 +39,19 @@ export default function DashboardLayout({ children }) {
   const pathname = usePathname();
   const notifications = useNotificationStore((state) => state.notifications);
   const removeNotification = useNotificationStore((state) => state.removeNotification);
+
+  // Expose the active menu on <html data-page="…"> so the Material You
+  // stylesheet can give every section its own card flourish (shape,
+  // placement, tone, corner cut) instead of one repeated effect.
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const seg = (pathname || "/dashboard").split("/").filter(Boolean);
+    const page = seg[1] || "home";
+    document.documentElement.dataset.page = page;
+    return () => {
+      delete document.documentElement.dataset.page;
+    };
+  }, [pathname]);
 
   // Preload heavy usage charts in background when browser is idle
   useEffect(() => {
@@ -116,12 +130,15 @@ export default function DashboardLayout({ children }) {
       <main className="neo-canvas order-2 flex flex-col flex-1 h-full min-w-0 relative transition-colors duration-300 isolate">
         {/* Faint grid background */}
         <div className="landing-grid absolute inset-0 pointer-events-none -z-10" aria-hidden="true" />
-        <Header key={pathname} onMenuClick={() => setSidebarOpen(true)} />
         <div className={`flex-1 overflow-y-auto custom-scrollbar ${pathname === "/dashboard/basic-chat" ? "" : "p-3 sm:p-5 lg:p-7 xl:p-8"} ${pathname === "/dashboard/basic-chat" ? "flex flex-col overflow-hidden" : ""}`}>
+          {/* Header lives inside the scroll container so it scrolls away with the page
+              instead of staying pinned above the content. */}
+          <Header key={pathname} onMenuClick={() => setSidebarOpen(true)} />
           <div className={`${pathname === "/dashboard/basic-chat" ? "flex-1 w-full h-full flex flex-col" : "mx-auto w-full max-w-[88rem]"}`}>
             {/* Banner lives inside the scroll container: it scrolls with the page
                 and inherits this page's padding, instead of floating above it.
                 Hidden in fullscreen chat, where a full-width block breaks flow. */}
+            {pathname === "/dashboard/basic-chat" ? null : <PageBanner />}
             {pathname === "/dashboard/basic-chat" ? null : <UpdateBanner />}
             {children}
           </div>

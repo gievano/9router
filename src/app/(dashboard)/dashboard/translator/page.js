@@ -215,8 +215,7 @@ export default function TranslatorPage() {
       {/* Header */}
       <div className="flex flex-col gap-3 rounded-2xl border border-border-subtle p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 xl:col-span-2">
         <div>
-          <h1 className="text-2xl font-bold text-text-main">Translator Debug</h1>
-          <p className="text-sm text-text-muted mt-1">Replay request flow - matches log files</p>
+          <p className="text-sm text-text-muted">Replay request flow - matches log files</p>
         </div>
         {meta && (
           <div className="flex items-center gap-2 flex-wrap justify-end">
@@ -291,9 +290,9 @@ export default function TranslatorPage() {
 function MetaBadge({ label, value, color }) {
   const colors = {
     blue: "bg-blue-500/10 text-blue-500",
-    orange: "bg-orange-500/10 text-orange-500",
+    orange: "bg-[#9ba3b1]/10 text-[#9ba3b1]",
     green: "bg-green-500/10 text-green-500",
-    purple: "bg-purple-500/10 text-purple-500",
+    purple: "bg-teal-500/10 text-teal-600",
   };
   return (
     <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-mono ${colors[color]}`}>

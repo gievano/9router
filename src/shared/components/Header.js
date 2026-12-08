@@ -13,13 +13,17 @@ import { MEDIA_PROVIDER_KINDS, AI_PROVIDERS } from "@/shared/constants/providers
 import { getProviderIconSrc } from "@/shared/utils/providerIcon";
 import { translate } from "@/i18n/runtime";
 
-const getPageInfo = (pathname) => {
+// Legacy short routes (/media-providers/web) share the canonical kind ids so the
+// page banner never falls back to a raw slug for a title.
+const KIND_ALIAS = { web: "webSearch", search: "webSearch", fetch: "webFetch" };
+
+export const getPageInfo = (pathname) => {
   if (!pathname) return { title: "", description: "", breadcrumbs: [] };
 
   // Media provider detail: /dashboard/media-providers/[kind]/[id]
   const mediaDetailMatch = pathname.match(/\/media-providers\/([^/]+)\/([^/]+)$/);
   if (mediaDetailMatch) {
-    const kindId = mediaDetailMatch[1];
+    const kindId = KIND_ALIAS[mediaDetailMatch[1]] || mediaDetailMatch[1];
     const providerId = mediaDetailMatch[2];
     const kindConfig = MEDIA_PROVIDER_KINDS.find((k) => k.id === kindId);
     const provider = AI_PROVIDERS[providerId];
@@ -37,7 +41,7 @@ const getPageInfo = (pathname) => {
   // Media provider kind: /dashboard/media-providers/[kind]
   const mediaKindMatch = pathname.match(/\/media-providers\/([^/]+)$/);
   if (mediaKindMatch) {
-    const kindId = mediaKindMatch[1];
+    const kindId = KIND_ALIAS[mediaKindMatch[1]] || mediaKindMatch[1];
     const kindConfig = MEDIA_PROVIDER_KINDS.find((k) => k.id === kindId);
     return {
       title: kindConfig?.label || kindId,
@@ -134,9 +138,9 @@ const getPageInfo = (pathname) => {
     };
   if (pathname.includes("/skills"))
     return {
-      title: "Agent Skills",
-      description: "Copy this link into your AI. No install needed.",
-      icon: "auto_stories",
+      title: "Skills",
+      description: "Instruction packs bound to your models",
+      icon: "psychology_alt",
       breadcrumbs: [],
     };
   if (pathname.includes("/endpoint"))
@@ -168,6 +172,69 @@ const getPageInfo = (pathname) => {
       breadcrumbs: [],
     };
 
+  if (pathname.includes("/model-editor"))
+    return {
+      title: "Custom Models & Editor",
+      description: "Register custom model routes and edit their payloads",
+      icon: "edit_note",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/arena"))
+    return {
+      title: "Compare Models",
+      description: "Run one prompt across models and diff the answers",
+      icon: "compare_arrows",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/auto-harvester"))
+    return {
+      title: "Proxy Harvester",
+      description: "Collect and validate free proxy candidates",
+      icon: "dynamic_feed",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/api-key-usage"))
+    return {
+      title: "API Key Usage",
+      description: "Per-key request and token consumption",
+      icon: "vpn_key",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/pxpipe"))
+    return {
+      title: "PX Pipe",
+      description: "Prompt transformation pipeline",
+      icon: "swap_calls",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/basic-chat"))
+    return {
+      title: "Basic Chat",
+      description: "Quick chat against any configured route",
+      icon: "forum",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/plugins"))
+    return {
+      title: "Plugins",
+      description: "Installed plugins and their runtime state",
+      icon: "extension",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/changelog"))
+    return {
+      title: "Changelog",
+      description: "Every release, complete and in order",
+      icon: "history_edu",
+      breadcrumbs: [],
+    };
+  if (pathname.includes("/request-debug"))
+    return {
+      title: "Request Debug",
+      description: "Full request capture, system prompt, messages, headers and response",
+      icon: "bug_report",
+      breadcrumbs: [],
+    };
   if (pathname.includes("/logs") || pathname.includes("/console-log") || pathname.includes("/error-log"))
     return {
       title: "Error & Console Logs",
@@ -359,8 +426,8 @@ function HeaderSearch() {
   if (!visible) return null;
 
   return (
-    <div className="relative min-w-0 flex-1 max-w-[140px] sm:max-w-[220px]">
-      <span className="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-text-muted text-[16px] pointer-events-none">
+    <div className="md-search-shell relative min-w-0 max-sm:w-full">
+      <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-muted text-[18px] pointer-events-none">
         manage_search
       </span>
       <input
@@ -368,7 +435,7 @@ function HeaderSearch() {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={placeholder}
-        className="w-full h-8 pl-7 pr-7 rounded-lg border border-border bg-surface/60 text-sm focus:outline-none focus:border-primary/50 transition-colors"
+        className="w-full h-10 bg-transparent pl-7 pr-7 text-xs text-text-main placeholder:text-text-muted/70 focus:outline-none"
       />
       {query && (
         <button

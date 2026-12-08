@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import Card from "@/shared/components/Card";
 
-const COLORS = ["#6366f1", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6", "#06b6d4", "#10b981", "#f97316"];
+const COLORS = ["#386a20", "#14b8a6", "#9ba3b1", "#ef4444", "#3f7f26", "#06b6d4", "#10b981", "#8a92a2"];
 
 const fmtTokens = (n) => {
   if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
@@ -81,21 +81,21 @@ export default function ProviderBarChart({ byProvider, labels }) {
           <button
             type="button"
             onClick={() => setViewMode("tokens")}
-            className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${viewMode === "tokens" ? "bg-primary text-white shadow-2xs font-semibold" : "text-text-muted hover:text-text-main hover:bg-sidebar"}`}
+            className={`h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${viewMode === "tokens" ? "bg-primary text-white shadow-2xs font-semibold" : "text-text-muted hover:text-text-main hover:bg-sidebar"}`}
           >
             Tokens
           </button>
           <button
             type="button"
             onClick={() => setViewMode("requests")}
-            className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${viewMode === "requests" ? "bg-primary text-white shadow-2xs font-semibold" : "text-text-muted hover:text-text-main hover:bg-sidebar"}`}
+            className={`h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${viewMode === "requests" ? "bg-primary text-white shadow-2xs font-semibold" : "text-text-muted hover:text-text-main hover:bg-sidebar"}`}
           >
             Requests
           </button>
           <button
             type="button"
             onClick={() => setViewMode("cost")}
-            className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${viewMode === "cost" ? "bg-primary text-white shadow-2xs font-semibold" : "text-text-muted hover:text-text-main hover:bg-sidebar"}`}
+            className={`h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${viewMode === "cost" ? "bg-primary text-white shadow-2xs font-semibold" : "text-text-muted hover:text-text-main hover:bg-sidebar"}`}
           >
             Cost
           </button>

@@ -95,7 +95,7 @@ function RecentRequests({ requests = [] }) {
       ) : (
         <div className="flex-1 overflow-y-auto custom-scrollbar">
           <table className="w-full border-collapse text-xs">
-            <thead className="sticky top-0 bg-surface/95  border-b border-border-subtle z-10">
+            <thead className="sticky top-0 bg-surface/95 border-b border-border-subtle z-10">
               <tr>
                 <th className="py-2.5 pl-3 pr-1 text-center font-semibold text-text-muted w-8" title="Status">
                   <span className="material-symbols-outlined text-xs leading-none select-none text-text-muted/60">fiber_manual_record</span>
@@ -687,16 +687,6 @@ export default function UsageStats({ period: periodProp, setPeriod: setPeriodPro
         <>
           <UsageChart period={period} updateKey={chartUpdateKey} />
 
-          {heat && heat.total > 0 && (
-            <Card className="flex min-w-0 flex-col gap-3" padding="sm">
-              <span className="text-xs font-semibold text-text-muted uppercase tracking-wide">Activity heatmap</span>
-              <ActivityHeatmap grid={heat.grid} max={heat.max} />
-              <span className="text-[11px] text-text-muted">
-                Requests by weekday and hour in your local time · last {sparks.heatTimestamps.length} session requests
-              </span>
-            </Card>
-          )}
-
           {/* By Provider + Top Models. Both charts group the shared catalog by
               provider and by model. A key session is one customer's slice of
               that catalog, so the two read as if the key had traffic everywhere
@@ -733,13 +723,13 @@ export default function UsageStats({ period: periodProp, setPeriod: setPeriodPro
           <div className="grid grid-cols-2 items-center gap-1 rounded-lg border border-border bg-bg-subtle p-1 sm:flex">
             <button
               onClick={() => setViewMode("costs")}
-              className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${viewMode === "costs" ? "bg-primary text-white shadow-sm" : "text-text-muted hover:text-text hover:bg-bg-hover"}`}
+              className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${viewMode === "costs" ? "bg-primary text-white shadow-sm" : "text-text-muted hover:text-text hover:bg-bg-hover"}`}
             >
               Costs
             </button>
             <button
               onClick={() => setViewMode("tokens")}
-              className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${viewMode === "tokens" ? "bg-primary text-white shadow-sm" : "text-text-muted hover:text-text hover:bg-bg-hover"}`}
+              className={`h-8 px-3 rounded-lg text-xs font-medium transition-colors ${viewMode === "tokens" ? "bg-primary text-white shadow-sm" : "text-text-muted hover:text-text hover:bg-bg-hover"}`}
             >
               Tokens
             </button>

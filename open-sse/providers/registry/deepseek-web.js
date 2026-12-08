@@ -1,12 +1,9 @@
 export default {
-  id: "deepseek-web",
-  priority: 140,
-  alias: "deepseek-web",
-  aliases: [
-    "dsw",
-    "deepseek-cookie",
-  ],
+  id: "dsw",
+  alias: "dsw",
+  aliases: ["dsw", "deepseek-web", "deepseek-cookie"],
   uiAlias: "dsw",
+  priority: 140,
   display: {
     name: "DeepSeek Web",
     icon: "bolt",
@@ -36,6 +33,10 @@ export default {
     { id: "deepseek-v4.1-reasoner", name: "DeepSeek V4.1 Reasoner" },
     { id: "deepseek-v3", name: "DeepSeek V3" },
     { id: "deepseek-r1", name: "DeepSeek R1" },
+    { id: "deepseek-flash", name: "DeepSeek V4.1 Flash 1017" },
+    { id: "deepseek-v4-flash-vision-exp", name: "DeepSeek V4 Flash Vision Exp" },
+    { id: "deepseek-v4-flash", name: "DeepSeek V4 Flash" },
+    { id: "deepseek-v4-pro", name: "DeepSeek V4 Pro" },
   ],
   passthroughModels: true,
 };

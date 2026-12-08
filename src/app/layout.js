@@ -32,10 +32,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Apply the saved theme before first paint (default neobrutalism) */}
+        {/* Apply the saved theme before first paint (default materialyou, upstream M3/Aurora Glass; saved neobrutalism/dark still honoured) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('9router-theme');var r=document.documentElement;r.classList.remove('dark','glass','brutalist','neobrutalism');r.classList.add(t==='dark'?'dark':'neobrutalism')}catch(e){document.documentElement.classList.add('neobrutalism')}`,
+            __html: `try{var t=localStorage.getItem('9router-theme');var r=document.documentElement;r.classList.remove('dark','glass','brutalist','neobrutalism','materialyou');r.classList.add(t==='dark'||t==='neobrutalism'||t==='materialyou'?t:'materialyou')}catch(e){document.documentElement.classList.add('materialyou')}`,
           }}
         />
         <script

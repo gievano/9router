@@ -38,7 +38,6 @@ import p35 from "./commandcode.js";
 import p36 from "./coqui.js";
 import p37 from "./cursor.js";
 import p38 from "./dahl.js";
-import p39 from "./deepai.js";
 import p40 from "./deepgram.js";
 import p41 from "./deeprelay.js";
 import p42 from "./deepseek-web.js";
@@ -164,7 +163,6 @@ import p161 from "./freepi.js";
 import p162 from "./jetbrains.js";
 import p163 from "./kimi-web.js";
 import p164 from "./notion-web.js";
-import p165 from "./ovh.js";
 import p166 from "./river.js";
 import p167 from "./yuanbao-web.js";
 import p168 from "./zai-web.js";
@@ -182,6 +180,9 @@ import p179 from "./orcarouter.js";
 import p180 from "./atlascloud.js";
 import p181 from "./xkiro.js";
 import p182 from "./opper.js";
+import p183 from "./ccode.js";
+import p184 from "./gemini-free.js";
+import p185 from "./freepi-search.js";
 
 export default [
   p0,
@@ -223,7 +224,6 @@ export default [
   p36,
   p37,
   p38,
-  p39,
   p40,
   p41,
   p42,
@@ -349,7 +349,6 @@ export default [
   p162,
   p163,
   p164,
-  p165,
   p166,
   p167,
   p168,
@@ -367,4 +366,7 @@ export default [
   p180,
   p181,
   p182,
+  p183,
+  p184,
+  p185,
 ];

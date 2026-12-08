@@ -1,7 +1,7 @@
 import { applyQoderModelNames } from "@/shared/utils/providerCustomModels";
 // Model-set resolution for dashboard callers that need "the models a user can
 // currently route to". The rules mirror ModelSelectModal's picker memo (kept in
-// sync by hand for now — adopting this module there is the follow-up that would
+// sync by hand for now, adopting this module there is the follow-up that would
 // make it a single source). Promoting them out of the CLI tool card is what
 // stops "Add All Active Models" from drifting away from the picker: anything
 // the picker knows from runtime data (no-auth free providers, user aliases,
@@ -12,7 +12,6 @@ import {
   OAUTH_PROVIDERS,
   APIKEY_PROVIDERS,
   FREE_PROVIDERS,
-  FREE_TIER_PROVIDERS,
   AI_PROVIDERS,
   isOpenAICompatibleProvider,
   isAnthropicCompatibleProvider,
@@ -20,11 +19,10 @@ import {
 } from "@/shared/constants/providers";
 import { getDeactivatedProviderIds } from "@/shared/utils/connectionStatus";
 
-// Provider order: OAuth first, then Free Tier, then API Key (matches dashboard/providers)
+// Provider order: OAuth first, then free/no-auth, then API Key (matches dashboard/providers)
 export const PROVIDER_ORDER = [
   ...Object.keys(OAUTH_PROVIDERS),
   ...Object.keys(FREE_PROVIDERS),
-  ...Object.keys(FREE_TIER_PROVIDERS),
   ...Object.keys(APIKEY_PROVIDERS),
 ];
 
@@ -70,7 +68,7 @@ export const liveModelCaps = (model) => {
   };
 };
 
-export const ALL_PROVIDERS = { ...OAUTH_PROVIDERS, ...FREE_PROVIDERS, ...FREE_TIER_PROVIDERS, ...APIKEY_PROVIDERS };
+export const ALL_PROVIDERS = { ...OAUTH_PROVIDERS, ...FREE_PROVIDERS, ...APIKEY_PROVIDERS };
 
 const asArray = (value) => (Array.isArray(value) ? value : []);
 
@@ -220,7 +218,7 @@ export function buildModelGroups({
           if (supports) combined = [{ id: providerId, name: providerInfo.name, value: alias }];
         }
       } else {
-        // LLM/null kind: merge hardcoded models (e.g. mimo-free → mimo-auto) with user-added models.
+        // LLM/null kind: merge hardcoded models (e.g. mmfree → mimo-auto) with user-added models.
         // A passthrough provider can still have a live per-account catalog (commandcode), which
         // replaces the static list the same way it does for the non-passthrough branch below.
         const liveProviderModels = asArray(live[providerId]);
@@ -246,7 +244,7 @@ export function buildModelGroups({
         };
       }
     } else if (isCustomProvider) {
-      // Custom (openai/anthropic-compatible) providers are LLM-only — skip for typed media kinds
+      // Custom (openai/anthropic-compatible) providers are LLM-only, skip for typed media kinds
       if (kindFilter && TYPED_KINDS.has(kindFilter)) return;
       // Find connection object to get prefix synchronously without waiting for providerNodesSafe fetch
       const connection = filteredActiveProviders.find(p => p.provider === providerId) || effectiveConnections.find(p => p.provider === providerId);

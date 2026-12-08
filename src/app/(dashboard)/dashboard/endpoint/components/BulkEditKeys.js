@@ -6,11 +6,13 @@ import { Button, Modal, Input, ModelSelectModal } from "@/shared/components";
 
 /**
  * Bulk edit keys: write one field to every selected key in one call.
- * Each field is opt-in (checkbox): fields left off are not touched, so the
+ * Each field is opt-in (switch): fields left off are not touched, so the
  * form never rewrites what the user did not mean to change.
  */
 export default function BulkEditKeys({ selectedCount, onApply, onClose }) {
   const [fields, setFields] = useState({
+    name: { on: false, value: "" },
+    group: { on: false, value: "" },
     isActive: { on: false, value: "true" },
     limitKind: { on: false, value: "tokens" },
     tokenLimit: { on: false, value: "" },
@@ -20,6 +22,9 @@ export default function BulkEditKeys({ selectedCount, onApply, onClose }) {
     rpmLimit: { on: false, value: "" },
     tpmLimit: { on: false, value: "" },
     allowedModels: { on: false, value: "" },
+    monthlyCostLimit: { on: false, value: "" },
+    systemPrompt: { on: false, value: "" },
+    permissions: { on: false, value: "" },
     expiresAt: { on: false, value: "" },
   });
   const [applying, setApplying] = useState(false);
@@ -55,13 +60,38 @@ export default function BulkEditKeys({ selectedCount, onApply, onClose }) {
         patch.isActive = value === "true";
       } else if (name === "limitKind") {
         patch.limitKind = value;
-      } else if (name === "tokenLimit" || name === "rpmLimit" || name === "tpmLimit" || name === "requestLimit" || name === "dailyCostLimit") {
+      } else if (name === "tokenLimit" || name === "rpmLimit" || name === "tpmLimit" || name === "requestLimit" || name === "dailyCostLimit" || name === "monthlyCostLimit") {
         const n = Number(value);
         if (!Number.isFinite(n) || n < 0) {
           setError(`${labelFor(name)} must be a number of 0 or more (0 = unlimited)`);
           return;
         }
         patch[name] = n;
+      } else if (name === "name") {
+        const template = String(value || "").trim();
+        if (!template) {
+          setError("Name cannot be empty when enabled");
+          return;
+        }
+        patch.name = template;
+      } else if (name === "permissions") {
+        const raw = String(value || "").trim();
+        if (!raw) {
+          setError("Permissions cannot be empty when enabled (use {} for none)");
+          return;
+        }
+        let perms;
+        try {
+          perms = JSON.parse(raw);
+        } catch {
+          setError("Permissions must be valid JSON");
+          return;
+        }
+        if (!perms || typeof perms !== "object" || Array.isArray(perms)) {
+          setError("Permissions must be a JSON object");
+          return;
+        }
+        patch.permissions = perms;
       } else if (name === "allowedModels") {
         if (!String(value).trim()) {
           setError("Allowed models pattern cannot be empty when enabled");
@@ -88,123 +118,181 @@ export default function BulkEditKeys({ selectedCount, onApply, onClose }) {
     }
   };
 
-  const rows = ["isActive", "limitKind", "tokenLimit", "dailyCostLimit", "requestLimit", "resetInterval", "rpmLimit", "tpmLimit", "allowedModels", "expiresAt"];
+  const rows = [
+    "name",
+    "group",
+    "isActive",
+    "limitKind",
+    "tokenLimit",
+    "dailyCostLimit",
+    "monthlyCostLimit",
+    "requestLimit",
+    "resetInterval",
+    "rpmLimit",
+    "tpmLimit",
+    "allowedModels",
+    "expiresAt",
+    "systemPrompt",
+    "permissions",
+  ];
+
+  const enabledCount = Object.values(fields).filter((f) => f.on).length;
 
   return (
-    <Modal isOpen onClose={onClose} title={`Edit ${selectedCount} key${selectedCount === 1 ? "" : "s"}`}>
-      <div className="flex flex-col gap-3">
-        {rows.map((name) => (
-          <div key={name} className="flex items-start gap-3">
-            <input
-              type="checkbox"
-              checked={fields[name].on}
-              onChange={() => toggle(name)}
-              className="mt-1.5 size-4 accent-brand-500"
-              aria-label={`Change ${labelFor(name)}`}
-            />
-            <div className="flex-1 min-w-0">
-              <label className="text-sm font-medium text-text-main block mb-1">{labelFor(name)}</label>
-              {name === "resetInterval" ? (
-                <select
-                  value={fields[name].value}
-                  onChange={(e) => setValue(name, e.target.value)}
-                  disabled={!fields[name].on}
-                  className="w-full h-9 px-3 rounded-lg border border-black/10 dark:border-white/10 bg-surface text-sm text-text-main disabled:opacity-40"
-                >
-                  <option value="never">No reset</option>
-                  <option value="hourly">Hourly</option>
-                  <option value="daily">Daily</option>
-                  <option value="weekly">Weekly</option>
-                  <option value="monthly">Monthly</option>
-                </select>
-              ) : name === "limitKind" ? (
-                <select
-                  value={fields[name].value}
-                  onChange={(e) => setValue(name, e.target.value)}
-                  disabled={!fields[name].on}
-                  className="w-full h-9 px-3 rounded-lg border border-black/10 dark:border-white/10 bg-surface text-sm text-text-main disabled:opacity-40"
-                >
-                  <option value="tokens">Tokens</option>
-                  <option value="cost">USD spend</option>
-                  <option value="requests">Requests</option>
-                </select>
-              ) : name === "isActive" ? (
-                <select
-                  value={fields[name].value}
-                  onChange={(e) => setValue(name, e.target.value)}
-                  disabled={!fields[name].on}
-                  className="w-full h-9 px-3 rounded-lg border border-black/10 dark:border-white/10 bg-surface text-sm text-text-main disabled:opacity-40"
-                >
-                  <option value="true">Active</option>
-                  <option value="false">Disabled</option>
-                </select>
-              ) : name === "allowedModels" ? (
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between gap-2">
+    <Modal isOpen onClose={onClose} size="xl" title={null}>
+      <div className="bk-shell">
+        <header className="bk-head">
+          <div>
+            <p className="bk-kicker">BULK EDIT</p>
+            <h2 className="bk-title">
+              {selectedCount} key{selectedCount === 1 ? "" : "s"} selected
+            </h2>
+            <p className="bk-sub">
+              Only switched-on fields are written. Everything else keeps its current value.
+            </p>
+          </div>
+          <span className="bk-count">{enabledCount} on</span>
+        </header>
+
+        <div className="bk-grid">
+          {rows.map((name) => (
+            <div key={name} className={`bk-field ${fields[name].on ? "is-on" : ""}`}>
+              <button
+                type="button"
+                onClick={() => toggle(name)}
+                className={`bk-switch ${fields[name].on ? "is-on" : ""}`}
+                role="switch"
+                aria-checked={fields[name].on}
+                aria-label={`Change ${labelFor(name)}`}
+              >
+                <span />
+              </button>
+              <div className="bk-field-body">
+                <label className="bk-label">{labelFor(name)}</label>
+
+                {name === "resetInterval" ? (
+                  <select
+                    value={fields[name].value}
+                    onChange={(e) => setValue(name, e.target.value)}
+                    disabled={!fields[name].on}
+                    className="bk-input"
+                  >
+                    <option value="never">No reset</option>
+                    <option value="hourly">Hourly</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                ) : name === "limitKind" ? (
+                  <select
+                    value={fields[name].value}
+                    onChange={(e) => setValue(name, e.target.value)}
+                    disabled={!fields[name].on}
+                    className="bk-input"
+                  >
+                    <option value="tokens">Tokens</option>
+                    <option value="cost">USD spend</option>
+                    <option value="requests">Requests</option>
+                  </select>
+                ) : name === "isActive" ? (
+                  <select
+                    value={fields[name].value}
+                    onChange={(e) => setValue(name, e.target.value)}
+                    disabled={!fields[name].on}
+                    className="bk-input"
+                  >
+                    <option value="true">Active</option>
+                    <option value="false">Disabled</option>
+                  </select>
+                ) : name === "allowedModels" ? (
+                  <div className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <Input
+                        value={fields[name].value}
+                        readOnly
+                        disabled={!fields[name].on}
+                        inputClassName="truncate font-mono"
+                        placeholder="* (all models)"
+                      />
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        icon="add_circle"
+                        disabled={!fields[name].on}
+                        onClick={() => setModelPickerOpen(true)}
+                      >
+                        Select
+                      </Button>
+                    </div>
+                    {allowedModelsList().length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {allowedModelsList().map((m) => (
+                          <span key={m} className="bk-chip">
+                            {m}
+                            <button
+                              type="button"
+                              onClick={() => removeAllowedModel(m)}
+                              disabled={!fields[name].on}
+                              className="bk-chip-x"
+                              aria-label={`Remove ${m}`}
+                            >
+                              ✕
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : name === "systemPrompt" || name === "permissions" ? (
+                  <div className="flex flex-col gap-1">
+                    <textarea
+                      value={fields[name].value}
+                      onChange={(e) => setValue(name, e.target.value)}
+                      disabled={!fields[name].on}
+                      rows={name === "permissions" ? 4 : 3}
+                      placeholder={placeholderFor(name)}
+                      className="bk-textarea"
+                    />
+                    <p className="bk-note">
+                      {name === "permissions"
+                        ? "Whole permission map as JSON; replaces every selected key's map."
+                        : "Replaces the prompt on every selected key."}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-1">
                     <Input
                       value={fields[name].value}
-                      readOnly
+                      onChange={(e) => setValue(name, e.target.value)}
                       disabled={!fields[name].on}
-                      inputClassName="truncate font-mono"
-                      placeholder="* (all models)"
+                      placeholder={placeholderFor(name)}
+                      type={name === "expiresAt" ? "date" : "text"}
                     />
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      icon="add_circle"
-                      disabled={!fields[name].on}
-                      onClick={() => setModelPickerOpen(true)}
-                    >
-                      Select
-                    </Button>
+                    {name === "name" && (
+                      <p className="bk-note">
+                        {"{name}"} keeps the current name, {"{n}"} is the row number ,
+                        e.g. <code className="font-mono">{"{name} - prod"}</code>.
+                      </p>
+                    )}
                   </div>
-                  {allowedModelsList().length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {allowedModelsList().map((m) => (
-                        <span
-                          key={m}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary/10 text-primary font-mono text-xs"
-                        >
-                          {m}
-                          <button
-                            type="button"
-                            onClick={() => removeAllowedModel(m)}
-                            disabled={!fields[name].on}
-                            className="hover:text-red-500 transition-colors"
-                            aria-label={`Remove ${m}`}
-                          >
-                            ✕
-                          </button>
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ) : (
-                <Input
-                  value={fields[name].value}
-                  onChange={(e) => setValue(name, e.target.value)}
-                  disabled={!fields[name].on}
-                  placeholder={placeholderFor(name)}
-                  type={name === "expiresAt" ? "date" : "text"}
-                />
-              )}
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
 
         {error && (
-          <p className="text-xs text-red-500" role="alert">{error}</p>
+          <p className="bk-error" role="alert">{error}</p>
         )}
 
-        <div className="flex justify-end gap-2 pt-2">
+        <footer className="bk-foot">
           <Button variant="secondary" onClick={onClose} disabled={applying}>
             Cancel
           </Button>
           <Button onClick={handleApply} loading={applying}>
             Apply to {selectedCount} key{selectedCount === 1 ? "" : "s"}
           </Button>
-        </div>
+        </footer>
       </div>
 
       <ModelSelectModal
@@ -222,6 +310,8 @@ export default function BulkEditKeys({ selectedCount, onApply, onClose }) {
 
 function labelFor(name) {
   return {
+    name: "Key name",
+    group: "Group",
     isActive: "Status",
     limitKind: "Budget counted in",
     tokenLimit: "Token limit (0 = unlimited)",
@@ -231,19 +321,27 @@ function labelFor(name) {
     rpmLimit: "Requests per minute (0 = unlimited)",
     tpmLimit: "Tokens per minute (0 = unlimited)",
     allowedModels: "Allowed models pattern",
+    monthlyCostLimit: "Monthly USD limit (0 = unlimited)",
+    systemPrompt: "System prompt",
+    permissions: "Permissions (JSON)",
     expiresAt: "Expiry date",
   }[name] || name;
 }
 
 function placeholderFor(name) {
   return {
+    group: "e.g. Group 1",
     tokenLimit: "e.g. 1000000",
     dailyCostLimit: "e.g. 5",
     requestLimit: "e.g. 1000",
     rpmLimit: "e.g. 60",
     tpmLimit: "e.g. 100000",
     allowedModels: "e.g. anthropic/*, openai/gpt-4o",
+    monthlyCostLimit: "e.g. 20",
+    systemPrompt: "e.g. You are a helpful assistant. Reply in Indonesian.",
+    permissions: '{"manageApiKeys": false, "viewUsage": true}',
     expiresAt: "leave blank for no expiry",
+    name: "{name} - prod",
   }[name] || "";
 }
 

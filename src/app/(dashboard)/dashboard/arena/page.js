@@ -6,6 +6,7 @@ import { PROVIDER_ID_TO_ALIAS } from "@/shared/constants/models";
 import { getPricingForModel, calculateCostFromTokens, formatCost } from "open-sse/providers/pricing.js";
 import { describeEmptyResponse } from "@/shared/utils/modelResponse";
 import { streamChatCompletion } from "@/shared/utils/chatStream";
+import { resolveRouterOrigin } from "@/shared/utils/publicOrigin";
 
 const MAX_MODELS = 4;
 const MIN_MODELS = 1;
@@ -35,6 +36,37 @@ function showCost(cost) {
   if (cost >= 0.01) return formatCost(cost);
   if (cost < 0.0001) return `$${cost.toExponential(1)}`;
   return `$${cost.toFixed(4)}`;
+}
+
+// Copy-paste clients for the very request the playground just sent.
+function buildSnippets(model, prompt) {
+  const origin = resolveRouterOrigin("http://localhost:20127");
+  const body = {
+    model: model || "provider/model",
+    messages: [{ role: "user", content: prompt.trim() || "<prompt>" }],
+    stream: true,
+  };
+  const json = JSON.stringify(body, null, 2);
+  const shellJson = JSON.stringify(body).replace(/'/g, "'\\''");
+  const curl = [
+    `curl ${origin}/v1/chat/completions \\`,
+    '  -H "Authorization: Bearer $ROUTER_API_KEY" \\',
+    '  -H "Content-Type: application/json" \\',
+    `  -d '${shellJson}'`,
+  ].join("\n");
+  const fetch = [
+    `const res = await fetch("${origin}/v1/chat/completions", {`,
+    '  method: "POST",',
+    "  headers: {",
+    '    "Authorization": `Bearer ${process.env.ROUTER_API_KEY}`,',
+    '    "Content-Type": "application/json",',
+    "  },",
+    `  body: JSON.stringify(${json}),`,
+    "});",
+    "",
+    "for await (const chunk of res.body) process.stdout.write(chunk);",
+  ].join("\n");
+  return { curl, fetch };
 }
 
 function emptyResult() {
@@ -140,6 +172,7 @@ function ArenaContent() {
   const [slots, setSlots] = useState(["", ""]);
   const [results, setResults] = useState([emptyResult(), emptyResult()]);
   const [prompt, setPrompt] = useState("");
+  const [showSnippet, setShowSnippet] = useState(false);
   const [runId, setRunId] = useState(0);
   const [pick, setPick] = useState(null);
   const [showPicker, setShowPicker] = useState(null);
@@ -315,10 +348,6 @@ function ArenaContent() {
   return (
       <div className="grid min-w-0 grid-cols-1 items-start gap-6 px-1 sm:px-0 lg:grid-cols-[minmax(260px,0.75fr)_minmax(0,1.6fr)]">
       <div className="flex flex-col gap-2 lg:col-span-2">
-        <h1 className="text-xl font-bold leading-none flex items-center gap-2">
-          <span className="material-symbols-outlined size-[22px] text-[22px] leading-none shrink-0 text-primary">compare_arrows</span>
-          Compare Models
-        </h1>
         <p className="text-sm text-text-muted">
           Send the same prompt to up to {MAX_MODELS} models and compare response time, token use, estimated cost, and output.
         </p>
@@ -328,7 +357,7 @@ function ArenaContent() {
       </div>
 
       <Card padding="md" className={`flex flex-col gap-4 lg:row-start-2 ${done.length > 0 || busy ? "lg:col-start-1" : "lg:col-span-2"}`}>
-        <div className={`grid grid-cols-1 gap-3 ${done.length > 0 || busy ? "sm:grid-cols-2 lg:grid-cols-1" : "sm:grid-cols-2"}`}>
+        <div className="grid grid-cols-1 gap-3">
           {slots.map((model, index) => (
             <div key={index} className="min-w-0 rounded-xl border border-border-subtle bg-surface-2/35 p-3">
               <div className="mb-2 flex items-center justify-between gap-2">
@@ -354,12 +383,13 @@ function ArenaContent() {
                   onChange={(e) => setSlot(index, e.target.value)}
                   placeholder="e.g. cc/claude-sonnet-4.5 or choose a connected model"
                   className="min-w-0 flex-1 font-mono text-sm"
+                  inputClassName="h-10"
                 />
                 <Button
                   variant="secondary"
                   icon="search"
                   onClick={() => setShowPicker(index)}
-                  className="shrink-0"
+                  className="shrink-0 h-10 w-10 px-0"
                   aria-label={`Choose model ${index + 1}`}
                   title={`Choose model ${index + 1}`}
                 />
@@ -399,6 +429,47 @@ function ArenaContent() {
           </Button>
         </div>
       </Card>
+
+      {prompt.trim() && slots.some((s) => s.trim()) && (
+        <Card padding="sm" className="lg:col-span-2 flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px] text-primary">code</span>
+              Snippet
+            </h3>
+            <div className="flex items-center gap-2">
+              {showSnippet && (
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  icon="content_copy"
+                  onClick={() => {
+                    const first = slots.find((s) => s.trim());
+                    const { curl } = buildSnippets(first, prompt);
+                    navigator.clipboard?.writeText(curl);
+                  }}
+                >
+                  Copy cURL
+                </Button>
+              )}
+              <Button
+                size="sm"
+                variant="secondary"
+                icon={showSnippet ? "visibility_off" : "visibility"}
+                onClick={() => setShowSnippet((v) => !v)}
+              >
+                {showSnippet ? "Hide snippet" : "Show snippet"}
+              </Button>
+            </div>
+          </div>
+          {showSnippet && (
+            <>
+              <pre className="overflow-auto rounded-lg border border-border bg-surface-2 p-3 text-xs font-mono whitespace-pre">{buildSnippets(slots.find((s) => s.trim()), prompt).curl}</pre>
+              <pre className="overflow-auto rounded-lg border border-border bg-surface-2 p-3 text-xs font-mono whitespace-pre">{buildSnippets(slots.find((s) => s.trim()), prompt).fetch}</pre>
+            </>
+          )}
+        </Card>
+      )}
 
       {ranked.length > 1 && (
         <div className="min-w-0 lg:col-start-2 lg:row-start-2">
@@ -610,7 +681,7 @@ const METRIC_DEFS = [
   key: "ms",
   label: "Fastest",
   icon: "electric_bolt",
-  color: "#f59e0b",
+  color: "#9ba3b1",
   lowerIsBetter: true,
   value: (r) => (r.ms == null ? null : r.ms),
   format: (v) => `${v}ms`,
@@ -640,7 +711,7 @@ const METRIC_DEFS = [
   key: "tokens",
   label: "Fewest tokens",
   icon: "token",
-  color: "#a855f7",
+  color: "#4e9c2e",
   lowerIsBetter: true,
   value: (r) => (r.totalTokens ? r.totalTokens : null),
   format: (v) => String(v),
@@ -650,7 +721,7 @@ const METRIC_DEFS = [
   key: "chars",
   label: "Longest answer",
   icon: "description",
-  color: "#f43f5e",
+  color: "#9ba3b1",
   lowerIsBetter: false,
   value: (r) => (r.chars ? r.chars : null),
   format: (v) => String(v),

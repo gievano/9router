@@ -1,9 +1,7 @@
 export default {
-  id: "api-airforce",
+  id: "af",
   alias: "af",
-  aliases: [
-    "airforce",
-  ],
+  aliases: ["af", "airforce", "api-airforce"],
   uiAlias: "af",
   display: {
     name: "API.airforce",
@@ -15,7 +13,7 @@ export default {
       apiKeyUrl: "https://api.airforce",
     },
   },
-  category: "freeTier",
+  category: "apikey",
   authType: "apikey",
   authModes: [
     "apikey",

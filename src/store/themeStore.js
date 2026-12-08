@@ -2,9 +2,10 @@
 
 import { create } from "zustand";
 
-const THEME_ID = "neobrutalism";
+const THEME_ID = "materialyou";
+const NEO_THEME_ID = "neobrutalism";
 const DARK_THEME_ID = "dark";
-export const THEME_IDS = [THEME_ID, DARK_THEME_ID];
+export const THEME_IDS = [THEME_ID, NEO_THEME_ID, DARK_THEME_ID];
 export const THEME_STORAGE_KEY = "9router-theme";
 
 function normalize(theme) {
@@ -70,7 +71,7 @@ export function applyTheme(theme = THEME_ID) {
   if (typeof window === "undefined") return;
   const next = normalize(theme);
   const root = document.documentElement;
-  root.classList.remove("dark", "glass", "brutalist", "neobrutalism");
+  root.classList.remove("dark", "glass", "brutalist", "neobrutalism", "materialyou");
   root.classList.add(next);
 }
 

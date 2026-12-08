@@ -15,7 +15,7 @@ const LOOP_OPTIONS = [
 ];
 
 function formatTime(iso) {
-  if (!iso) return "—";
+  if (!iso) return ",";
   return new Date(iso).toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
@@ -131,9 +131,6 @@ export default function AutoHarvesterPage() {
         {/* Header Bar */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between lg:col-span-2">
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="text-xl font-semibold sm:text-2xl">Proxy Harvester</h1>
-            </div>
             <p className="text-xs text-text-muted mt-0.5">
               Autonomous background worker discovering and testing public proxy feeds.
             </p>
@@ -309,7 +306,7 @@ export default function AutoHarvesterPage() {
             <div className="divide-y divide-border/50 max-h-80 overflow-y-auto font-mono text-xs">
               {harvestedPools.map((p) => {
                 const locMatch = p.name?.match(/-\[([A-Z]{2})\]$/);
-                const loc = locMatch ? locMatch[1] : (p.loc || "—");
+                const loc = locMatch ? locMatch[1] : (p.loc || ",");
                 const isWorking = p.testStatus === "working";
                 return (
                   <div key={p.id} className="flex items-center justify-between px-3 py-2.5 sm:px-4 hover:bg-surface-2/40 transition-colors">

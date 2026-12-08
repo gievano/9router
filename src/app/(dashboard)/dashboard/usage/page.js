@@ -1,10 +1,11 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { RequestLogger, CardSkeleton, SegmentedControl } from "@/shared/components";
 import UsageStats from "@/shared/components/UsageStats";
 import RequestDetailsTab from "./components/RequestDetailsTab";
+import InsightsTab from "./components/InsightsTab";
 import ErrorClassificationTab from "./components/ErrorClassificationTab";
 import ModelLeaderboardTab from "./components/ModelLeaderboardTab";
 import TokenSavingsTab from "./components/TokenSavingsTab";
@@ -31,11 +32,20 @@ function UsageContent() {
   const router = useRouter();
 
   const [period, setPeriod] = useState("today");
+  const [apiKeyLogin, setApiKeyLogin] = useState(false);
+
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/auth/status")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive) setApiKeyLogin(!!d?.isApiKeyLogin); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const tabFromUrl = searchParams.get("tab");
-  const activeTab = tabFromUrl && ["overview", "logs", "details", "errors", "leaderboard", "savings"].includes(tabFromUrl)
-    ? tabFromUrl
-    : "overview";
+  const allowedTabs = apiKeyLogin ? ["overview"] : ["overview", "logs", "details", "errors", "leaderboard", "savings", "insights"];
+  const activeTab = tabFromUrl && allowedTabs.includes(tabFromUrl) ? tabFromUrl : "overview";
 
   const handleTabChange = (value) => {
     if (value === activeTab) return;
@@ -45,7 +55,8 @@ function UsageContent() {
   };
 
   return (
-    <div className="grid min-w-0 grid-cols-1 gap-6 px-1 sm:px-0 lg:grid-cols-[220px_minmax(0,1fr)]">
+    <div className={`grid min-w-0 grid-cols-1 gap-6 px-1 sm:px-0 ${apiKeyLogin ? "" : "lg:grid-cols-[220px_minmax(0,1fr)]"}`}>
+      {!apiKeyLogin && (
       <aside className="min-w-0">
         <SegmentedControl
           options={[
@@ -55,6 +66,7 @@ function UsageContent() {
             { value: "errors", label: "Errors", icon: "error" },
             { value: "leaderboard", label: "Leaderboard", icon: "leaderboard" },
             { value: "savings", label: "Savings", icon: "savings" },
+            { value: "insights", label: "Insights", icon: "insights" },
           ]}
           value={activeTab}
           onChange={handleTabChange}
@@ -63,6 +75,7 @@ function UsageContent() {
           className="w-full sm:sticky sm:top-0"
         />
       </aside>
+      )}
 
       <main className="flex min-w-0 flex-col gap-6">
         {(activeTab === "overview" || activeTab === "errors" || activeTab === "leaderboard" || activeTab === "savings") && (
@@ -88,6 +101,7 @@ function UsageContent() {
       {activeTab === "errors" && <ErrorClassificationTab period={period} />}
       {activeTab === "leaderboard" && <ModelLeaderboardTab period={period} />}
       {activeTab === "savings" && <TokenSavingsTab period={period} />}
+      {activeTab === "insights" && <InsightsTab />}
       </main>
     </div>
   );

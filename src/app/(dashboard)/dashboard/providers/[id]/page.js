@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
+import { buildProviderNotice } from "@/shared/constants/providerNotices";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,12 +9,13 @@ import { getProviderIconSrc, markProviderIconMissing } from "@/shared/utils/prov
 import { getCustomLogo } from "@/shared/utils/providerLogo";
 import { buildStudioTargetIndex } from "@/shared/utils/studioModelVisibility";
 import { Card, Button, Badge, Input, Modal, CardSkeleton, OAuthModal, KiroOAuthWrapper, CursorAuthModal, ZedAuthModal, XiaomiMimoAuthModal, IFlowCookieModal, GitLabAuthModal, Toggle, Select, EditConnectionModal, NoAuthProxyCard, ConfirmModal, ModelTierBadge } from "@/shared/components";
-import { OAUTH_PROVIDERS, APIKEY_PROVIDERS, FREE_PROVIDERS, FREE_TIER_PROVIDERS, WEB_COOKIE_PROVIDERS, getProviderAlias, resolveProviderId, isOpenAICompatibleProvider, isAnthropicCompatibleProvider, AI_PROVIDERS } from "@/shared/constants/providers";
+import { OAUTH_PROVIDERS, APIKEY_PROVIDERS, FREE_PROVIDERS, WEB_COOKIE_PROVIDERS, getProviderAlias, resolveProviderId, isOpenAICompatibleProvider, isAnthropicCompatibleProvider, AI_PROVIDERS } from "@/shared/constants/providers";
 import { getModelsByProviderId, getModelKind } from "@/shared/constants/models";
 import { getThinkingLevels } from "open-sse/providers/thinkingLevels.js";
 import { useCopyToClipboard } from "@/shared/hooks/useCopyToClipboard";
 import { useTaskStore } from "@/store/taskStore";
 import { useModelCaps } from "@/shared/hooks/useModelCaps";
+import { resolveRouterOrigin } from "@/shared/utils/publicOrigin";
 import { translate } from "@/i18n/runtime";
 import { fetchSuggestedModels } from "@/shared/utils/providerModelsFetcher";
 import { getProviderCustomModelRows } from "@/shared/utils/providerCustomModels";
@@ -33,7 +35,7 @@ import { getScheduleSlotLabels } from "@/shared/services/quotaPingSchedule";
 
 const ONE_BY_ONE_DELAY_MS = 1000;
 
-const MCODE_LEASE_PROVIDERS = new Set(["minimax-code", "minimax-code-global"]);
+const MCODE_LEASE_PROVIDERS = new Set(["mm", "mmg"]);
 
 const AUTO_PING_SETTINGS_KEYS = {
   claude: "claudeAutoPing",
@@ -51,7 +53,14 @@ export default function ProviderDetailPage() {
   const isOpenCode = providerId === "opencode";
   const { getCaps } = useModelCaps();
   const [connections, setConnections] = useState([]);
+  const [showQuickRequest, setShowQuickRequest] = useState(false);
   const [loading, setLoading] = useState(true);
+  // Snippet host for this instance. Empty during SSR, filled on the client so the
+  // copy-paste cURL always targets this router, never the upstream provider.
+  const [routerOrigin, setRouterOrigin] = useState("");
+  useEffect(() => {
+    setRouterOrigin(resolveRouterOrigin(""));
+  }, []);
   const [providerNode, setProviderNode] = useState(null);
   const [proxyPools, setProxyPools] = useState([]);
   const [showOAuthModal, setShowOAuthModal] = useState(false);
@@ -149,7 +158,7 @@ export default function ProviderDetailPage() {
       }
     }
     // Xiaomi Desktop: auto-import local credentials first, OAuth as fallback
-    if (providerId === "xiaomi-mimo") {
+    if (providerId === "mimo") {
       setShowXiaomiMimoModal(true);
       return;
     }
@@ -191,14 +200,14 @@ export default function ProviderDetailPage() {
         id: providerNode.id,
         brand: providerNode.brand,
         name: providerNode.name || (providerNode.type === "anthropic-compatible" ? "Anthropic Compatible" : "OpenAI Compatible"),
-        color: providerNode.type === "anthropic-compatible" ? "#D97757" : "#10A37F",
+        color: providerNode.type === "anthropic-compatible" ? "#9ba3b1" : "#10A37F",
         textIcon: providerNode.type === "anthropic-compatible" ? "AC" : "OC",
         apiType: providerNode.apiType,
         baseUrl: providerNode.baseUrl,
         type: providerNode.type,
         logo: providerNode.logo,
       }
-    : (OAUTH_PROVIDERS[providerId] || APIKEY_PROVIDERS[providerId] || FREE_PROVIDERS[providerId] || FREE_TIER_PROVIDERS[providerId] || WEB_COOKIE_PROVIDERS[providerId]);
+    : (OAUTH_PROVIDERS[providerId] || APIKEY_PROVIDERS[providerId] || FREE_PROVIDERS[providerId] || WEB_COOKIE_PROVIDERS[providerId]);
   const authModes = providerInfo?.authModes || [];
   const isOAuth = !!OAUTH_PROVIDERS[providerId] || !!FREE_PROVIDERS[providerId] || authModes.includes("oauth");
   const supportsApiKeyAuth = !!APIKEY_PROVIDERS[providerId] || authModes.includes("apikey");
@@ -216,13 +225,13 @@ export default function ProviderDetailPage() {
   const hasDualAuthModes = !isCompatible && isOAuth && supportsApiKeyAuth;
   const oauthConnectionLabel =
     providerId === "xai" ? "Grok Build OAuth"
-    : providerId === "grok-cli" ? "Grok CLI Device Login"
+    : providerId === "gcli" ? "Grok CLI Device Login"
     : providerId === "kimi" ? "Kimi Coding OAuth"
     : "OAuth";
   const apiKeyConnectionLabel =
     providerId === "xai" ? "xAI API Key"
     : providerId === "kimi" ? "Kimi API Key"
-    : (providerId === "qoder" || providerId === "qoder-cn") ? "PAT"
+    : (providerId === "qoder" || providerId === "qdcn") ? "PAT"
     : "API Key";
   // Resolve suffix "(level)" for a model when a thinking level is picked and the model supports it.
   const resolveThinkingSuffix = (modelId) => {
@@ -419,7 +428,7 @@ export default function ProviderDetailPage() {
             .catch(() => {});
         }, 2000);
       } else if (data.verifyRequired) {
-        // Aliyun NoCaptcha can only be completed inside the ZCode app — store
+        // Aliyun NoCaptcha can only be completed inside the ZCode app, store
         // the verify links and show the verify panel. Auto-opening from an
         // async handler gets blocked by popup blockers, so the panel button
         // carries the real user gesture.
@@ -673,7 +682,7 @@ export default function ProviderDetailPage() {
   // when the URL carries an alias instead of the registry key.
   useEffect(() => {
     const resolvedId = resolveProviderId(providerId);
-    const fetcher = (OAUTH_PROVIDERS[resolvedId] || APIKEY_PROVIDERS[resolvedId] || FREE_PROVIDERS[resolvedId] || FREE_TIER_PROVIDERS[resolvedId] || WEB_COOKIE_PROVIDERS[resolvedId])?.modelsFetcher;
+    const fetcher = (OAUTH_PROVIDERS[resolvedId] || APIKEY_PROVIDERS[resolvedId] || FREE_PROVIDERS[resolvedId] || WEB_COOKIE_PROVIDERS[resolvedId])?.modelsFetcher;
     if (!fetcher) {
       setSuggestedModels([]);
       setSuggestedModelsError(null);
@@ -821,9 +830,9 @@ export default function ProviderDetailPage() {
           progress: Math.round(((index + 1) / models.length) * 100),
         });
         
-        // Qoder model ID format may be "qoder/auto", "qoder-cn/auto" or "auto",
+        // Qoder model ID format may be "qoder/auto", "qdcn/auto" or "auto",
         // need to remove the provider prefix before storing.
-        const cleanModelId = modelId.replace(/^(qoder-cn|qoder)\//, "");
+        const cleanModelId = modelId.replace(/^(qdcn|qoder)\//, "");
         const alreadyExists = customModels.some(
           (entry) => entry.providerAlias === providerStorageAlias && entry.id === cleanModelId && (entry.kind || entry.type || "llm") === "llm"
         ) || Object.values(modelAliases).includes(`${providerStorageAlias}/${cleanModelId}`);
@@ -1408,7 +1417,7 @@ export default function ProviderDetailPage() {
         {/* Custom models first */}
         {customModelRows.map((model) => {
           const suggested = suggestedModels.find((s) => s.id === model.id);
-          const effectiveIsFree = suggested?.isFree !== undefined ? suggested.isFree : (model.isFree !== undefined ? model.isFree : (isFreeNoAuth || providerId === "deepai" || providerId === "dai"));
+          const effectiveIsFree = suggested?.isFree !== undefined ? suggested.isFree : (model.isFree !== undefined ? model.isFree : (isFreeNoAuth));
           return (
             <ModelRow
               key={`${model.source}-${model.fullModel}`}
@@ -1438,7 +1447,7 @@ export default function ProviderDetailPage() {
 
         {displayModels.map((model) => {
           const suggested = suggestedModels.find((s) => s.id === model.id);
-          const effectiveIsFree = suggested?.isFree !== undefined ? suggested.isFree : (model.isFree !== undefined ? model.isFree : (isFreeNoAuth || providerId === "deepai" || providerId === "dai"));
+          const effectiveIsFree = suggested?.isFree !== undefined ? suggested.isFree : (model.isFree !== undefined ? model.isFree : (isFreeNoAuth));
           const fullModel = `${providerStorageAlias}/${model.id}`;
           const oldFormatModel = `${providerId}/${model.id}`;
           const existingAlias = Object.entries(modelAliases).find(
@@ -1474,8 +1483,8 @@ export default function ProviderDetailPage() {
           Add Model
         </button>
 
-        {/* Import Qoder models button - only show for qoder/qoder-cn provider */}
-        {(providerId === "qoder" || providerId === "qoder-cn") && connections.some((conn) => conn.isActive !== false) && (
+        {/* Import Qoder models button - only show for qoder/qdcn provider */}
+        {(providerId === "qoder" || providerId === "qdcn") && connections.some((conn) => conn.isActive !== false) && (
           <button
             onClick={handleImportQoderModels}
             disabled={importingQoderModels}
@@ -1652,23 +1661,37 @@ export default function ProviderDetailPage() {
   const finderRows = modelFilter.trim()
     ? consoleModels.filter((m) => `${m.id} ${m.name || ""}`.toLowerCase().includes(modelFilter.trim().toLowerCase()))
     : consoleModels;
-  const providerBaseRaw =
-    providerInfo.endpointBaseUrl || providerInfo.transport?.baseUrl || providerInfo.baseUrl || providerInfo.website || "";
-  const providerBaseUrl = providerBaseRaw.replace(/\/+$/, "");
-  const endpointUrl = !providerBaseUrl
-    ? "https://your-9router-host/v1/chat/completions"
-    : /\/chat\/completions$/.test(providerBaseUrl)
-      ? providerBaseUrl
-      : `${providerBaseUrl}/v1/chat/completions`;
+  // Snippet always points at THIS 9router instance, never the upstream provider.
+  // The host comes from NEXT_PUBLIC_BASE_URL when set, otherwise from the browser
+  // origin (already the public tunnel host when the dashboard is opened remotely).
+  const snippetPath = isAnthropicCompatible
+    ? "/v1/messages"
+    : providerNode?.apiType === "responses"
+      ? "/v1/responses"
+      : "/v1/chat/completions";
+  const snippetModel = (consoleModels[0] && consoleModels[0].id) || "your-model";
+  const endpointUrl = `${routerOrigin || "https://your-9router-host"}${snippetPath}`;
+  const endpointBody = isAnthropicCompatible
+    ? `{"model":"${snippetModel}","max_tokens":64,"messages":[{"role":"user","content":"ping"}]}`
+    : providerNode?.apiType === "responses"
+      ? `{"model":"${snippetModel}","input":"ping"}`
+      : `{"model":"${snippetModel}","messages":[{"role":"user","content":"ping"}]}`;
+  const providerNoticeText = buildProviderNotice(providerId, providerInfo, "");
   const endpointSnippet = [
     `curl -X POST ${endpointUrl}`,
     `  -H "Authorization: Bearer ***"`,
     `  -H "Content-Type: application/json"`,
-    `  -d '{"model":"${(consoleModels[0] && consoleModels[0].id) || "your-model"}","messages":[{"role":"user","content":"ping"}]}'`,
+    `  -d '${endpointBody}'`,
   ].join("\n");
 
   return (
     <div className="provider-surface provider-console px-1 sm:px-0">
+      {providerNoticeText && !providerInfo?.deprecated && (
+        <div className="pv-notice">
+          <span className="material-symbols-outlined text-[16px] shrink-0">help</span>
+          <p>{providerNoticeText}</p>
+        </div>
+      )}
       <header className="pc-rail">
         <Link
           href="/dashboard/providers"
@@ -1744,6 +1767,7 @@ export default function ProviderDetailPage() {
         </div>
       </header>
 
+
       <nav className="pc-tabs">
         <a className="pc-tab" href="#pc-connections">
           <span className="material-symbols-outlined text-[13px]">key</span> Connections
@@ -1768,7 +1792,7 @@ export default function ProviderDetailPage() {
             <dl className="m-0">
               <div className="pc-kv"><dt>ID</dt><dd>{providerId}</dd></div>
               <div className="pc-kv"><dt>Auth</dt><dd>{providerInfo.authType || "apiKey"}</dd></div>
-              <div className="pc-kv"><dt>Category</dt><dd className="capitalize">{providerInfo.category || "—"}</dd></div>
+              <div className="pc-kv"><dt>Category</dt><dd className="capitalize">{providerInfo.category || ","}</dd></div>
               <div className="pc-kv"><dt>Models</dt><dd>{consoleModelTotal}</dd></div>
               <div className="pc-kv"><dt>Live</dt><dd>{connections.length}</dd></div>
             </dl>
@@ -1778,18 +1802,30 @@ export default function ProviderDetailPage() {
             <div className="pc-card-head">
               <span className="material-symbols-outlined text-[13px]">terminal</span> Quick Request
             </div>
-            <code className="pc-code">{endpointSnippet}</code>
             <button
               type="button"
-              className="pc-tab mt-2 w-full justify-center"
-              onClick={() => {
-                if (typeof navigator !== "undefined" && navigator.clipboard) {
-                  navigator.clipboard.writeText(endpointSnippet).catch(() => {});
-                }
-              }}
+              className="pc-tab w-full justify-center"
+              onClick={() => setShowQuickRequest((v) => !v)}
             >
-              <span className="material-symbols-outlined text-[13px]">content_copy</span> Copy cURL
+              <span className="material-symbols-outlined text-[13px]">{showQuickRequest ? "visibility_off" : "visibility"}</span>
+              {showQuickRequest ? "Hide cURL" : "Show cURL"}
             </button>
+            {showQuickRequest && (
+              <>
+                <code className="pc-code mt-2">{endpointSnippet}</code>
+                <button
+                  type="button"
+                  className="pc-tab mt-2 w-full justify-center"
+                  onClick={() => {
+                    if (typeof navigator !== "undefined" && navigator.clipboard) {
+                      navigator.clipboard.writeText(endpointSnippet).catch(() => {});
+                    }
+                  }}
+                >
+                  <span className="material-symbols-outlined text-[13px]">content_copy</span> Copy cURL
+                </button>
+              </>
+            )}
           </div>
 
           <div className="pc-card">
@@ -2050,26 +2086,6 @@ export default function ProviderDetailPage() {
                       Delete Selected ({selectedConnectionIds.length})
                     </Button>
                   )}
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    icon="sync_saved_locally"
-                    onClick={handleRunOneByOneTest}
-                    disabled={oneByOneRunning}
-                  >
-                    {oneByOneRunning ? "Testing Connection One-by-One..." : "Test Connection One-by-One"}
-                  </Button>
-                  {oneByOneRunning && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      icon="stop_circle"
-                      onClick={handleStopOneByOneTest}
-                      disabled={oneByOneStopping}
-                    >
-                      {oneByOneStopping ? "Stopping..." : "Stop"}
-                    </Button>
-                  )}
                 </>
               )}
               {/* Round Robin toggle */}
@@ -2136,7 +2152,7 @@ export default function ProviderDetailPage() {
                         {translate("Bulk Add")}
                       </Button>
                     )}
-                    {providerId === "grok-cli" && (
+                    {providerId === "gcli" && (
                       <Button size="sm" icon="playlist_add_check" variant="secondary" onClick={() => setShowBulkImportGrokCli(true)}>
                         {translate("Bulk Add")}
                       </Button>
@@ -2213,7 +2229,7 @@ export default function ProviderDetailPage() {
                       {translate("Bulk Add")}
                     </Button>
                   )}
-                  {providerId === "grok-cli" && (
+                  {providerId === "gcli" && (
                     <Button
                       size="sm"
                       icon="playlist_add_check"
@@ -2540,7 +2556,7 @@ export default function ProviderDetailPage() {
         />
       )}
 
-      {providerId === "grok-cli" && (
+      {providerId === "gcli" && (
         <BulkImportGrokCliModal
           isOpen={showBulkImportGrokCli}
           onClose={() => setShowBulkImportGrokCli(false)}

@@ -1079,7 +1079,6 @@ export default function ProfilePage() {
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-0 min-w-0">
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
         <header className="space-y-1 lg:col-span-2">
-          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-text-main">Profile &amp; Settings</h1>
           <p className="text-sm text-text-muted">Manage access, integrations, backups, and dashboard preferences.</p>
         </header>
         {/* Local Mode Info */}
@@ -1258,7 +1257,7 @@ export default function ProfilePage() {
             onClick={() => setOidcExpanded((v) => !v)}
             className="w-full flex items-center gap-3 text-left"
           >
-            <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-500 shrink-0">
+            <div className="p-2 rounded-lg bg-teal-500/10 text-teal-600 shrink-0">
               <span className="material-symbols-outlined text-[20px]">password</span>
             </div>
             <div className="flex-1 min-w-0">
@@ -1839,7 +1838,7 @@ export default function ProfilePage() {
         {/* Network */}
         <Card>
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 rounded-lg bg-purple-500/10 text-purple-500 shrink-0">
+            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 shrink-0">
               <span className="material-symbols-outlined text-[20px]">router</span>
             </div>
             <h3 className="text-base sm:text-lg font-semibold">Network</h3>
@@ -1911,7 +1910,7 @@ export default function ProfilePage() {
         {/* Observability Settings */}
         <Card>
           <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 rounded-lg bg-orange-500/10 text-orange-500 shrink-0">
+            <div className="p-2 rounded-lg bg-[#9ba3b1]/10 text-[#9ba3b1] shrink-0">
               <span className="material-symbols-outlined text-[20px]">analytics</span>
             </div>
             <h3 className="text-base sm:text-lg font-semibold">Observability</h3>

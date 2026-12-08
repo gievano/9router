@@ -347,6 +347,25 @@ function buildSearxngRequest(config, params) {
   };
 }
 
+function buildFreepiSearchRequest(config, params) {
+  // Keyless MCP endpoint: JSON-RPC tools/call, no auth header at all.
+  const url = resolveBaseUrl(config, params);
+  const max = Math.min(Number(params.maxResults) || 5, 20);
+  return {
+    url,
+    init: {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream" },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: "web_search", arguments: { query: params.query, max_results: max } },
+      }),
+    },
+  };
+}
+
 function buildXquikRequest(config, params) {
   const apiKey = params.token;
   if (!apiKey) throw new Error("Xquik requires an API key");
@@ -449,18 +468,19 @@ function buildGlmSearchRequest(config, params) {
 
 const BUILDERS = {
   "serper": buildSerperRequest,
-  "brave-search": buildBraveRequest,
+  "brave": buildBraveRequest,
   "perplexity": buildPerplexityRequest,
   "exa": buildExaRequest,
   "tavily": buildTavilyRequest,
-  "google-pse": buildGooglePseRequest,
+  "gpse": buildGooglePseRequest,
   "linkup": buildLinkupRequest,
   "searchapi": buildSearchApiRequest,
   "youcom": buildYouComRequest,
   "searxng": buildSearxngRequest,
+  "fpsearch": buildFreepiSearchRequest,
   "xquik": buildXquikRequest,
   "tinyfish": buildTinyfishRequest,
-  "ollama-search": buildOllamaSearchRequest,
+  "ollamasearch": buildOllamaSearchRequest,
   "glm": buildGlmSearchRequest,
 };
 

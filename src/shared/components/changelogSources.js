@@ -15,9 +15,9 @@ export const GIEVANO_SOURCE = {
   label: "gievano",
   heading: "Fork Updates (gievano)",
   accent: {
-    color: "#191817",
-    border: "#191817",
-    bg: "#c8ee68",
+    color: "var(--md-on-surface)",
+    border: "var(--md-outline-variant)",
+    bg: "var(--md-secondary-container)",
     icon: "workspace_premium",
   },
 };
@@ -27,9 +27,9 @@ export const DECOLUA_SOURCE = {
   label: "Decolua",
   heading: "Official Releases (Decolua)",
   accent: {
-    color: "#191817",
-    border: "#191817",
-    bg: "#83d8e8",
+    color: "var(--md-on-surface)",
+    border: "var(--md-outline-variant)",
+    bg: "var(--md-info-container)",
     icon: "article",
   },
 };

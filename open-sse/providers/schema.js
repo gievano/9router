@@ -10,7 +10,7 @@ import { DEFAULT_RETRY_CONFIG, FETCH_CONNECT_TIMEOUT_MS } from "../config/runtim
  * @property {string}  [alias]        Short key for PROVIDER_MODELS (defaults to id).
  * @property {string[]}[aliases]      Extra lookup tokens resolving to this provider.
  * @property {string}  [uiAlias]      Token shown in UI badges.
- * @property {string}   category      "apikey"|"oauth"|"freeTier"|... drives UI grouping. REQUIRED.
+ * @property {string}   category      "apikey"|"oauth"|"free" drives UI grouping. REQUIRED.
  * @property {string}  [authType]     "apikey"|"oauth" auth hint.
  * @property {string[]}[authModes]    Allowed auth modes when provider supports both.
  * @property {boolean} [hasOAuth]     Provider exposes an OAuth flow.
@@ -39,7 +39,7 @@ import { DEFAULT_RETRY_CONFIG, FETCH_CONNECT_TIMEOUT_MS } from "../config/runtim
  *
  * imageConfig.modelMap (optional): maps a client-facing model id to a provider-resolved id when
  *   those differ - e.g. the HuggingFace Inference Providers router, where a Hub id like
- *   `black-forest-labs/FLUX.1-schnell` is addressed as `fal-ai/fal-ai/flux/schnell`. A value is
+ *   `bfl/FLUX.1-schnell` is addressed as `fal/fal/flux/schnell`. A value is
  *   either the provider path, or `{path, task}` when the request shape differs per task
  *   (HuggingFace uses task:"image-to-image" to move the prompt under `parameters.prompt`).
  *   Ignored by providers whose model ids are sent verbatim.

@@ -1,4 +1,4 @@
-// MITM Tools — IDE tools intercepted via MITM proxy
+// MITM Tools, IDE tools intercepted via MITM proxy
 export const MITM_TOOLS = {
   antigravity: {
     id: "antigravity",
@@ -42,14 +42,14 @@ export const MITM_TOOLS = {
     id: "kiro",
     name: "Kiro",
     image: "/providers/v10/kiro.png",
-    color: "#FF6B00",
+    color: "#9ba3b1",
     description: "Kiro IDE with MITM",
     configType: "mitm",
     mitmDomain: "runtime.us-east-1.kiro.dev",
     defaultModels: [
       // Kiro's agent/"vibe" mode sends modelId "auto" for the main turn and "simple-task"
       // for background sub-tasks (verified via MITM request dump of generateAssistantResponse).
-      // Both need a mappable slot — otherwise getMappedModel returns null and the chat call
+      // Both need a mappable slot, otherwise getMappedModel returns null and the chat call
       // is passed through to AWS instead of being routed to the chosen provider.
       { id: "auto", name: "Auto (Kiro Agent)", alias: "auto" },
       { id: "claude-sonnet-5", name: "Claude Sonnet 5", alias: "claude-sonnet-5" },
@@ -86,7 +86,7 @@ export const CLI_TOOLS = {
     id: "claude",
     name: "Claude Code",
     image: "/providers/v10/claude.png",
-    color: "#D97757",
+    color: "#9ba3b1",
     description: "Anthropic Claude Code CLI",
     configType: "env",
     envVars: {
@@ -110,7 +110,7 @@ export const CLI_TOOLS = {
     id: "openclaw",
     name: "Open Claw",
     image: "/providers/v10/openclaw.png",
-    color: "#FF6B35",
+    color: "#9ba3b1",
     description: "Open Claw AI Assistant",
     configType: "custom",
   },
@@ -154,7 +154,7 @@ export const CLI_TOOLS = {
     id: "opencode",
     name: "OpenCode",
     image: "/providers/v10/opencode.png",
-    color: "#E87040",
+    color: "#9ba3b1",
     description: "OpenCode AI Terminal Assistant",
     configType: "custom",
   },
@@ -162,7 +162,7 @@ export const CLI_TOOLS = {
     id: "cowork",
     name: "Claude Cowork",
     image: "/providers/v10/claude.png",
-    color: "#D97757",
+    color: "#9ba3b1",
     description: "Claude Desktop Cowork (third-party inference)",
     configType: "custom",
   },
@@ -170,11 +170,11 @@ export const CLI_TOOLS = {
     id: "hermes",
     name: "Hermes Agent",
     image: "/providers/v10/hermes.png",
-    color: "#8B5CF6",
+    color: "#386A20",
     description: "Nous Research self-improving AI agent",
     configType: "custom",
     // Model slots Hermes supports besides the default ("model:" block).
-    // "default" is not listed — the card renders it as the main model picker.
+    // "default" is not listed, the card renders it as the main model picker.
     // Mirrors the "auxiliary" defaults in hermes_cli/config_defaults.py (Hermes 0.21.5):
     // web_extract/session_search no longer call an LLM (their leftover blocks are ignored,
     // so exposing them only invites dead config), MoA slots are preset-driven and not listed.
@@ -239,7 +239,7 @@ export const CLI_TOOLS = {
     id: "kilo",
     name: "Kilo Code",
     image: "/providers/v10/kilocode.png",
-    color: "#FF6B6B",
+    color: "#9ba3b1",
     description: "Kilo Code AI Assistant",
     configType: "custom",
   },
@@ -247,7 +247,7 @@ export const CLI_TOOLS = {
     id: "roo",
     name: "Roo",
     image: "/providers/v10/roo.png",
-    color: "#FF6B6B",
+    color: "#9ba3b1",
     description: "Roo AI Assistant",
     configType: "guide",
     guideSteps: [
@@ -286,7 +286,7 @@ export const CLI_TOOLS = {
     id: "amp",
     name: "Amp CLI",
     image: "/providers/v10/amp.png",
-    color: "#F97316",
+    color: "#8A92A2",
     description: "Sourcegraph Amp coding assistant CLI",
     docsUrl: "/docs?section=cli-tools&tool=amp",
     configType: "guide",
@@ -429,7 +429,7 @@ capabilities = [ "thinking", "tool_use" ]`,
     id: "jcode",
     name: "jcode",
     image: "/providers/v10/jcode.png",
-    color: "#FF6B35",
+    color: "#9ba3b1",
     description: "High-performance Rust-based coding agent harness",
     configType: "custom",
     docsUrl: "https://github.com/1jehuang/jcode",
@@ -457,7 +457,7 @@ capabilities = [ "thinking", "tool_use" ]`,
   "grok-build": {
     id: "grok-build",
     name: "Grok Build",
-    image: "/providers/v10/grok-cli.png",
+    image: "/providers/v10/gcli.png",
     color: "#1DA1F2",
     description: "xAI Grok Build TUI coding agent",
     configType: "custom",
@@ -481,8 +481,8 @@ capabilities = [ "thinking", "tool_use" ]`,
   devin: {
     id: "devin",
     name: "Devin CLI",
-    image: "/providers/v10/devin-cli.png",
-    color: "#6366F1",
+    image: "/providers/v10/dv.png",
+    color: "#386a20",
     description: "Cognition Devin CLI, a local binary called by the Devin CLI provider via ACP/stdio",
     configType: "guide",
     installUrl: "https://cli.devin.ai",
@@ -547,7 +547,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
     id: "pi",
     name: "Pi (pi-coding-agent)",
     image: "/providers/v10/pi.svg",
-    color: "#6366F1",
+    color: "#386a20",
     description: "Pi coding agent, a minimal extensible agent harness (pi.dev)",
     configType: "custom",
     docsUrl: "https://pi.dev",
@@ -577,7 +577,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
     id: "crush",
     name: "Crush",
     image: "/providers/v10/crush.png",
-    color: "#FB923C",
+    color: "#9ba3b1",
     description: "Charm Crush terminal AI coding agent",
     configType: "custom",
     docsUrl: "https://github.com/charmbracelet/crush",
@@ -592,7 +592,7 @@ gemini extensions install https://github.com/manalkaff/opendesign
     id: "forge",
     name: "ForgeCode",
     image: "/providers/v10/forge.png",
-    color: "#EAB308",
+    color: "#9ba3b1",
     description: "Antinomy HQ ForgeCode agent harness",
     configType: "custom",
     docsUrl: "https://github.com/antinomyhq/forge",
@@ -633,9 +633,9 @@ gemini extensions install https://github.com/manalkaff/opendesign
       },
     ],
   },
-  // HIDDEN: gemini-cli
-  // "gemini-cli": {
-  //   id: "gemini-cli",
+  // HIDDEN: gc
+  // "gc": {
+  //   id: "gc",
   //   name: "Gemini CLI",
   //   icon: "terminal",
   //   color: "#4285F4",

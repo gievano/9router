@@ -554,9 +554,9 @@ export function parseQuotaData(provider, data) {
         break;
 
       case "qoder":
-      case "qoder-cn":
-        // Qoder ships a `user` quota, an optional `organization` quota and —
-        // when the account has redeemed a free-credit promo — an `addOn`
+      case "qdcn":
+        // Qoder ships a `user` quota, an optional `organization` quota and,
+        // when the account has redeemed a free-credit promo, an `addOn`
         // bucket. All share the shape {total, used, remaining, unit, resetAt}.
         // Skip any bucket whose total is 0: `personal_standard` accounts
         // report `user` as 0/0 (their grant lives in `addOn`) and most
@@ -620,7 +620,7 @@ export function parseQuotaData(provider, data) {
         }
         break;
 
-      case "vercel-ai-gateway":
+      case "vercel":
         // Vercel returns currency credit balance, not request quotas.
         // The 'Remaining (USD)' row needs explicit remainingPercentage because
         // its used/total values would otherwise compute the wrong direction
@@ -638,8 +638,8 @@ export function parseQuotaData(provider, data) {
         }
         break;
 
-      case "codebuddy-cn":
-      case "codebuddy-intl":
+      case "cbcn":
+      case "cbai":
         // CodeBuddy CN/Intl mix recurring refill packs ("Monthly"/"Weekly"/...)
         // with one-shot bonus packs ("Bonus Pack N"). Forward `recurring`
         // so the UI can show "Expires in" for bonus packs (whose resetAt is
@@ -657,9 +657,9 @@ export function parseQuotaData(provider, data) {
         }
         break;
 
-      case "grok-cli":
+      case "gcli":
         // Grok Build credits (on-demand window + prepaid balance).
-        // Do NOT forward absolute `remaining` — getRemainingPercentage treats
+        // Do NOT forward absolute `remaining`, getRemainingPercentage treats
         // it as a 0–100 percentage (same as Qoder). Use remainingPercentage.
         if (data.quotas) {
           Object.entries(data.quotas).forEach(([name, quota]) => {
@@ -690,7 +690,7 @@ export function parseQuotaData(provider, data) {
         break;
 
       case "deepseek":
-        // Credit balance — remainingPercentage only (no absolute remaining).
+        // Credit balance, remainingPercentage only (no absolute remaining).
         if (data.quotas) {
           Object.entries(data.quotas).forEach(([name, quota]) => {
             normalizedQuotas.push({
@@ -708,7 +708,7 @@ export function parseQuotaData(provider, data) {
 
       case "cursor":
         // Plan spend is USD (cents from GetCurrentPeriodUsage). Forward
-        // remainingPercentage only — do not pass absolute remaining (UI treats it as %).
+        // remainingPercentage only, do not pass absolute remaining (UI treats it as %).
         if (data.quotas) {
           Object.entries(data.quotas).forEach(([name, quota]) => {
             normalizedQuotas.push({
@@ -723,7 +723,7 @@ export function parseQuotaData(provider, data) {
         break;
 
       case "groq":
-        // Requests/Tokens rate-limit windows from response headers — absolute
+        // Requests/Tokens rate-limit windows from response headers, absolute
         // used/total (calculatePercentage derives the bar), like Codex/Kiro.
         if (data.quotas) {
           Object.entries(data.quotas).forEach(([name, quota]) => {
@@ -739,7 +739,7 @@ export function parseQuotaData(provider, data) {
 
       case "ollama":
         // Session (5h) / Weekly (7d) / Monthly usage % from ollama.com/api/usage.
-        // remainingPercentage only — no absolute remaining (UI treats remaining as %).
+        // remainingPercentage only, no absolute remaining (UI treats remaining as %).
         if (data.quotas) {
           Object.entries(data.quotas).forEach(([name, quota]) => {
             normalizedQuotas.push({
@@ -769,8 +769,8 @@ export function parseQuotaData(provider, data) {
         }
         break;
 
-      case "minimax-code":
-      case "minimax-code-global":
+      case "mm":
+      case "mmg":
         // Service already returns dashboard-shaped rows: a credits balance
         // (isCreditBalance → credit amount as total) plus M Plan rate
         // windows as 0-100 percent rows. Pass through, preserving extras.
@@ -794,7 +794,7 @@ export function parseQuotaData(provider, data) {
       case "zcode":
       case "zc":
       case "glm":
-      case "glm-cn":
+      case "glmcn":
         if (data.quotas) {
           Object.entries(data.quotas).forEach(([name, quota]) => {
             normalizedQuotas.push({

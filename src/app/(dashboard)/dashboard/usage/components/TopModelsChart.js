@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 import Card from "@/shared/components/Card";
 import ModelTierBadge from "@/shared/components/ModelTierBadge";
 
-const COLORS = ["#6366f1", "#14b8a6", "#f59e0b", "#ef4444", "#8b5cf6"];
+const COLORS = ["#386a20", "#14b8a6", "#9ba3b1", "#ef4444", "#3f7f26"];
 
 const fmtTokens = (n) => {
   if (n >= 1000000) return `${(n / 1000000).toFixed(1)}M`;
@@ -50,7 +50,7 @@ export default function TopModelsChart({ byModel }) {
           <button
             type="button"
             onClick={() => setViewMode("tokens")}
-            className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+            className={`h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${
               viewMode === "tokens"
                 ? "bg-primary text-white shadow-2xs font-semibold"
                 : "text-text-muted hover:text-text-main hover:bg-sidebar"
@@ -61,7 +61,7 @@ export default function TopModelsChart({ byModel }) {
           <button
             type="button"
             onClick={() => setViewMode("requests")}
-            className={`px-2.5 py-1 rounded text-xs font-medium transition-colors ${
+            className={`h-8 px-2.5 rounded-lg text-xs font-medium transition-colors ${
               viewMode === "requests"
                 ? "bg-primary text-white shadow-2xs font-semibold"
                 : "text-text-muted hover:text-text-main hover:bg-sidebar"
