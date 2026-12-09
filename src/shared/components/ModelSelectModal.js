@@ -969,19 +969,36 @@ export default function ModelSelectModal({
         onClose();
         setSearchQuery("");
       }}
-      title={title}
+      title={null}
       size={size}
-      className="p-4!"
+      showTrafficLights={false}
+      className="picker-v3"
       footer={null}
     >
+      <div className="pk-head">
+        <div className="pk-head-text">
+          <p className="pk-title">{title || "Select models"}</p>
+          <p className="pk-sub">
+            {visibleModels.length} models{addedModelValues.length ? ` · ${addedModelValues.length} selected` : ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          className="pk-close"
+          aria-label="Close"
+          onClick={() => { onClose(); setSearchQuery(""); }}
+        >
+          <span className="material-symbols-outlined">close</span>
+        </button>
+      </div>
       {/* Info bar */}
-      <div className="mb-3 flex items-start gap-2 bg-[var(--md-secondary-container)] px-3 py-2.5 text-xs font-medium leading-relaxed text-[var(--md-on-surface)] shadow-[var(--md-elev-1)]">
+      <div className="pk-hint">
         <span className="material-symbols-outlined text-primary shrink-0" style={{ fontSize: "14px" }}>help_outline</span>
         <span>Click a model to add it, click again to remove it, and the change is saved automatically.{showStudioTargets ? " Rows marked combo route into a fallback group; rows marked custom call another named model." : ""}{allowProviderWildcard ? " Click a provider name for wildcard (e.g. provider/*)." : ""} Search supports exclusions (e.g. claude -haiku) and RegEx (/pattern/).</span>
       </div>
 
       {/* Search & batch actions */}
-      <div className="mb-3 space-y-2">
+      <div className="mb-3 space-y-2 pk-search">
         <div className="relative">
           <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-text-muted text-[16px]">
             manage_search
@@ -1103,13 +1120,33 @@ export default function ModelSelectModal({
         {/* Custom model sections, one per group */}
         {studioGroups.map(([groupName, groupModels]) => (
           <div key={groupName || "__ungrouped"}>
-            <div className="flex items-center gap-1.5 mb-1.5 sticky top-0 bg-surface py-0.5">
-              <span className="material-symbols-outlined size-[14px] text-[14px] leading-none text-primary">auto_fix_high</span>
-              <span className="text-xs font-medium leading-none text-primary">
-                Custom Models{groupName ? ` (${groupName})` : ""}
-              </span>
-              <span className="text-[10px] text-text-muted">({groupModels.length})</span>
-            </div>
+            <button
+              type="button"
+              disabled={!allowProviderWildcard}
+              onClick={() => {
+                if (!allowProviderWildcard) return;
+                const names = groupModels.map((m) => m.callName);
+                const allIn = names.every((n) => addedModelValues.includes(n));
+                names.forEach((n) => {
+                  const has = addedModelValues.includes(n);
+                  if (allIn && has) handleSelect({ id: n, name: n, value: n });
+                  if (!allIn && !has) handleSelect({ id: n, name: n, value: n });
+                });
+              }}
+              className={`prov-head ${allowProviderWildcard ? "is-pickable" : ""}`}
+              title={allowProviderWildcard ? "Select every custom model in this group" : undefined}
+            >
+              <span className="material-symbols-outlined prov-head-icon">auto_fix_high</span>
+              <span className="prov-head-name">Custom Models{groupName ? ` (${groupName})` : ""}</span>
+              <span className="prov-head-count">{groupModels.length}</span>
+              {allowProviderWildcard && (
+                <span className={`prov-check ${groupModels.every((m) => addedModelValues.includes(m.callName)) ? "is-on" : ""}`}>
+                  {groupModels.every((m) => addedModelValues.includes(m.callName)) && (
+                    <span className="material-symbols-outlined">check</span>
+                  )}
+                </span>
+              )}
+            </button>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {groupModels.map((studio) => {
                 const isSelected = selectedModel === studio.callName;
@@ -1141,7 +1178,13 @@ export default function ModelSelectModal({
           return (
             <div key={providerId}>
               {/* Provider header */}
-              <div className="flex items-center gap-1.5 mb-1.5 sticky top-0 bg-surface py-0.5 z-10">
+              <button
+                type="button"
+                disabled={!allowProviderWildcard}
+                onClick={() => allowProviderWildcard && handleSelect({ value: wildcardValue, name: wildcardValue })}
+                title={allowProviderWildcard ? (isWildcardAdded ? `Remove ${wildcardValue}` : `Allow all models from ${group.name} (${wildcardValue})`) : group.name}
+                className={`prov-head ${allowProviderWildcard ? "is-pickable" : ""} ${isWildcardAdded ? "is-on" : ""}`}
+              >
                 <span className="provider-logo-frame flex size-6 shrink-0 items-center justify-center p-0.5">
                   <ProviderIcon
                     src={`/providers/v10/${providerId}.png`}
@@ -1150,60 +1193,14 @@ export default function ModelSelectModal({
                     fallbackText={(group.name || providerId).slice(0, 2).toUpperCase()}
                     fallbackColor={group.color} framed={false} />
                 </span>
-                {allowProviderWildcard ? (
-                  <button
-                    type="button"
-                    onClick={() => handleSelect({ value: wildcardValue, name: wildcardValue })}
-                    title={isWildcardAdded ? `Click to remove wildcard ${wildcardValue}` : `Click to allow all models from ${group.name} (${wildcardValue})`}
-                    className={`inline-flex min-h-11 items-center gap-2  px-3 text-xs font-bold text-[var(--md-on-surface)] shadow-[var(--md-elev-1)] transition-transform hover:-translate-y-px focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[var(--md-primary)] ${
-                      isWildcardAdded
-                        ? "bg-[var(--md-secondary-container)]"
-                        : "bg-[var(--md-surface-container-lowest)] hover:bg-[var(--md-surface-container-high)]"
-                    }`}
-                  >
-                    {isWildcardAdded && (
-                      <span className="material-symbols-outlined leading-none text-[12px]">done_all</span>
-                    )}
-                    <span>{group.name}</span>
-                    <span className="border border-[var(--md-outline-variant)] bg-[var(--md-secondary-container)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--md-on-surface)]">
-                      {wildcardValue}
-                    </span>
-                  </button>
-                ) : (
-                  <span className="text-xs font-medium text-primary">
-                    {group.name}
+                <span className="prov-head-name">{group.name}</span>
+                <span className="prov-head-count">{group.models.length}</span>
+                {allowProviderWildcard && (
+                  <span className={`prov-check ${isWildcardAdded ? "is-on" : ""}`}>
+                    {isWildcardAdded && <span className="material-symbols-outlined">check</span>}
                   </span>
                 )}
-                <span className="text-[10px] text-text-muted">
-                  ({group.models.length})
-                </span>
-                {/* Disabled ids are filtered out of every group above, so without this
-                    count the picker silently offers fewer models than the provider
-                    publishes and reads as if the free tier were half-missing. */}
-                {disabledCountFor(providerId, group.alias) > 0 && (
-                  <span
-                    className="text-[10px] text-text-muted/70"
-                    title="Disabled models are hidden here - restore them on the provider page"
-                  >
-                    · {disabledCountFor(providerId, group.alias)} disabled
-                  </span>
-                )}
-                <span className="ml-auto flex shrink-0 items-center gap-1">
-                  {getServiceKinds(providerId, group.isCustom).map((kind) => (
-                    <span
-                      key={kind}
-                      className={`border border-[var(--md-outline-variant)] px-1 py-px text-[9px] font-bold uppercase leading-none ${
-                        kindFilter === kind ? "bg-[var(--md-secondary-container)]" : "bg-[var(--md-surface-container-lowest)]"
-                      }`}
-                    >
-                      {MEDIA_KIND_LABELS[kind] || kind}
-                    </span>
-                  ))}
-                  <span className="text-[10px] text-text-muted">
-                    {filteredActiveProviders.filter((p) => p.provider === providerId).length || 0} Connected
-                  </span>
-                </span>
-              </div>
+              </button>
 
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {group.models.map((model) => {
@@ -1213,7 +1210,7 @@ export default function ModelSelectModal({
                 return (
                   <ModelChoiceRow
                     key={model.value}
-                    checked={!isPlaceholder && (isSelected || isAdded)}
+                    checked={!isPlaceholder && (isSelected || isAdded || isWildcardAdded)}
                     onClick={() => handleSelect(model)}
                     title={isPlaceholder ? "Select to pre-fill, then edit model ID in the input" : undefined}
                   >

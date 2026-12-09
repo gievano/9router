@@ -214,7 +214,7 @@ html.materialyou .lp2-card,
 html.materialyou .lp2-card-high,
 html.materialyou .lp2-card-low,
 html.materialyou .lp2-cta {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><g fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='1'><path d='M0 34 L28 40 L46 28 L72 46 L96 38'/><path d='M96 38 L118 62 L142 54 L170 74 L200 66'/><path d='M200 132 L174 138 L150 124 L126 142 L104 132 L82 150'/><path d='M82 150 L56 142 L34 158 L0 150'/><path d='M118 62 L110 92 L126 108'/><path d='M46 28 L52 4'/><path d='M150 124 L158 96 L142 54'/><path d='M34 158 L28 186'/><path d='M174 138 L196 160'/><path d='M72 46 L66 70 L82 88'/><path d='M142 54 L136 30'/></g></svg>"), linear-gradient(135deg, rgba(58, 38, 38, 0.15) 0%, rgba(55, 51, 74, 0.15) 52%, rgba(38, 41, 68, 0.15) 100%) !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><g fill='none' stroke='%23ffffff' stroke-opacity='0.05' stroke-width='1.2' stroke-linecap='round'><path d='M10 30 C 42 8, 66 50, 94 28 S 142 6, 170 32 S 216 48, 236 24'/><path d='M6 76 C 28 60, 54 94, 76 72 S 114 48, 140 76 S 188 98, 230 68'/><path d='M28 120 q 10 -18 20 0 t 20 0 t 20 0'/><path d='M152 134 c 12 -22 34 -22 40 2 c 4 16 -16 22 -24 8 c -6 -12 8 -22 20 -14'/><path d='M16 170 C 48 150, 72 192, 102 172 S 152 152, 180 178 S 216 198, 238 170'/><path d='M50 216 q 14 -10 28 0 q 14 10 28 0'/><path d='M188 208 l 8 -18 l 6 16 l 14 -12'/><path d='M120 98 l 10 6 l -8 8'/></g></svg>") linear-gradient(135deg, rgba(58, 38, 38, 0.15) 0%, rgba(55, 51, 74, 0.15) 52%, rgba(38, 41, 68, 0.15) 100%) !important;
   background-color: transparent !important;
   border: 0 !important;
   border-radius: 16px !important;
@@ -699,8 +699,9 @@ html.materialyou .chrome-enter-overlay {
   background-color: rgba(10, 10, 14, 0.32) !important;
   backdrop-filter: blur(12px) saturate(120%) !important;
 }
-html.materialyou .fixed.inset-0:has([role="dialog"]) > div:first-child {
+html.materialyou .fixed.inset-0:has([role="dialog"]) {
   backdrop-filter: blur(12px) saturate(120%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
 }
 
 /* ============ no white edges on any card ============ */
@@ -952,7 +953,7 @@ html.materialyou main [class*="rounded-[26px]"],
 html.materialyou main aside:not(.neo-sidebar),
 html.materialyou .auth-root .auth-card {
   background-repeat: repeat, no-repeat !important;
-  background-size: 200px 200px, cover !important;
+  background-size: 240px 240px, cover !important;
   -webkit-tap-highlight-color: transparent !important;
 }
 html.materialyou main *:active {
@@ -1225,18 +1226,7 @@ html.materialyou .pv-notice-link {
 html.materialyou .pv-notice-link:hover { background: rgba(255,255,255,0.12); }
 
 /* blur the page behind floating chrome */
-html.materialyou body:has(.slide-in-top) main,
-html.materialyou body:has(.slide-in-top) header {
-  filter: blur(3px) saturate(120%);
-  transition: filter .18s ease;
-}
-html.materialyou body:has([role="menu"]) main,
-html.materialyou body:has(.fixed.top-4.right-4 > *) main,
-html.materialyou body:has(.fixed.top-4.right-4 > *) header,
-html.materialyou body:has(.changelog-dialog) main {
-  filter: blur(2px);
-  transition: filter .15s ease;
-}
+/* page blur applies only to centered dialogs, which carry their own backdrop */
 
 /* ============ request debug ============ */
 html.materialyou .rd-root { display: flex; flex-direction: column; gap: 16px; }
@@ -1291,20 +1281,26 @@ html.materialyou .rd-pre {
 html.materialyou .rd-hint { margin: 0; font-size: 11px; color: #8f97a4; }
 html.materialyou .rd-empty { padding: 24px 8px; text-align: center; font-size: 12px; color: #8f97a4; }
 
-/* readable text on solid brand fills */
+/* one fill language: translucent grey plate, light type */
 html.materialyou :is(.neo-button, button, [role="button"])[class~="bg-brand-500"],
 html.materialyou :is(.neo-button, button, [role="button"])[class~="bg-brand-600"],
 html.materialyou :is(.neo-button, button, [role="button"])[class*="bg-brand-"],
 html.materialyou :is(button, [role="button"])[class~="bg-primary"],
 html.materialyou :is(button, [role="button"])[class*="bg-[#9ba3b1]"],
 html.materialyou [class*="bg-[#9ba3b1]"][class*="rounded"] {
-  color: #10131b !important;
+  background-color: rgba(155, 163, 177, 0.22) !important;
+  background-image: none !important;
+  color: #f1f3f6 !important;
 }
 html.materialyou :is(.neo-button, button, [role="button"])[class*="bg-brand-"] *,
 html.materialyou :is(button, [role="button"])[class~="bg-primary"] *,
 html.materialyou :is(button, [role="button"])[class*="bg-[#9ba3b1]"] * {
-  color: #10131b !important;
+  color: #f1f3f6 !important;
 }
+html.materialyou main .text-primary,
+html.materialyou main [class*="text-brand-"] { color: #cfd4dc !important; }
+html.materialyou main .text-black { color: #eef0f4 !important; }
+html.materialyou main .bg-primary\/10 { background-color: rgba(155,163,177,0.12) !important; }
 
 /* ============ skills ============ */
 html.materialyou .sk-root { display: flex; flex-direction: column; gap: 16px; }
@@ -1388,4 +1384,420 @@ html.materialyou .sk-preview-box {
   margin: 0; max-height: 180px; overflow: auto; padding: 12px; border-radius: 10px;
   background: rgba(255,255,255,0.04); color: #d8dde6; font-family: ui-monospace, monospace;
   font-size: 11.5px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+}
+
+/* dialog host */
+html.materialyou .dlg-overlay {
+  position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(6,8,12,0.5); backdrop-filter: blur(8px);
+}
+html.materialyou .dlg-box {
+  width: min(420px, 92vw); display: flex; flex-direction: column; gap: 16px; padding: 20px; border-radius: 18px;
+  background-image: linear-gradient(135deg, rgba(58,38,38,0.55), rgba(55,51,74,0.55) 52%, rgba(38,41,68,0.55));
+  background-color: rgba(14,17,24,0.72); backdrop-filter: blur(20px) saturate(140%);
+}
+html.materialyou .dlg-message { margin: 0; font-size: 13px; line-height: 1.6; color: #e8eaf0; }
+html.materialyou .dlg-actions { display: flex; justify-content: flex-end; gap: 8px; }
+html.materialyou .dlg-btn {
+  padding: 8px 16px; border-radius: 10px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.08); color: #e8eaf0; font-size: 12.5px; font-weight: 600;
+}
+html.materialyou .dlg-btn-primary { background: rgba(155,163,177,0.28); color: #ffffff; }
+html.materialyou .dlg-btn-primary:hover { background: rgba(155,163,177,0.36); }
+
+/* skill attach */
+html.materialyou .sk-attach {
+  margin-top: 2px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 8px 12px; border-radius: 10px; border: 0; cursor: pointer;
+  background: rgba(255,255,255,0.03); color: #b8bec9; font-size: 11.5px; font-weight: 600;
+  transition: background-color .15s ease, color .15s ease;
+}
+html.materialyou .sk-attach:hover { background: rgba(155,163,177,0.14); color: #e8eaf0; }
+html.materialyou .sk-attach .material-symbols-outlined { font-size: 15px; }
+html.materialyou .sk-model-list { display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow-y: auto; }
+html.materialyou .sk-model-row {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  background: rgba(255,255,255,0.03); color: #c8cdd6; font-size: 12.5px;
+}
+html.materialyou .sk-model-row:hover { background: rgba(255,255,255,0.06); }
+html.materialyou .sk-model-row.is-active { background: rgba(155,163,177,0.16); color: #f1f3f6; }
+html.materialyou .sk-model-row input { accent-color: #9ba3b1; }
+html.materialyou .sk-model-row .material-symbols-outlined { margin-left: auto; font-size: 16px; color: #cfd4dc; }
+
+/* search shells: keep the icon clear of the text */
+html.materialyou .md-search-shell { padding-left: 36px; padding-right: 34px; }
+html.materialyou .md-search-shell > input {
+  padding-left: 0 !important; padding-right: 0 !important; min-width: 0;
+}
+
+/* unified text inputs in the dashboard */
+html.materialyou main input[type="text"]:not(.md-search-bare):not(.sk-file-input):not(.group-new-input),
+html.materialyou main input:not([type]):not(.md-search-bare):not(.group-new-input),
+html.materialyou main textarea,
+html.materialyou main select {
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.04);
+  color: #e8eaf0;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+html.materialyou main input[type="text"]:focus,
+html.materialyou main input:not([type]):focus,
+html.materialyou main textarea:focus,
+html.materialyou main select:focus {
+  border-color: rgba(155,163,177,0.5);
+  background: rgba(255,255,255,0.06);
+}
+html.materialyou main input::placeholder,
+html.materialyou main textarea::placeholder { color: rgba(232,234,240,0.38); }
+
+
+/* floating update notice */
+html.materialyou .upd-banner {
+  position: relative; width: 100%; margin-bottom: 14px;
+  animation: upd-in .18s ease-out;
+}
+html.materialyou .upd-banner.is-closing { opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+@keyframes upd-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+html.materialyou .upd-card {
+  width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 14px;
+  background-image: linear-gradient(135deg, rgba(58,38,38,0.5), rgba(55,51,74,0.5) 52%, rgba(38,41,68,0.5));
+  background-color: rgba(14,17,24,0.78); backdrop-filter: blur(18px) saturate(140%);
+}
+html.materialyou .upd-head { display: flex; align-items: center; gap: 9px; }
+html.materialyou .upd-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 10px;
+  background: rgba(155,163,177,0.2); color: #e8eaf0; font-size: 17px;
+}
+html.materialyou .upd-head-text { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html.materialyou .upd-kicker { margin: 0; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #c8cdd6; }
+html.materialyou .upd-version {
+  padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.07); color: #b8bec9;
+  font-family: ui-monospace, monospace; font-size: 10px;
+}
+html.materialyou .upd-close {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+  border: 0; border-radius: 8px; background: transparent; color: #9aa1ac; cursor: pointer;
+}
+html.materialyou .upd-close:hover { background: rgba(255,255,255,0.07); color: #e8eaf0; }
+html.materialyou .upd-close .material-symbols-outlined { font-size: 15px; }
+html.materialyou .upd-summary { margin: 0; font-size: 12.5px; line-height: 1.55; color: #d5d9e1; }
+html.materialyou .upd-notes { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+html.materialyou .upd-notes li {
+  position: relative; padding-left: 14px; font-size: 11.5px; line-height: 1.5; color: #9aa1ac;
+}
+html.materialyou .upd-notes li::before {
+  content: ""; position: absolute; left: 2px; top: 7px; width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(155,163,177,0.55);
+}
+html.materialyou .upd-actions { display: flex; align-items: center; gap: 8px; }
+html.materialyou .upd-link {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.05); color: #b8bec9; font-size: 11.5px; font-weight: 600; text-decoration: none;
+}
+html.materialyou .upd-link:hover { background: rgba(255,255,255,0.09); color: #e8eaf0; }
+html.materialyou .dlg-input {
+  width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(255,255,255,0.05); color: #e8eaf0; font-size: 13px; outline: none;
+}
+html.materialyou .dlg-input:focus { border-color: rgba(155,163,177,0.5); }
+
+/* group picker sheet */
+html.materialyou .group-modal {
+  width: min(380px, 92vw); display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 18px;
+  background-image: linear-gradient(135deg, rgba(58,38,38,0.55), rgba(55,51,74,0.55) 52%, rgba(38,41,68,0.55));
+  background-color: rgba(14,17,24,0.76); backdrop-filter: blur(20px) saturate(140%);
+}
+html.materialyou .group-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+html.materialyou .group-modal-title { margin: 0; font-size: 13.5px; font-weight: 700; color: #f1f3f6; }
+html.materialyou .group-modal-close { border: 0; background: transparent; color: #9aa1ac; cursor: pointer; width: 26px; height: 26px; border-radius: 8px; }
+html.materialyou .group-modal-close:hover { background: rgba(255,255,255,0.07); color: #e8eaf0; }
+html.materialyou .group-modal-close .material-symbols-outlined { font-size: 15px; }
+html.materialyou .group-modal-list { display: flex; flex-direction: column; gap: 3px; max-height: 260px; overflow-y: auto; }
+html.materialyou .group-modal-empty { margin: 0; padding: 10px 4px; font-size: 11.5px; color: #8f97a4; }
+html.materialyou .group-modal-item {
+  display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 11px; border: 0; border-radius: 10px;
+  background: rgba(255,255,255,0.03); color: #c8cdd6; font-size: 12.5px; cursor: pointer; text-align: left;
+}
+html.materialyou .group-modal-item:hover { background: rgba(255,255,255,0.07); color: #eef0f4; }
+html.materialyou .group-modal-item.is-current { background: rgba(155,163,177,0.16); color: #f1f3f6; }
+html.materialyou .group-modal-item .material-symbols-outlined { font-size: 16px; color: #8f97a4; }
+html.materialyou .group-modal-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.materialyou .group-modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 10px; }
+html.materialyou .group-modal-new {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 0; border-radius: 10px;
+  background: rgba(155,163,177,0.16); color: #e8eaf0; font-size: 11.5px; font-weight: 600; cursor: pointer;
+}
+html.materialyou .group-modal-new:hover { background: rgba(155,163,177,0.24); }
+html.materialyou .group-modal-new .material-symbols-outlined { font-size: 15px; }
+html.materialyou .group-modal-remove { border: 0; background: transparent; color: #9aa1ac; font-size: 11.5px; cursor: pointer; padding: 4px 2px; }
+html.materialyou .group-modal-remove:hover { color: #f3a7a7; }
+
+/* provider header rows inside the model picker */
+html.materialyou .prov-head {
+  display: flex; align-items: center; gap: 8px; width: 100%; margin: 0 0 6px; padding: 8px 10px;
+  border: 0; border-radius: 10px; background: rgba(255,255,255,0.03); color: #d5d9e1;
+  font-size: 12px; text-align: left;
+}
+html.materialyou .prov-head.is-pickable { cursor: pointer; }
+html.materialyou .prov-head.is-pickable:hover { background: rgba(255,255,255,0.07); }
+html.materialyou .prov-head.is-on { background: rgba(155,163,177,0.16); }
+html.materialyou .prov-head-icon { font-size: 15px; color: #8f97a4; }
+html.materialyou .prov-head-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+html.materialyou .prov-head-count {
+  padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,0.06); color: #9aa1ac; font-size: 10px;
+}
+html.materialyou .prov-check {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.03); color: #10131b;
+}
+html.materialyou .prov-check.is-on { background: #cfd4dc; border-color: #cfd4dc; }
+html.materialyou .prov-check .material-symbols-outlined { font-size: 14px; }
+
+/* layout hardening */
+html.materialyou { scrollbar-gutter: stable; }
+html.materialyou .upd-float { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+html.materialyou :focus-visible { outline: 2px solid rgba(155,163,177,0.7); outline-offset: 2px; }
+@media (max-width: 640px) {
+  html.materialyou main input:not([type="checkbox"]):not([type="radio"]),
+  html.materialyou main textarea,
+  html.materialyou main select,
+  html.materialyou .dlg-input { font-size: 16px; }
+  html.materialyou .rd-head, html.materialyou .sk-head { justify-content: stretch; }
+}
+html.materialyou .pc-tabs, html.materialyou .prov-tabs { overflow-x: auto; scrollbar-width: none; }
+html.materialyou .pc-tabs::-webkit-scrollbar, html.materialyou .prov-tabs::-webkit-scrollbar { display: none; }
+
+/* ---- systemic ui polish ---- */
+html.materialyou main { scroll-margin-top: 76px; }
+html.materialyou main .neo-panel { border-radius: 16px !important; }
+html.materialyou header h1, html.materialyou header .page-title {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 62vw;
+}
+html.materialyou header p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 70vw; }
+html.materialyou :is(button, a.btn, [role="button"]).neo-button { min-height: 36px; }
+@media (max-width: 640px) {
+  html.materialyou :is(button, [role="button"]).neo-button { min-height: 40px; }
+  html.materialyou main .neo-panel { border-radius: 14px !important; }
+}
+html.materialyou main table tbody tr { transition: background-color .12s ease; }
+html.materialyou main table tbody tr:hover { background: rgba(255,255,255,0.03); }
+html.materialyou main code, html.materialyou main pre { word-break: break-word; }
+html.materialyou main img { max-width: 100%; }
+html.materialyou .custom-scrollbar::-webkit-scrollbar { width: 8px; height: 8px; }
+html.materialyou .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+html.materialyou .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+
+
+/* request debug floating detail */
+html.materialyou .rd-split { display: block; }
+html.materialyou .rd-overlay {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  padding: 18px; background: rgba(6,8,12,0.5); backdrop-filter: blur(8px);
+}
+html.materialyou .rd-modal {
+  width: min(820px, 96vw); max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+  padding: 10px; border-radius: 20px;
+  background-image: linear-gradient(135deg, rgba(58,38,38,0.5), rgba(55,51,74,0.5) 52%, rgba(38,41,68,0.5));
+  background-color: rgba(14,17,24,0.78); backdrop-filter: blur(20px) saturate(140%);
+}
+html.materialyou .rd-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+  border: 0; border-radius: 9px; background: rgba(255,255,255,0.06); color: #c8cdd6; cursor: pointer;
+}
+html.materialyou .rd-close:hover { background: rgba(255,255,255,0.12); color: #f1f3f6; }
+html.materialyou .rd-close .material-symbols-outlined { font-size: 16px; }
+
+/* model studio toolbar */
+html.materialyou .md-create-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+  border: 0; border-radius: 12px; cursor: pointer; flex-shrink: 0;
+  background: rgba(155,163,177,0.22); color: #f1f3f6;
+}
+html.materialyou .md-create-btn:hover { background: rgba(155,163,177,0.32); }
+html.materialyou .md-create-btn .material-symbols-outlined { font-size: 20px; }
+
+/* new group controls */
+html.materialyou .group-new-pill {
+  margin-left: 4px; display: inline-flex; align-items: center; gap: 2px; height: 30px;
+  padding: 2px 3px 2px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07);
+}
+html.materialyou .group-new-pill:focus-within { box-shadow: inset 0 0 0 1px rgba(155,163,177,0.5); background: rgba(255,255,255,0.06); }
+html.materialyou .group-new-pill .group-new-input {
+  width: 7rem; height: 22px; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; outline: none; color: #e8eaf0; font-size: 11px !important;
+}
+html.materialyou .group-new-pill .group-new-input::placeholder { color: rgba(232,234,240,0.4); }
+html.materialyou .group-new-pill .group-new-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+  min-height: 22px !important; max-height: 22px; padding: 0 !important;
+  border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(155,163,177,0.18); color: #d5d9e1;
+}
+html.materialyou .group-new-pill .group-new-btn:hover { background: rgba(155,163,177,0.3); color: #f1f3f6; }
+html.materialyou .group-new-pill .group-new-btn .material-symbols-outlined { font-size: 16px; }
+html.materialyou .group-modal-new {
+  display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
+  padding: 9px 12px; border: 0; border-radius: 10px; cursor: pointer;
+  background: rgba(255,255,255,0.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+  color: #d5d9e1; font-size: 12px; font-weight: 600;
+}
+html.materialyou .group-modal-new:hover { background: rgba(155,163,177,0.16); color: #f1f3f6; }
+html.materialyou .group-modal-new .material-symbols-outlined { font-size: 16px; }
+
+/* group manage */
+html.materialyou .group-manage-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 24px;
+  border: 0; border-radius: 999px; cursor: pointer; background: transparent; color: #8f97a4;
+}
+html.materialyou .group-manage-btn:hover { background: rgba(255,255,255,0.06); color: #e8eaf0; }
+html.materialyou .group-manage-btn .material-symbols-outlined { font-size: 16px; }
+html.materialyou .group-manage-overlay {
+  position: fixed; inset: 0; z-index: 115; display: flex; align-items: center; justify-content: center;
+  padding: 20px; background: rgba(6,8,12,0.5); backdrop-filter: blur(8px);
+}
+html.materialyou .group-manage-row {
+  display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 6px 8px 6px 12px; border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+}
+html.materialyou .group-manage-row .group-modal-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #d5d9e1; font-size: 12.5px; }
+html.materialyou .group-manage-icon {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  min-height: 34px !important; padding: 0 !important;
+  border: 0; border-radius: 8px; background: transparent; color: #9aa1ac; cursor: pointer;
+}
+html.materialyou .group-manage-icon:hover { background: rgba(255,255,255,0.08); color: #f1f3f6; }
+html.materialyou .group-manage-icon.is-danger:hover { background: rgba(243,167,167,0.12); color: #f3a7a7; }
+html.materialyou .group-manage-icon .material-symbols-outlined { font-size: 16px; }
+
+/* centered modal readability: opaque panel over a blurred page */
+html.materialyou .fixed.inset-0.z-50.items-center.justify-center {
+  background: rgba(6, 8, 12, 0.5) !important;
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+}
+html.materialyou .fixed.inset-0.z-50.items-center.justify-center > div {
+  background-color: rgba(14, 17, 24, 0.62) !important;
+  background-image: linear-gradient(160deg, rgba(58,38,38,0.3) 0%, rgba(55,51,74,0.3) 52%, rgba(38,41,68,0.3) 100%) !important;
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.45) !important;
+}
+
+/* glass + blur guarantees, prefixed for Safari */
+html.materialyou .sk-overlay,
+html.materialyou .dlg-overlay,
+html.materialyou .rd-overlay,
+html.materialyou .group-manage-overlay,
+html.materialyou .fixed.inset-0:has([role="dialog"]) {
+  -webkit-backdrop-filter: blur(12px) saturate(120%) !important;
+  backdrop-filter: blur(12px) saturate(120%) !important;
+}
+html.materialyou .sk-modal,
+html.materialyou .dlg-box,
+html.materialyou .rd-modal,
+html.materialyou .group-modal,
+html.materialyou .fixed.inset-0:has([role="dialog"]) > div {
+  -webkit-backdrop-filter: blur(26px) saturate(150%) !important;
+  backdrop-filter: blur(26px) saturate(150%) !important;
+}
+html.materialyou .neo-panel,
+html.materialyou [data-neo-card="true"] {
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* ================= model picker v3 ================= */
+html.materialyou .picker-v3 {
+  padding: 0 !important; overflow: hidden; border: 0 !important;
+  border-radius: 24px !important;
+  width: min(900px, 96vw) !important; max-width: min(900px, 96vw) !important;
+  background-color: rgba(12, 15, 22, 0.66) !important;
+  background-image: linear-gradient(165deg, rgba(58,38,38,0.28), rgba(55,51,74,0.28) 52%, rgba(38,41,68,0.28)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+  backdrop-filter: blur(28px) saturate(150%) !important;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.5) !important;
+}
+html.materialyou .picker-v3 .pk-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 20px 22px 10px;
+}
+html.materialyou .picker-v3 .pk-title { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #f5f6f8; }
+html.materialyou .picker-v3 .pk-sub { margin: 3px 0 0; font-size: 11.5px; color: #9aa1ac; }
+html.materialyou .picker-v3 .pk-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+  min-height: 34px !important; padding: 0 !important; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255,255,255,0.07); color: #d5d9e1;
+}
+html.materialyou .picker-v3 .pk-close:hover { background: rgba(255,255,255,0.12); color: #fff; }
+html.materialyou .picker-v3 .pk-close .material-symbols-outlined { font-size: 18px; }
+html.materialyou .picker-v3 .pk-hint {
+  display: flex; align-items: center; gap: 8px; margin: 0 22px 12px; padding: 8px 12px;
+  border-radius: 10px; background: rgba(255,255,255,0.04); font-size: 11px; line-height: 1.5; color: #9aa1ac;
+}
+html.materialyou .picker-v3 .pk-hint .material-symbols-outlined { display: none; }
+html.materialyou .picker-v3 .pk-search { margin: 0 !important; padding: 0 22px; }
+html.materialyou .picker-v3 .pk-search > div:first-child > input {
+  width: 100%; height: 42px; min-height: 42px !important; border: 0 !important; border-radius: 999px !important;
+  background: rgba(255,255,255,0.06) !important; padding: 0 96px 0 42px !important;
+  font-size: 12.5px !important; color: #eef0f4 !important;
+}
+html.materialyou .picker-v3 .pk-search > div:first-child > input::placeholder { color: rgba(232,234,240,0.42); }
+html.materialyou .picker-v3 .pk-search > div:first-child > .material-symbols-outlined { left: 15px !important; color: #8f97a4 !important; }
+html.materialyou .picker-v3 .pk-search .absolute.right-2 button {
+  width: 28px; height: 28px; min-height: 28px !important; padding: 0 !important;
+  border: 0 !important; border-radius: 999px !important; background: rgba(255,255,255,0.1) !important; color: #d5d9e1 !important;
+}
+html.materialyou .picker-v3 .pk-search .flex.flex-wrap.items-center.justify-between {
+  padding: 10px 2px 6px !important; color: #9aa1ac !important; font-size: 11px !important;
+}
+html.materialyou .picker-v3 .pk-search [title^="Select all"] {
+  border-radius: 999px !important; border: 0 !important;
+  background: rgba(155,163,177,0.22) !important; color: #f1f3f6 !important;
+  min-height: 30px !important; padding: 0 12px !important; font-size: 11px !important;
+}
+html.materialyou .picker-v3 .pk-search [title^="Deselect all"] {
+  border-radius: 999px !important; border: 0 !important;
+  background: rgba(255,255,255,0.06) !important; color: #c8cdd6 !important;
+  min-height: 30px !important; padding: 0 12px !important; font-size: 11px !important;
+}
+html.materialyou .picker-v3 > .custom-scrollbar { padding: 0 !important; }
+html.materialyou .picker-v3 [class*="max-h-[min(62vh"] {
+  max-height: min(64vh, 620px) !important;
+  padding: 12px 22px 18px !important;
+}
+html.materialyou .picker-v3 .prov-head {
+  margin: 6px 0 8px !important; padding: 10px 12px !important; border-radius: 14px !important;
+  background: rgba(255,255,255,0.05) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+html.materialyou .picker-v3 .prov-head:hover { background: rgba(255,255,255,0.09) !important; }
+html.materialyou .picker-v3 .prov-head.is-on { background: rgba(155,163,177,0.2) !important; }
+html.materialyou .picker-v3 .prov-head-name { font-size: 12.5px !important; }
+html.materialyou .picker-v3 .prov-check { width: 20px; height: 20px; border-radius: 7px; }
+html.materialyou .picker-v3 .grid { gap: 8px !important; }
+html.materialyou .picker-v3 .grid > button {
+  border: 0 !important; border-radius: 12px !important;
+  background: rgba(255,255,255,0.04) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+  padding: 10px 12px !important; min-height: 46px !important;
+  transform: none !important;
+}
+html.materialyou .picker-v3 .grid > button:hover { background: rgba(255,255,255,0.09) !important; }
+html.materialyou .picker-v3 .grid > button[aria-pressed="true"] {
+  background: rgba(155,163,177,0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(190,198,210,0.35);
+}
+html.materialyou .picker-v3 .grid > button > span:first-child {
+  width: 18px !important; height: 18px !important; border-radius: 6px !important;
+  background: rgba(255,255,255,0.06) !important; color: transparent !important;
+}
+html.materialyou .picker-v3 .grid > button[aria-pressed="true"] > span:first-child {
+  background: #cfd4dc !important; color: #10131b !important;
 }

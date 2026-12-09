@@ -1,3 +1,241 @@
+# 2026-12-08 · 7 changes
+
+## Fixes
+- **API Keys**: editing a key on mobile carried no group value, so saving moved it out of its folder, the editor now seeds the current group
+- **Model Studio**: an update that did not mention group reset it to empty, the route now keeps the stored group unless the form sends one
+- **Model Studio**: bulk group changes were rejected as a non numeric field, so moving a model to another folder failed, group is treated as text again
+- **Model Studio**: names with spaces are accepted again by the create form, the dialog route and the bulk rename check, instead of failing on a normal name
+- **Cards**: the crack texture is gone, every card now carries a light scribble pattern instead
+
+## Features
+- **Groups**: creating and moving with names that contain spaces was verified end to end, for API keys and for models
+
+## Internal
+- **Settings**: version stays on today's date, 08.12.2026, this section describes the grouping and name fixes
+
+---
+
+# 2026-12-08 · 3 changes
+
+## Fixes
+- **Glass**: every card keeps its frosted backdrop, the blur was declared without the Safari prefix and silently dropped on some browsers
+- **Glass**: floating dialogs keep a translucent panel with a 26px backdrop blur and a 12px blurred overlay, readable without turning into a solid plate
+
+## Internal
+- **Settings**: version stays on today's date, 08.12.2026, this section describes the glass pass
+
+---
+
+# 2026-12-08 · 2 changes
+
+## Fixes
+- **Update notice**: back to an in flow banner above the content instead of a centered dialog, so it scrolls with the page and never blocks the screen
+  - keeps the glass card, version chip, release notes and the Update now and GitHub actions
+
+## Internal
+- **Settings**: version stays on today's date, 08.12.2026, this section describes the banner revert
+
+---
+
+# 2026-12-08 · 5 changes
+
+## Fixes
+- **Model picker**: the dialog now has an opaque dark panel with a blurred backdrop, the glass cards behind it no longer bleed through and hide the list
+- **Model picker**: one tap on a provider row turns on its provider/* wildcard immediately, the corner checkbox flips and every model below shows as selected
+- **Model picker**: tapping the provider again clears the wildcard, no repeated presses or per model clicking
+
+## Features
+- **Model picker**: new models from a selected provider are covered automatically because the stored value is a wildcard, this holds for API key scopes and Skill Studio bindings
+
+## Internal
+- **Settings**: version stays on today's date, 08.12.2026, this section describes the picker release
+
+---
+
+# 2026-12-08 · 6 changes
+
+## Features
+- **Backup**: every kv scope is exported verbatim now, not just pricing and model aliases, so scopes such as freeCatalogSync survive a restore
+- **Backup**: the log and history tables ride along too, covering security events, access events, request details, error logs, notifications and settings history
+- **Backup**: meta counters are carried under a safe allowlist, skills and lifetime request totals included, while schemaVersion and appVersion stay server owned
+
+## Fixes
+- **Backup**: both the full importer and the progressive importer restore the catch all payload, so a roundtrip leaves the database identical
+
+## Internal
+- **Settings**: version stays on today's date, 08.12.2026, the changelog section differentiates the release
+
+---
+
+# 2026-12-08 · 4 changes
+
+## Features
+- **Backup**: the database export now carries the API key group, access flags and monthly cost fields, so a restore brings keys back into the same folders
+- **Backup**: Skill Studio packs ride along with the settings section, they used to be left out because they live in the meta table
+
+## Fixes
+- **Backup**: importing a backup no longer drops group membership or access settings, both the full and the progressive importer write the fields again
+
+## Internal
+- **Settings**: the package version now always follows the calendar date, YY.MM.YYYY, even when several releases land on the same day
+
+---
+
+# 2026-12-18 · 5 changes
+
+## Fixes
+- **Dialogs**: the custom confirm and prompt host was mounted inside the desktop sidebar, so on phones the dialog rendered hidden and Delete or Rename looked like it closed the sheet without doing anything
+  - the host now lives at the layout root and every dialog is visible at all widths
+- **Groups**: holding a group chip no longer opens a floating menu, Rename and Delete live in the Manage groups sheet behind the three dot button
+- **Groups**: the sheet no longer closes on a stray tap outside a button, only the close control or Esc dismisses it
+
+## Features
+- **Groups**: Rename and Delete targets are 36px with 46px rows, and the New group field is a compact 30px pill with a 22px input
+
+## Internal
+- **Settings**: package version and build stamp moved to 18.12.2026
+
+---
+
+# 2026-12-17 · 2 changes
+
+## Features
+- **Groups**: every New group control was restyled to match the glass language
+  - the inline creator in the API keys and Model Studio group bar is now a soft pill with a rounded add button
+  - the New group action inside the move-to-group sheet is a full width plate with a plus icon
+
+## Internal
+- **Settings**: package version and build stamp moved to 17.12.2026
+
+---
+
+# 2026-12-16 · 2 changes
+
+## Features
+- **Model Studio**: the search field moved into the Model library card, directly under the Create model button, so both controls live in one place
+
+## Fixes
+- **Model Studio**: Create model returned to its original spot, the toolbar experiment with a compact add button is gone
+
+## Internal
+- **Settings**: package version and build stamp moved to 16.12.2026
+
+---
+
+# 2026-12-15 · 2 changes
+
+## Fixes
+- **Chrome**: the page only blurs behind centered dialogs now, the bell and the six-dot menu open as plain floating panels without dimming or blurring the content
+  - centered dialogs keep their own backdrop blur, so nothing else on screen gets filtered
+
+## Internal
+- **Settings**: package version and build stamp moved to 15.12.2026
+
+---
+
+# 2026-12-14 · 3 changes
+
+## Features
+- **Model Studio**: search and the create action now share one toolbar row instead of stacking
+  - the search field sits on the left and a compact add button sits beside it, on desktop and mobile
+  - the large Create model button left the Model library card, which keeps the count and icon only
+
+## Fixes
+- **Model Studio**: the search field no longer renders directly above the create button, so the two controls never read as stacked or misplaced
+
+## Internal
+- **Settings**: package version and build stamp moved to 14.12.2026
+
+---
+
+# 2026-12-13 · 5 changes
+
+## Features
+- **Update notice**: now a centered dialog with the page blurred behind it, matching every other modal, instead of a small card in the corner
+  - keeps the version chip, release notes and Update now and GitHub actions
+- **Request Debug**: clicking a captured request opens the full payload in a floating panel at the center of the screen
+  - tabs for overview, request, response and headers, plus copy and download, all inside the panel
+  - the list stays full width, so there is no scrolling to a side pane or to the bottom of the page
+
+## Fixes
+- **Cards**: audited every dashboard page, no panel renders as a solid color, all of them keep the glass gradient and let the aurora show through
+- **Update notice**: width is clamped to the viewport so it never overflows on small phones
+
+## Internal
+- **Settings**: package version and build stamp moved to 13.12.2026
+
+---
+
+# 2026-12-12 · 2 changes
+
+## Fixes
+- **Changelog**: the page rendered all 98 release sections at once, which could stall the tab on slow devices
+  - it now opens the newest five with a Load older releases button and a showing X of Y counter
+
+## Internal
+- **Settings**: package version and build stamp moved to 12.12.2026
+
+---
+
+# 2026-12-11 · 10 changes
+
+## Features
+- **Media Providers**: the section root now redirects to Web Search instead of returning a 404
+- **Settings**: the pricing page moved inside the dashboard shell so it keeps the sidebar and header
+- **Chrome**: header titles follow the sidebar labels, Model Studio included, and every section gained a title and description
+
+## Fixes
+- **Changelog**: the body repeated the page title, leaving three h1 elements on one page
+- **Sidebar**: the brand name used an h1, competing with the page heading
+- **Media Providers**: the section had no header title, so breadcrumbs and eyebrow text stayed empty
+- **Settings**: the pricing page rendered without navigation because it lived outside the dashboard group
+
+## Internal
+- **Layout**: one shared polish layer for scrollbars, focus rings, card radius and scroll stability
+- **Mobile**: 16px inputs to stop iOS zoom, 40px tap targets, ellipsized header text
+- **Settings**: package version and build stamp moved to 11.12.2026
+
+---
+
+# 2026-12-10 · 6 changes
+
+## Features
+- **Groups**: moving an API key or a custom model to a group now opens a centered sheet instead of an in-card dropdown
+  - the sheet lists every group, marks the current one, and offers New group and Remove from group
+  - the same control works on mobile, where the old dropdown sat inside a hidden desktop row and closed on the first tap
+- **Model picker**: provider headers are full-width rows with the icon, name, model count and a checkbox in the corner
+  - clicking a provider row toggles the provider/* wildcard for every model it publishes
+- **Model picker**: Custom Models sections from Model Studio now have their own checkbox that selects or clears every model in that group
+
+## Fixes
+- **Groups**: the move control no longer collapses when pressed, and choosing a group applies immediately and closes the sheet
+
+## Internal
+- **Settings**: package version and build stamp moved to 10.12.2026
+
+---
+
+# 2026-12-09 · 11 changes
+
+## Features
+- **Skill Studio**: creation now lives in a floating modal with source specific inputs, local file and GitHub link load read only previews, pasted text stays editable
+- **Skill Studio**: model binding moved out of the create form, every card has an Attach models button that opens the same picker used for allowed models
+- **Skills**: model pickers now accept provider wildcards such as provider/*, so every model of that provider is covered and new models sync automatically
+- **API keys**: mobile action bar gained the Move to group menu that desktop already had
+- **Dialogs**: every native alert, confirm and prompt is replaced with app styled glass dialogs, including group creation and preset naming
+- **Update notice**: no longer an in flow banner, it floats above the page as a compact glass card with version, notes and actions
+- **Chrome**: text inputs share one style across the dashboard, and search icons no longer overlap their text
+
+## Fixes
+- **Chrome**: the page no longer stays blurred when nothing is floating, blur keys off panels that are actually open
+- **Colors**: buttons use one language, translucent grey fill with light type, so no black text on grey or white text on light plates
+- **Skill Studio**: card action button is a full width footer control instead of a cramped pill
+
+## Internal
+- **Settings**: package version and build stamp moved to 09.12.2026
+
+---
+
 # 2026-12-08 · 5 changes
 
 ## Features

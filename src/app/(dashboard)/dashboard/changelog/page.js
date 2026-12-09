@@ -12,6 +12,7 @@ export default function ChangelogPage() {
   const [sources, setSources] = useState(null);
   const [active, setActive] = useState("serenhope");
   const [openCards, setOpenCards] = useState(() => new Set([0]));
+  const [limit, setLimit] = useState(5);
 
   useEffect(() => {
     fetch("/api/changelog", { cache: "no-store" })
@@ -35,15 +36,9 @@ export default function ChangelogPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary">history_edu</span>
-            Changelog
-          </h1>
-          <p className="text-sm text-text-muted mt-1">
-            Every release of this instance, newest first. Nothing is summarized away.
-          </p>
-        </div>
+        <p className="text-sm text-text-muted">
+          Every release of this instance, newest first. Nothing is summarized away.
+        </p>
         <div className="flex items-center gap-2">
           <Button size="sm" variant={active === "serenhope" ? "primary" : "secondary"} onClick={() => setActive("serenhope")}>
             Serenhope
@@ -63,7 +58,7 @@ export default function ChangelogPage() {
       )}
 
       <div className="flex flex-col gap-3">
-        {sections.map((section, i) => {
+        {sections.slice(0, limit).map((section, i) => {
           const { label, date } = formatHead(section.title);
           const open = openCards.has(i);
           return (
@@ -131,6 +126,15 @@ export default function ChangelogPage() {
             </Card>
           );
         })}
+
+        {sections.length > limit && (
+          <div className="flex items-center justify-center gap-2 py-2">
+            <Button size="sm" variant="secondary" onClick={() => setLimit((n) => n + 10)}>
+              Load older releases
+            </Button>
+            <span className="text-xs text-text-muted">showing {Math.min(limit, sections.length)} of {sections.length}</span>
+          </div>
+        )}
       </div>
     </div>
   );

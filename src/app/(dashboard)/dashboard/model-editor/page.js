@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo } from "react";
+import { uiConfirm, uiPrompt } from "@/shared/ui/dialogBus";
+import GroupPickerModal from "@/shared/components/GroupPickerModal";
 import PropTypes from "prop-types";
 import { Card, Button, Modal, Input, ModelSelectModal, Toggle } from "@/shared/components";
 import GroupChips from "@/shared/components/GroupChips";
@@ -8,10 +10,10 @@ import { useCopyToClipboard } from "@/shared/hooks/useCopyToClipboard";
 import { useModelCaps } from "@/shared/hooks/useModelCaps";
 import { findStudioCycle, describeStudioCycle } from "@/shared/utils/studioComboGuard";
 
-const NAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}(\/[a-zA-Z0-9][a-zA-Z0-9._-]{0,63})*$/;
+const NAME_RE = /^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,63}(\/[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,63})*$/;
 // The name box itself holds one segment; the provider prefix (its own
 // toggle) holds any number, and the two are joined on submit.
-const SEGMENT_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/;
+const SEGMENT_RE = /^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,63}$/;
 const PREFIX_RE = NAME_RE;
 
 // Fields the bulk editor may write, and how each one reads to the operator.
@@ -220,6 +222,7 @@ function ModelStudioContent({ antiProbe = true }) {
   const [studioGroupRegistry, setStudioGroupRegistry] = useState([]);
   const [studioGroupFilter, setStudioGroupFilter] = useState("__all");
   const [modelGroupMenu, setModelGroupMenu] = useState(null);
+  const [groupTarget, setGroupTarget] = useState(null);
   const { copied: copiedName, copy } = useCopyToClipboard(1800);
 
   const fetchData = useCallback(async () => {
@@ -327,8 +330,8 @@ function ModelStudioContent({ antiProbe = true }) {
     try { localStorage.setItem("9router.studioGroups", JSON.stringify(list)); } catch {}
   };
 
-  const createStudioGroup = () => {
-    const name = (window.prompt("New group name") || "").trim();
+  const createStudioGroup = async () => {
+    const name = ((await uiPrompt("New group name")) || "").trim();
     if (!name) return;
     persistStudioGroups([...new Set([...studioGroupRegistry, name])].sort());
     setStudioGroupFilter(name);
@@ -385,7 +388,24 @@ function ModelStudioContent({ antiProbe = true }) {
 
   return (
     <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(260px,0.38fr)] lg:items-start">
-      <div className="order-1 flex min-w-0 flex-col gap-3 neo-panel rounded-[var(--r-card)] bg-surface p-4 shadow-[var(--elev-1)] sm:flex-row sm:items-center sm:justify-between lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-stretch">
+      <GroupPickerModal
+      isOpen={!!groupTarget}
+      title={groupTarget ? `Move "${groupTarget.callName}" to a group` : "Move to group"}
+      options={[...new Set([...studioGroupRegistry, ...models.map((m) => (m.group || "").trim()).filter(Boolean)])].sort()}
+      current={groupTarget?.group || ""}
+      onClose={() => setGroupTarget(null)}
+      onSelect={(g) => { const m = groupTarget; setGroupTarget(null); if (m) moveModelToGroup(m, g); }}
+      onRemove={groupTarget?.group ? () => { const m = groupTarget; setGroupTarget(null); if (m) moveModelToGroup(m, ""); } : undefined}
+      onNew={async () => {
+        const m = groupTarget;
+        const name = ((await uiPrompt("New group name")) || "").trim();
+        if (!name) return;
+        persistStudioGroups([...new Set([...studioGroupRegistry, name])].sort());
+        setGroupTarget(null);
+        if (m) moveModelToGroup(m, name);
+      }}
+    />
+      <div className="order-1 flex min-w-0 flex-wrap flex-col gap-3 neo-panel rounded-[var(--r-card)] bg-surface p-4 shadow-[var(--elev-1)] sm:flex-row sm:items-center sm:justify-between lg:col-start-2 lg:row-start-1 lg:flex-col lg:items-stretch">
         <div className="flex items-center gap-2 min-w-0">
           <span className="material-symbols-outlined flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-[19px] text-primary">
             schema
@@ -399,6 +419,29 @@ function ModelStudioContent({ antiProbe = true }) {
         <Button size="sm" icon="add_circle" onClick={openCreate} className="w-full sm:w-auto lg:w-full">
           Create model
         </Button>
+      <div className="md-search-shell relative w-full">
+          <span className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">
+            manage_search
+          </span>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search models..."
+            aria-label="Search custom models"
+            className="md-search-bare w-full text-sm text-text-main"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted transition-colors hover:text-text-main"
+            >
+              <span className="material-symbols-outlined text-[16px]">close_small</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {selectedNames.size > 1 && (
@@ -442,29 +485,7 @@ function ModelStudioContent({ antiProbe = true }) {
           <p className="mt-0.5 text-xs text-text-muted">Names and routing rules exposed through your model API.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="md-search-shell relative ml-auto w-[300px] max-w-full max-sm:w-full">
-            <span className="material-symbols-outlined pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-text-muted">
-              manage_search
-            </span>
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search models..."
-              aria-label="Search custom models"
-              className="md-search-bare w-full text-sm text-text-main"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-text-muted transition-colors hover:text-text-main"
-              >
-                <span className="material-symbols-outlined text-[16px]">close_small</span>
-              </button>
-            )}
-          </div>
+
           {models.length > 0 && (
             <span className="rounded-md bg-surface px-2 py-1 font-mono text-[11px] font-semibold text-text-muted">
               {searchQuery.trim() ? `${filteredModels.length}/${models.length}` : models.length.toString().padStart(2, "0")} TOTAL
@@ -495,7 +516,7 @@ function ModelStudioContent({ antiProbe = true }) {
           }
         }}
         onDelete={async (name) => {
-          if (!window.confirm(`Delete group "${name}"? Models stay, they just lose the group.`)) return;
+          if (!(await uiConfirm(`Delete group "${name}"? Models stay, they just lose the group.`))) return;
           persistStudioGroups(studioGroupRegistry.filter((g) => g !== name));
           const names = models.filter((m) => (m.group || "").trim() === name).map((m) => m.callName);
           if (names.length) {
@@ -590,7 +611,7 @@ function ModelStudioContent({ antiProbe = true }) {
                   </button>
                   <div className="relative">
                     <button
-                      onClick={() => setModelGroupMenu(modelGroupMenu === model.callName ? null : model.callName)}
+                      onClick={() => setGroupTarget(model)}
                       title="Move to group"
                       className="p-1.5 rounded-lg text-text-muted hover:text-primary hover:bg-primary/10 transition-colors"
                     >
@@ -610,8 +631,8 @@ function ModelStudioContent({ antiProbe = true }) {
                         ))}
                         <button
                           type="button"
-                          onClick={() => {
-                            const name = (window.prompt("New group name") || "").trim();
+                          onClick={async () => {
+                            const name = ((await uiPrompt("New group name")) || "").trim();
                             if (!name) return;
                             persistStudioGroups([...new Set([...studioGroupRegistry, name])].sort());
                             moveModelToGroup(model, name);
