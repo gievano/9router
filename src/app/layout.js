@@ -32,6 +32,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
         {/* Apply the saved theme before first paint (default materialyou, upstream M3/Aurora Glass; saved neobrutalism/dark still honoured) */}
         <script
           dangerouslySetInnerHTML={{
