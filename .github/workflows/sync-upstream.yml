@@ -136,7 +136,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue create --title "auto-sync upstream gagal: konflik baru" \
+          gh issue create --repo gievano/9router --title "auto-sync upstream gagal: konflik baru" \
             --body "workflow sync-upstream ketemu konflik di luar 4 file yang sudah dikenal. merge dibatalkan, tidak ada push. cek tab actions untuk daftar file konfliknya, lalu resolve manual." \
-            --label "sync-blocked" || gh issue create --title "auto-sync upstream gagal: konflik baru" \
+            --label "sync-blocked" || gh issue create --repo gievano/9router --title "auto-sync upstream gagal: konflik baru" \
             --body "workflow sync-upstream ketemu konflik di luar 4 file yang sudah dikenal. merge dibatalkan, tidak ada push. cek tab actions untuk daftar file konfliknya, lalu resolve manual."
