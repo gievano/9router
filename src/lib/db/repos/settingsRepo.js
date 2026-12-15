@@ -1,6 +1,7 @@
 import { getAdapter } from "../driver.js";
 import { CUSTOM_PLUGIN_KEYS } from "@/shared/constants/pluginKeys";
 import { parseJson, stringifyJson } from "../helpers/jsonCol.js";
+import { setHiddenErrorMessage } from "../../../../open-sse/utils/error.js";
 
 const DEFAULT_MITM_ROUTER_BASE = "http://localhost:20128";
 const DEFAULT_HEADROOM_URL = process.env.HEADROOM_URL || "http://localhost:8787";
@@ -91,6 +92,12 @@ const DEFAULT_SETTINGS = {
   opencodeCliMode: false,
   // Per-provider user header overrides applied at dispatch: { [providerId]: { headers: {..} } }
   providerOverrides: {},
+  // Vision Bridge experiment: pairs a text-only primary model with a vision
+  // "eyes" model that describes incoming images as plain text.
+  visionBridge: { enabled: false, pairs: [] },
+  // Custom placeholder shown to clients when Hide Raw Errors is on.
+  // Empty string = the built-in default wording.
+  hiddenErrorMessage: "",
 };
 
 async function readRaw() {
@@ -125,6 +132,8 @@ export function mergeWithDefaults(raw) {
       }
     }
   }
+  // Keep the sync error-masking module var in step with the stored setting.
+  setHiddenErrorMessage(merged.hiddenErrorMessage);
   return merged;
 }
 

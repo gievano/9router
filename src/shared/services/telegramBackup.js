@@ -73,8 +73,16 @@ async function notifyBackupFailure(config, message) {
   if (!res.ok) throw new Error(`Telegram API ${res.status}`);
 }
 
-async function buildBackupBuffer() {
-  const payload = await exportDb();
+async function buildBackupBuffer(config) {
+  // Section selection: an explicit list narrows the payload; empty/absent keeps
+  // the legacy full backup. The autoBackup config itself always rides along (it
+  // lives in the kvScopes catch-all) so a restored instance keeps its schedule.
+  const ALL_SECTIONS = ["settings", "providers", "apiKeys", "combos", "customModels", "pricing", "usage", "logs"];
+  const selected = Array.isArray(config?.sections) ? config.sections.filter((s) => ALL_SECTIONS.includes(s)) : [];
+  const options = selected.length > 0 && selected.length < ALL_SECTIONS.length
+    ? Object.fromEntries(ALL_SECTIONS.filter((s) => !selected.includes(s)).map((s) => [s, false]))
+    : null;
+  const payload = await exportDb(options);
   const json = Buffer.from(JSON.stringify(payload, null, 2));
   // gzip keeps the file small on the wire (Telegram/GitHub). The payload is
   // highly repetitive JSON, so this typically shrinks it ~5-8x. The compressed
@@ -230,8 +238,7 @@ export async function sendTelegramBackupNow() {
   g.running = true;
   try {
     const stamp = formatStamp(new Date());
-    const rawBuf = await buildBackupBuffer();
-    const buf = rawBuf;
+    const buf = await buildBackupBuffer(config);
     const sizeBytes = buf.length;
     // Retention only applies to the GitHub channel (see listGitHubBackupsToPrune).
     let pruneNames = [];

@@ -56,6 +56,9 @@ const DEFAULT_CONFIG = {
   ghToken: "",
   ghRepo: "", // owner/repo
   retentionCount: 10, // GitHub channel: keep this many newest backups (0 = keep all)
+  // Which DB sections the scheduled backup carries. Empty = everything (the
+  // pre-selection behavior); see ALL_BACKUP_SECTIONS in telegramBackup.js.
+  sections: [],
 };
 
 export async function getAutoBackupConfig() {
