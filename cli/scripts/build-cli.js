@@ -274,13 +274,19 @@ function buildCliPackage() {
   // by path at runtime (getGuardModule), and the guard imports the src/ tree
   // directly with the "@/" alias mapped by the loader. Since the auth-guard
   // fail-closed change, a guard that cannot load turns EVERY request into 503.
-  // Mirrors the Dockerfile runtime-image fix (scripts/, src/, jose, uuid,
-  // bcryptjs).
+  // src/ also imports open-sse/ by relative and bare path (e.g.
+  // settingsRepo -> open-sse/utils/error.js), and the standalone trace prunes
+  // those files, so open-sse/ must ship whole too — without it the guard
+  // import throws and every request 503s (seen on the 15.12.2026 rebuild).
+  // Mirrors the Dockerfile runtime-image fix (scripts/, src/, open-sse/,
+  // jose, uuid, bcryptjs).
   console.log("3️⃣ c Shipping auth guard sources...");
   copyRecursive(path.join(appDir, "src"), path.join(cliAppDir, "src"));
   console.log("✅ Copied src/ (auth guard tree)");
   copyRecursive(path.join(appDir, "scripts"), path.join(cliAppDir, "scripts"));
   console.log("✅ Copied scripts/ (auth guard loader)");
+  copyRecursive(path.join(appDir, "open-sse"), path.join(cliAppDir, "open-sse"));
+  console.log("✅ Copied open-sse/ (src/ imports it at runtime)");
   for (const pkg of ["jose", "uuid", "bcryptjs"]) {
     ensureModuleInBundle(pkg);
   }
